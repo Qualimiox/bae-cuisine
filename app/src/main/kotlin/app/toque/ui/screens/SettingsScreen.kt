@@ -44,6 +44,7 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
     private lateinit var webText: TextView
     private lateinit var wifiText: TextView
     private lateinit var webCode: TextView
+    private lateinit var webLink: TextView
     private lateinit var webPort: EditText
     private var settingTime = false
     private var mode = a.prefs.mode
@@ -119,8 +120,10 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         portRow.addView(webPort, LinearLayout.LayoutParams(Ui.u(140), Ui.u(58)).apply { rightMargin = Ui.u(10) })
         portRow.addView(Ui.button(c, tr("Appliquer"), Ui.Style.SECONDARY, Icon.Kind.CHECK, height = 58) { applyWebPort() }, Ui.lp(Ui.WRAP, Ui.WRAP))
         phone.addView(portRow, Ui.lp(t = 12))
+        webLink = Ui.text(c, "", 30f, Ui.ACCENT, Ui.MEDIUM)
+        phone.addView(webLink, Ui.lp(t = 14))
         webText = Ui.text(c, "", 17f, Ui.TEXT2).apply { setLineSpacing(0f, 1.15f) }
-        phone.addView(webText, Ui.lp(t = 12))
+        phone.addView(webText, Ui.lp(t = 6))
         webCode = Ui.text(c, "", 34f, Ui.ACCENT, Ui.MEDIUM)
         phone.addView(webCode, Ui.lp(t = 4))
         WebControl.onChange = { if (::webText.isInitialized) renderWeb() }
@@ -219,7 +222,8 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
     private fun order() {
         fun p(vararg t: String) = t.mapNotNull { x -> pages.firstOrNull { it.title == x } }
         cats += Cat("Mon alimentation", Icon.Kind.FOOD, p("Régime", "Allergies et exclusions", "Calories"))
-        cats += Cat("Connexion", Icon.Kind.WIFI, p(tr("Wi-Fi"), tr("Appli téléphone"), "Alertes"))
+        cats += Cat(tr("Téléphone"), Icon.Kind.PHONE, p(tr("Appli téléphone")))
+        cats += Cat("Connexion", Icon.Kind.WIFI, p(tr("Wi-Fi"), "Alertes"))
         cats += Cat("Sons et lumière", Icon.Kind.VOLUME, p("Sons et lumière"))
         cats += Cat(tr("Sécurité"), Icon.Kind.SHIELD, p(tr("Sécurité")))
         cats += Cat("Recettes", Icon.Kind.DOWNLOAD, p(tr("Recettes Lidl")))
@@ -276,7 +280,7 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
             "Allergies et exclusions" -> store?.exclude()?.joinToString(", ")?.ifEmpty { "Aucune" } ?: ""
             tr("Wi-Fi") -> WebControl.addresses().firstOrNull() ?: tr("Non connecté.")
             "Alertes" -> if (store?.ntfyOn() == true) "Activées" else "Désactivées"
-            tr("Appli téléphone") -> if (a.prefs.webServer) "Activée" else "Désactivée"
+            tr("Appli téléphone") -> if (!a.prefs.webServer) "Désactivée" else WebControl.links().firstOrNull()?.removePrefix("http://") ?: "Activée"
             tr("Machine") -> a.prefs.mode.label
             else -> ""
         }
@@ -748,13 +752,17 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
 
     private fun renderWeb() {
         renderWifi()
-        val urls = WebControl.addresses().map { "http://" + it + ":" + WebControl.port }
+        val links = WebControl.links()
+        val on = WebControl.state == WebControl.State.ON && links.isNotEmpty()
+        webLink.text = if (on) links.first().removePrefix("http://") else ""
+        webLink.visibility = if (on) View.VISIBLE else View.GONE
         webText.text = when (WebControl.state) {
             WebControl.State.OFF -> tr("Serveur arrêté.")
             WebControl.State.STARTING -> tr("Démarrage…")
             WebControl.State.FAILED -> tr("Impossible d'ouvrir le port %d : choisissez-en un autre.", a.prefs.webPort)
-            WebControl.State.ON -> if (urls.isEmpty()) tr("En marche, mais le robot n'est relié à aucun réseau Wi-Fi.")
-                else tr("Adresse à ouvrir sur le téléphone : %s", urls.joinToString("  ·  "))
+            WebControl.State.ON -> if (links.isEmpty()) tr("En marche, mais le robot n'est relié à aucun réseau Wi-Fi.")
+                else tr("À taper dans le navigateur du téléphone, sur le même Wi-Fi.") +
+                    (if (links.size > 1) "\n" + tr("Si le nom ne marche pas sur ton téléphone : %s", links.drop(1).joinToString("  ·  ") { it.removePrefix("http://") }) else "")
         }
         val showCode = WebControl.state == WebControl.State.ON && WebControl.code.isNotEmpty()
         webCode.text = if (showCode) tr("Code d'appairage : %s", WebControl.code) else ""

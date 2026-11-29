@@ -375,7 +375,6 @@
   "Serveur arrêté.": "Server stopped.",
   "Impossible d'ouvrir le port %d : choisissez-en un autre.": "Cannot open port %d: choose another one.",
   "En marche, mais le robot n'est relié à aucun réseau Wi-Fi.": "Running, but the robot is not connected to any Wi-Fi network.",
-  "Adresse à ouvrir sur le téléphone : %s": "Address to open on the phone: %s",
   "Code d'appairage : %s": "Pairing code: %s",
   "Vignettes des photos…": "Photo thumbnails…",
   "Mises à jour": "Updates",
@@ -413,5 +412,8 @@
   "Cette version est plus ancienne que celle installée": "This version is older than the installed one",
   "Cette version n'est pas compatible avec ce robot": "This version is not compatible with this robot",
   "Installation refusée : %s": "Installation refused: %s",
-  "Installation annulée": "Installation cancelled"
+  "Installation annulée": "Installation cancelled",
+  "À taper dans le navigateur du téléphone, sur le même Wi-Fi.": "Type it in the phone's browser, on the same Wi-Fi.",
+  "Si le nom ne marche pas sur ton téléphone : %s": "If the name doesn't work on your phone: %s",
+  "Téléphone": "Phone"
 }

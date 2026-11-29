@@ -5,6 +5,7 @@ import android.os.Looper
 import app.toque.Sessions
 import app.toque.ToqueApp
 import app.toque.core.json.Json
+import app.toque.core.machine.RootShell
 import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.util.concurrent.Executors
@@ -30,6 +31,11 @@ object WebControl {
     private val main = Handler(Looper.getMainLooper())
     private val exec = Executors.newSingleThreadExecutor { r -> Thread(r, "toque-web-ctl").apply { isDaemon = true } }
     private var server: WebServer? = null
+    private var mdns: Mdns? = null
+    /** Le robot répond à « bae.local » (mDNS). */
+    @Volatile var named = false
+    /** Le port 80 est redirigé vers le serveur (root) : l'adresse s'écrit sans « :8080 ». */
+    @Volatile var port80 = false
     private var unsubscribe: (() -> Unit)? = null
     private var cook: WebCook? = null
     /** Données partagées avec les téléphones (semaine, rappels) ; null tant que le serveur n'a jamais démarré. */
@@ -109,6 +115,12 @@ object WebControl {
                     srv.start(wanted)
                     app.log.write("web", "serveur de l'appli téléphone démarré sur le port $wanted")
                     try { backend.recipeList() } catch (e: Throwable) { error(app, "recettes", e) }   // liste prête au premier téléphone
+                    named = try {
+                        Mdns(app, ip = { addresses().firstOrNull() }) { e -> error(app, "mdns", e) }.also { it.start(); mdns = it }
+                        app.log.write("web", "nom sur le Wi-Fi : ${Mdns.NAME}")
+                        true
+                    } catch (e: Throwable) { error(app, "mdns", e); false }
+                    port80 = redirect80(app, wanted)
                     true
                 } catch (e: Throwable) {
                     app.log.error("web", "port $wanted indisponible : $e")
@@ -127,6 +139,9 @@ object WebControl {
         unsubscribe?.invoke()
         unsubscribe = null
         cook?.detach()   // la cuisson en cours n'est PAS arrêtée (le même objet est repris au redémarrage)
+        try { mdns?.stop() } catch (_: Throwable) {}
+        mdns = null
+        named = false
         val srv = server ?: return
         server = null
         state = State.OFF
@@ -136,6 +151,32 @@ object WebControl {
             app.log.write("web", "serveur de l'appli téléphone arrêté")
         }
         notifyChange()
+    }
+
+    /**
+     * Port 80 → port du serveur (règle iptables, root) : le téléphone tape http://bae.local sans « :8080 ».
+     * Chaîne à part « BAE » : vidée puis réécrite à chaque démarrage, l'ancienne adresse avec le port marche toujours.
+     */
+    private fun redirect80(app: ToqueApp, port: Int): Boolean = try {
+        if (port == 80) true else {
+            val r = RootShell.run(
+                "iptables -t nat -N BAE 2>/dev/null; iptables -t nat -F BAE && " +
+                    "(iptables -t nat -C PREROUTING -j BAE 2>/dev/null || iptables -t nat -I PREROUTING -j BAE) && " +
+                    "iptables -t nat -A BAE -p tcp --dport 80 -j REDIRECT --to-ports $port && echo ok", 10_000)
+            val ok = r.out.contains("ok")
+            app.log.write("web", if (ok) "port 80 redirigé vers $port" else "port 80 non redirigé : ${r.err.trim().take(200)}")
+            ok
+        }
+    } catch (e: Throwable) { error(app, "port80", e); false }
+
+    /** Liens à ouvrir sur le téléphone, du plus simple au plus sûr. */
+    fun links(): List<String> {
+        val ips = addresses()
+        if (ips.isEmpty()) return emptyList()
+        val out = ArrayList<String>()
+        if (named) out += "http://" + Mdns.NAME + (if (port80) "" else ":$port")
+        out += ips.map { "http://" + it + (if (port80) "" else ":$port") }
+        return out
     }
 
     /** Adresses IPv4 du robot sur le réseau (Wi-Fi). */

@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Icône Wi-Fi de la barre du haut. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Bouton « Retour à Bae Cuisine » par-dessus l'appli d'origine (le robot n'a pas de bouton Accueil). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />

@@ -35,8 +35,8 @@ téléphone de la maison ouvre son adresse et le pilote. Gratuit, sans pub, sans
 
 ![Le robot sert l'appli téléphone sur le Wi-Fi](docs/captures/serveur-web.webp)
 
-Le robot fait tourner son propre site, sur le port 8080. Sur le Wi-Fi de la maison, tu ouvres
-`http://<adresse du robot>:8080` dans le navigateur du téléphone, tu tapes le code affiché sur le robot, et
+Le robot fait tourner son propre site. Sur le Wi-Fi de la maison, tu tapes **`bae.local`** dans le
+navigateur du téléphone (ou son adresse IP, affichée dans *Réglages › Téléphone*), puis le code affiché sur le robot, et
 c'est tout :
 - **pas d'App Store**, pas d'appli à installer, ça marche sur Android comme sur iPhone ;
 - **pas de compte**, pas de cloud : tout reste chez toi, dans le robot ;
@@ -244,8 +244,9 @@ root après chaque redémarrage : copier [`tools/robot/bae-root.sh`](tools/robot
 `/data/adb/service.d/` (droits 755). L'APK de chaque version est aussi dans les
 [Releases](https://github.com/rhaiza93/bae-cuisine/releases).
 
-**Ensuite, sur le téléphone** : ouvrir `http://<adresse du robot>:8080` et entrer le code affiché dans
-Réglages › Connexion › Appli téléphone.
+**Ensuite, sur le téléphone** : ouvrir **`bae.local`** dans le navigateur et entrer le code affiché dans
+*Réglages › Téléphone*. Si ton téléphone ne trouve pas le nom (certains Android), l'adresse IP du robot est
+affichée juste en dessous.
 
 **Bloqué quelque part ?** Pose ta question dans les [Discussions](https://github.com/rhaiza93/bae-cuisine/discussions), avec le journal `C:\BaeCuisine\setup-log.txt`.
 Tu as réussi ? Dis-le aussi : ça rassure les suivants, et tu pourras aider d'autres propriétaires.
@@ -276,7 +277,7 @@ tests unitaires). Le détail, menace par menace, est dans [docs/SECURITE.md](doc
 - Débit limité par appareil, pour qu'un appareil du Wi-Fi ne puisse pas saturer le robot (1 Go de mémoire).
 
 **À savoir**
-- L'appli téléphone ne marche **que sur le Wi-Fi de la maison**. N'ouvrez jamais les ports 8080 ou 5555
+- L'appli téléphone ne marche **que sur le Wi-Fi de la maison**. N'ouvrez jamais les ports 80, 8080 ou 5555
   du robot sur Internet : il tourne sous Android 6, sans mises à jour de sécurité.
 - Bae a l'accès root, et sa clé de signature est publique comme celle de Toque. **N'installez que des
   APK compilés par vous ou de confiance.**
