@@ -59,6 +59,19 @@ c'est tout :
 > (SKMC 1200, Android 6, base moteur firmware 4923). Le robot chauffe à 130 °C et sa lame coupe : à
 > utiliser à vos risques, en suivant la procédure de premier essai.
 
+### Robots compatibles
+
+Bae garde le cœur de Toque (même dialogue avec la base moteur, mêmes sécurités) : elle vise donc les
+mêmes robots que Toque. Un seul robot a été testé pour l'instant, vos retours sont les bienvenus dans les
+[Discussions](https://github.com/rhaiza93/bae-cuisine/discussions).
+
+| Robot | L'appli Bae | L'assistant « Installer Bae » |
+|---|:---:|:---:|
+| Connect **SKMC 1200** A1, B2, C3 (carte standard) | ✅ testée sur un robot (firmware 4923) | ✅ |
+| Connect SKMC 1200 **D4**, certains **C3** (carte `spm188a`), **SKMC 1100 A1** | devrait marcher, non testée | ⚠️ non : ces cartes demandent une étape de plus (TWRP reconstruit). Faites le root avec le [guide de Toque](https://github.com/Wuki60/MrCuisineVibeConnect), puis installez Bae avec `tools\install-robot.ps1` |
+| Connect SKMC 1200 **E5** ou plus récent | inconnu | ⚠️ non testé, ne pas lancer |
+| **Smart** SKMS 1200 | ❌ | ❌ |
+
 ---
 
 ## En un coup d'œil
@@ -89,6 +102,11 @@ c'est tout :
 | Sécurités renforcées (couvercle, base muette, mixage chaud…) | ❌ | ✅ | ✅ |
 | Fonctionne sans Internet | ❌ | ✅ | ✅ |
 | Historique des cuissons, statistiques | ❌ | ❌ | ✅ |
+
+> Comparaison avec **Toque 0.5.1**, la version de départ de ce fork. Toque a beaucoup évolué depuis
+> (0.13 en novembre 2026) : appli Android [Toque Compagnon](https://github.com/Wuki60/ToqueCompagnon),
+> site communautaire toqueapp.org, Mealie, le Smart, d'autres révisions de carte. Une partie des ❌ de sa
+> colonne n'est donc plus à jour.
 
 ---
 
