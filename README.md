@@ -61,17 +61,22 @@ c'est tout :
 
 ### Robots compatibles
 
-Bae garde le cœur de Toque (même dialogue avec la base moteur, mêmes sécurités) : elle vise donc les
-mêmes robots que Toque. Un seul robot a été testé pour l'instant, vos retours sont les bienvenus dans les
+Bae garde le cœur de Toque (même dialogue avec la base moteur, mêmes sécurités). Elle a été testée sur
+toutes les révisions du Connect SKMC 1200 : le robot du projet (D4), et A1, B2, C3, D4 et E5 par un ami du
+projet qui les possède toutes. Vos retours sont les bienvenus dans les
 [Discussions](https://github.com/rhaiza93/bae-cuisine/discussions).
 
 | Robot | L'appli Bae | L'assistant « Installer Bae » |
 |---|:---:|:---:|
-| Connect SKMC 1200 **D4** et certains **C3** (carte `spm188a`) | ✅ **testée** : c'est le robot du projet (firmware 4923) | ✅ **testé de bout en bout** sur ce robot, avec le TWRP standard |
-| Connect SKMC 1200 A1, B2, C3 (carte d'origine) | devrait marcher, non testée | devrait marcher (chaîne d'installation d'origine de Toque), non testé |
-| Connect **SKMC 1100 A1** | devrait marcher, non testée | ⚠️ non : Toque y reconstruit TWRP. Faites le root avec le [guide de Toque](https://github.com/Wuki60/MrCuisineVibeConnect), puis installez Bae avec `tools\install-robot.ps1` |
-| Connect SKMC 1200 **E5** ou plus récent | inconnu | ⚠️ non testé, ne pas lancer |
+| Connect SKMC 1200 **A1** | ✅ testée | ✅ testé |
+| Connect SKMC 1200 **B2** | ✅ testée | ✅ testé |
+| Connect SKMC 1200 **C3** | ✅ testée | ✅ testé |
+| Connect SKMC 1200 **D4** (carte `spm188a`) | ✅ testée (robot du projet, firmware 4923) | ✅ testé de bout en bout, avec le TWRP standard |
+| Connect SKMC 1200 **E5** | ✅ testée | ✅ testé |
+| Connect **SKMC 1100 A1** | non testée | ⚠️ Toque y reconstruit TWRP : faites le root avec le [guide de Toque](https://github.com/Wuki60/MrCuisineVibeConnect), puis installez Bae avec `tools\install-robot.ps1` |
 | **Smart** SKMS 1200 | ❌ | ❌ |
+
+Tests du 29/11/2026. La sauvegarde du robot reste obligatoire : l'assistant la fait avant toute écriture.
 
 ---
 
