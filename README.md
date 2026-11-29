@@ -294,13 +294,15 @@ tests unitaires). Le détail, menace par menace, est dans [docs/SECURITE.md](doc
 Toutes les idées sont bienvenues : recettes, traductions, essais sur d'autres robots, corrections.
 Ouvrez une *issue* ou une *pull request*.
 
-Idées proposées par la communauté :
-- **Recettes [Cookomix](https://www.cookomix.com)** : relier son compte pour retrouver sa base de recettes
-  communautaire sur le robot (proposé par [@rerem8433](https://github.com/rerem8433)).
-
-Outil utile : **[ADB Pilot](https://github.com/rerem8433/adb_pilot)** (Windows, Linux, macOS, et
-[version Android](https://github.com/rerem8433/adb_pilot_android)) pour piloter le robot en ADB : installer
-une appli, nettoyer les applis inutiles, etc.
+Proposés par [@rerem8433](https://github.com/rerem8433), et intégrés :
+- **Import [Cookomix](https://www.cookomix.com)** : dans l'appli téléphone, *Créer une recette › Importer depuis
+  Cookomix*, colle le lien d'une recette. Le robot la lit, et les réglages écrits dans les étapes
+  (« 15 sec/vitesse 10 », « 5 min 30 sec/80°C/vitesse 1 ») deviennent des réglages du robot, vérifiés par ses
+  limites de sécurité avant l'enregistrement. Seules les pages de recette de cookomix.com sont lues.
+- **[ADB Pilot](https://github.com/rerem8433/adb_pilot)** (Windows, Linux, macOS, et
+  [version Android](https://github.com/rerem8433/adb_pilot_android)) pour gérer le robot depuis un PC : installer
+  une appli, nettoyer les applis inutiles, etc. Le lien est dans l'assistant d'installation et dans les outils de
+  l'appli téléphone.
 
 ## Données et licences
 

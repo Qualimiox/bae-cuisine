@@ -1224,7 +1224,8 @@
           h("a", { class: "row", href: "#creer" }, svg(ICON.plus), h("span", { class: "tx" }, h("b", null, "Créer ou importer une recette")), svg(ICON.arrow)),
           h("a", { class: "row", href: "#stats" }, svg(ICON.gauge), h("span", { class: "tx" }, h("b", null, "Mes statistiques")), svg(ICON.arrow)),
           h("a", { class: "row", href: "#nettoyage" }, svg(ICON.pot), h("span", { class: "tx" }, h("b", null, "Nettoyer le robot"), h("span", null, "pas à pas")), svg(ICON.arrow)),
-          h("a", { class: "row", href: "#journal" }, svg(ICON.steps), h("span", { class: "tx" }, h("b", null, "Journal du robot"), h("span", null, "actions, erreurs, export")), svg(ICON.arrow)))),
+          h("a", { class: "row", href: "#journal" }, svg(ICON.steps), h("span", { class: "tx" }, h("b", null, "Journal du robot"), h("span", null, "actions, erreurs, export")), svg(ICON.arrow)),
+          h("a", { class: "row", href: "https://github.com/rerem8433/adb_pilot", target: "_blank", rel: "noopener" }, svg(ICON.steps), h("span", { class: "tx" }, h("b", null, "Gérer le robot depuis un PC"), h("span", null, "ADB Pilot : installer, nettoyer, sauvegarder (Windows, Linux, macOS, Android)")), svg(ICON.arrow)))),
       h("section", { class: "set don" }, h("h2", null, "Soutenir l'appli"),
         h("p", { class: "muted small" }, "Bae best bae cuisine est gratuite, sans pub. Si elle te rend service, un petit don aide à la faire vivre."),
         h("a", { class: "btn don-btn", href: DON, target: "_blank", rel: "noopener" }, svg(ICON.heart), "Faire un don (PayPal)")),
@@ -1242,7 +1243,8 @@
   function parseSetting(text) {
     const t = Guide.norm(text);
     const mn = /(\d+(?:[.,]\d+)?)\s*(min|minutes|mn)\b/.exec(t), sc = /(\d+)\s*(s|sec|secondes?)\b/.exec(t);
-    const seconds = mn ? Math.round(parseFloat(mn[1].replace(",", ".")) * 60) : sc ? Number(sc[1]) : 0;
+    // « 5 min 30 sec » : les deux s'additionnent
+    const seconds = (mn ? Math.round(parseFloat(mn[1].replace(",", ".")) * 60) : 0) + (sc ? Number(sc[1]) : 0);
     const temp = /(\d{2,3})\s*°/.exec(t), sp = /vitesse\s*(\d+)/.exec(t);
     if (/turbo/.test(t)) return { program: "turbo", pulses: Math.max(1, Math.min(10, seconds || 2)) };
     if (/petri|malax/.test(t) && seconds) return { program: "petrir", seconds: Math.min(120, seconds) };
@@ -1273,6 +1275,7 @@
     const D = S.draft || (S.draft = { title: "", servings: 4, totalMinutes: 30, ingredients: [], steps: [] });
     const err = h("p", { class: "err", role: "alert", hidden: true });
     const paste = h("textarea", { id: "paste", "aria-label": "Recette collée", rows: 4, placeholder: "Colle ici une recette trouvée sur internet (titre, ingrédients, étapes)…" });
+    const ckUrl = h("input", { id: "ck-url", type: "url", inputmode: "url", "aria-label": "Lien Cookomix", placeholder: "https://www.cookomix.com/recettes/…" });
     const title = h("input", { id: "c-title", value: D.title, placeholder: "Nom de la recette", oninput: (e) => (D.title = e.target.value) });
     const serv = h("input", { id: "c-serv", type: "number", min: 1, max: 20, value: D.servings, oninput: (e) => (D.servings = Number(e.target.value)) });
     const mins = h("input", { id: "c-min", type: "number", min: 0, max: 600, value: D.totalMinutes, oninput: (e) => (D.totalMinutes = Number(e.target.value)) });
@@ -1288,6 +1291,21 @@
     drawSteps();
     return [
       h("header", { class: "top sub" }, backBtn("#recettes"), h("div", { class: "left" }, h("span", { class: "eyebrow" }, "Mes recettes"), h("h1", null, D.id ? "Modifier" : "Créer une recette")), robotChip()),
+      h("section", { class: "set" }, h("h2", null, "Importer depuis Cookomix"),
+        h("p", { class: "muted small" }, "Colle le lien d'une recette cookomix.com : le robot la lit, et les réglages (« 15 sec/vitesse 10 », « 100 °C ») deviennent des réglages du robot, vérifiés par ses limites de sécurité."),
+        ckUrl,
+        h("button", { class: "btn ghost", onclick: async (e) => {
+          const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
+          try {
+            const res = await api.post("/api/import/cookomix", { url: ckUrl.value });
+            const r = res.recipe;
+            Object.assign(D, { title: r.title, servings: r.servings || D.servings, totalMinutes: r.totalMinutes || D.totalMinutes,
+              ingredients: r.ingredients.map(parseIngredient), steps: r.steps.map((t) => ({ text: t, machine: parseSetting(t) })), imported: true, source: r.source });
+            render();
+            toast(D.steps.filter((s) => s.machine).length + " réglage(s) robot reconnu(s). Vérifie les étapes avant d'enregistrer.");
+          } catch (err) { if (err.auth) pairSheet(); else toast(err.message || "Import impossible."); }
+          finally { b.disabled = false; }
+        } }, svg(ICON.plus), "Importer la recette")),
       h("section", { class: "set" }, h("h2", null, "Importer depuis le web"), paste,
         h("button", { class: "btn ghost", onclick: () => { const p = parsePasted(paste.value); if (!p.steps.length && !p.ingredients.length) return toast("Rien de reconnu : vérifie le texte collé.");
           Object.assign(D, { title: p.title || D.title, ingredients: p.ingredients.length ? p.ingredients : D.ingredients, steps: p.steps.length ? p.steps : D.steps, imported: true }); render();
@@ -1303,7 +1321,7 @@
       h("button", { class: "btn primary big", onclick: async () => {
         D.title = title.value; err.hidden = true;
         try {
-          const res = await api.post("/api/recipes", { recipe: { id: D.id, title: D.title, servings: D.servings, totalMinutes: D.totalMinutes, ingredients: D.ingredients, steps: D.steps, tags: D.imported ? ["importée"] : [] } });
+          const res = await api.post("/api/recipes", { recipe: { id: D.id, title: D.title, servings: D.servings, totalMinutes: D.totalMinutes, ingredients: D.ingredients, steps: D.steps, tags: D.imported ? (D.source ? ["importée", "cookomix"] : ["importée"]) : [] } });
           S.draft = null; toast("Recette enregistrée"); await loadRecipes(); S.full = {}; openRecipe(res.id);
         } catch (e) { if (e.auth) pairSheet(); else { err.textContent = e.message; err.hidden = false; } }
       } }, svg(ICON.check), "Enregistrer la recette"),

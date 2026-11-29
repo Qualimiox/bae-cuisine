@@ -108,11 +108,21 @@ for ($i = 0; $i -lt $Etapes.Count; $i++) {
 $aide = New-Object Windows.Forms.LinkLabel
 $aide.Text = "Guide détaillé et aide"
 $aide.LinkColor = $Orange
-$aide.Location = New-Object Drawing.Point(26, 620)
+$aide.Location = New-Object Drawing.Point(26, 622)
 $aide.AutoSize = $true
 $aide.Anchor = "Bottom,Left"
 $aide.Add_LinkClicked({ Start-Process "https://github.com/rhaiza93/bae-cuisine/blob/main/docs/INSTALLATION.fr.md" })
 $liste.Controls.Add($aide)
+
+# Après l'installation, pour gérer le robot depuis le PC (installer, nettoyer des applis) : ADB Pilot de rerem8433
+$pilote = New-Object Windows.Forms.LinkLabel
+$pilote.Text = "Gérer le robot ensuite : ADB Pilot"
+$pilote.LinkColor = $Gris
+$pilote.Location = New-Object Drawing.Point(26, 594)
+$pilote.AutoSize = $true
+$pilote.Anchor = "Bottom,Left"
+$pilote.Add_LinkClicked({ Start-Process "https://github.com/rerem8433/adb_pilot" })
+$liste.Controls.Add($pilote)
 
 $titre = New-Object Windows.Forms.Label
 $titre.Location = New-Object Drawing.Point(290, 24)

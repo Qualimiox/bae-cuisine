@@ -655,6 +655,31 @@ async function handle(req, res) {
     bump();
     return send(res, 200, { ok: true, rev: user.rev });
   }
+  // recette publique cookomix.com lue par le robot (comme Cookomix.kt) : pages /recettes/ de cookomix.com seulement
+  if (req.method === "POST" && p === "/api/import/cookomix") {
+    const raw = String(body.url || "").trim().split("#")[0].split("?")[0];
+    if (!/^https:\/\/(www\.)?cookomix\.com\/recettes\/[a-z0-9][a-z0-9-]{0,150}\/?$/.test(raw) || raw.includes("/categories/"))
+      return send(res, 400, { error: "Colle le lien d'une recette cookomix.com (https://www.cookomix.com/recettes/…)." });
+    const page = raw.replace("://cookomix.com", "://www.cookomix.com").replace(/\/?$/, "/");
+    let html;
+    try { const r = await fetch(page, { headers: { "User-Agent": "BaeCuisine (simulateur)", Accept: "text/html" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(); html = (await r.text()).slice(0, 3 * 1024 * 1024); }
+    catch (_) { return send(res, 502, { error: "Cookomix ne répond pas : vérifie le Wi-Fi du robot, puis réessaie." }); }
+    const clean = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&#039;/g, "'").replace(/&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&deg;/g, "°").replace(/\s+/g, " ").trim();
+    const find = (n) => !n ? null : Array.isArray(n) ? n.map(find).find(Boolean) || null : typeof n === "object" ? ((n["@type"] === "Recipe" || (Array.isArray(n["@type"]) && n["@type"].includes("Recipe"))) ? n : find(n["@graph"])) : null;
+    let rec = null;
+    for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) { try { rec = find(JSON.parse(m[1])); } catch (_) {} if (rec) break; }
+    const units = { grammes: "g", gramme: "g", kilogrammes: "kg", kilogramme: "kg", millilitres: "ml", millilitre: "ml", centilitres: "cl", centilitre: "cl", litres: "l", litre: "l" };
+    const ing = (s) => { s = clean(s); const i = s.lastIndexOf(" - "); if (i < 0) return s; const name = s.slice(0, i).trim(), a = s.slice(i + 3).trim(); if (!a) return name;
+      const m = /^(\d+(?:[.,]\d+)?|\d+\/\d+)\s*(.*)$/.exec(a); if (!m) return name + " (" + a + ")"; return [m[1], units[m[2].toLowerCase()] || m[2], name].filter(Boolean).join(" "); };
+    const steps = (function flat(v) { return typeof v === "string" ? v.split(/\n+/) : Array.isArray(v) ? v.flatMap((s) => typeof s === "string" ? [s] : s && s.itemListElement ? flat(s.itemListElement) : [clean(s && (s.text || s.name))]) : []; })(rec && rec.recipeInstructions)
+      .map((t) => clean(t).replace(/\b(du|le|au|ton|votre) Thermomix\b/gi, "$1 robot")).filter((t) => t && !/^(ajoute[rz]? le couvercle|retire[rz]? le gobelet|placer le gobelet|mettre le gobelet)/i.test(t));
+    if (!rec || !rec.name || !steps.length) return send(res, 422, { error: "Pas de recette lisible sur cette page." });
+    const mins = (iso) => { const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/.exec(String(iso || "")); return m ? (+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+    const title = clean(rec.name).replace(/\s+(au|avec le|avec)\s+thermomix\b/i, "").replace(/\s*thermomix\b/i, "").trim() || clean(rec.name);
+    const y = /\d+/.exec(clean(Array.isArray(rec.recipeYield) ? rec.recipeYield[0] : rec.recipeYield));
+    return send(res, 200, { ok: true, recipe: { title, servings: y ? Math.min(20, Math.max(1, +y[0])) : 4, totalMinutes: mins(rec.totalTime) || mins(rec.prepTime) + mins(rec.cookTime),
+      ingredients: (rec.recipeIngredient || []).map(ing).filter(Boolean), steps, source: page } });
+  }
   // recettes créées sur le téléphone : vérifiées avec les mêmes limites que toutes les autres
   if (req.method === "POST" && p === "/api/recipes") {
     const b = body.recipe || {};

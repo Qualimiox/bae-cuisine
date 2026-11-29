@@ -48,6 +48,27 @@ class WebService(
     /** Alerte ntfy (titre, message, priorité) ; null : pas d'envoi. */
     private val ntfy: ((String, String, Int) -> Unit)? = null,
 ) {
+    /**
+     * Recette publique de cookomix.com, lue par le robot (le navigateur du téléphone ne peut pas la lire lui-même).
+     * Seules les pages /recettes/ de cookomix.com sont demandées ; rien n'est enregistré ici : le téléphone montre
+     * la recette dans « Créer une recette », on vérifie, puis l'enregistrement passe par les limites de sécurité.
+     */
+    private fun importCookomix(url: String): WebBackend.Outcome {
+        val page = app.toque.core.recipes.Cookomix.normalize(url)
+            ?: return err(400, "Colle le lien d'une recette cookomix.com (https://www.cookomix.com/recettes/…).")
+        val html = try {
+            app.toque.Http.get(page, mapOf("Accept" to "text/html"), timeoutMs = 20_000, maxBytes = 3 * 1024 * 1024).body
+        } catch (e: Exception) {
+            return err(502, "Cookomix ne répond pas : vérifie le Wi-Fi du robot, puis réessaie.")
+        }
+        val r = app.toque.core.recipes.Cookomix.parse(html, page)
+            ?: return err(422, "Pas de recette lisible sur cette page.")
+        return ok("recipe" to linkedMapOf(
+            "title" to r.title, "servings" to r.servings, "totalMinutes" to r.totalMinutes,
+            "ingredients" to r.ingredients, "steps" to r.steps, "image" to r.image, "source" to r.source,
+        ))
+    }
+
     fun command(p: String, b: Map<String, Any?>): WebBackend.Outcome? = when (p) {
         "/api/cook" -> cook(b)
         "/api/control" -> engine.control(str(b["action"]), (b["minutes"])?.let { num(it) }).toOutcome()
@@ -75,6 +96,7 @@ class WebService(
             else WebBackend.Outcome(200, linkedMapOf("ok" to true, "note" to store.note(id, b)))
         }
         "/api/recipes" -> saveRecipe(b["recipe"].obj())
+        "/api/import/cookomix" -> importCookomix(str(b["url"]))
         "/api/recipes/delete" -> {
             val id = str(b["id"])
             if (!id.startsWith("user-")) err(400, "Seules tes recettes peuvent être supprimées.")
