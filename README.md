@@ -62,8 +62,7 @@ c'est tout :
 ### Robots compatibles
 
 Bae garde le cœur de Toque (même dialogue avec la base moteur, mêmes sécurités). Elle a été testée sur
-toutes les révisions du Connect SKMC 1200 : le robot du projet (D4), et A1, B2, C3, D4 et E5 par un ami du
-projet qui les possède toutes. Vos retours sont les bienvenus dans les
+les révisions A1, B2, C3, D4 et E5 du Connect SKMC 1200. Vos retours sont les bienvenus dans les
 [Discussions](https://github.com/rhaiza93/bae-cuisine/discussions).
 
 | Robot | L'appli Bae | L'assistant « Installer Bae » |
