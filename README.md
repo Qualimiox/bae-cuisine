@@ -54,7 +54,7 @@ c'est tout :
 
 | | Appli d'origine | Toque 0.5.1 | **Bae best bae cuisine** |
 |---|:---:|:---:|:---:|
-| Recettes dans le robot | ≈ 1 800, avec compte | ≈ 1 800, sans compte | ✅ **≈ 2 000**, sans compte |
+| Recettes dans le robot | catalogue Lidl, avec compte | ≈ 1 700 (catalogue officiel), sans compte | ✅ **≈ 2 000**, sans compte |
 | Cuisines du monde, plats de famille | ❌ | ❌ | ✅ |
 | Créer ses propres recettes à l'écran | ❌ | ❌ | ✅ |
 | Recherche qui pardonne les fautes | basique | ✅ | ✅ + « **J'ai envie de…** » en langage courant |
