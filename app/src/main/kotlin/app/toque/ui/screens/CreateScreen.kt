@@ -9,6 +9,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
+import app.toque.core.recipes.Cookomix
 import app.toque.core.recipes.Recipe
 import app.toque.core.recipes.StepMachine
 import app.toque.core.recipes.StepProgram
@@ -33,18 +34,26 @@ class CreateScreen(a: MainActivity, private val edit: Recipe? = null) : Screen(a
     private var ingredients = edit?.allIngredients?.joinToString("\n") { i -> listOf(i.qty, i.unit, i.name).filter { it.isNotBlank() }.joinToString(" ") } ?: ""
     private val steps = ArrayList<Draft>().apply { edit?.steps?.forEach { add(Draft(it.text, it.machine)) } }
     private lateinit var stepBox: LinearLayout
+    private lateinit var titleField: EditText
+    private lateinit var ingField: EditText
+    private val refresh = ArrayList<() -> Unit>()
     private var saved = false
 
     override fun build(): View {
         val root = Ui.horizontal(c, Gravity.TOP)
         root.setPadding(Ui.u(20), Ui.u(4), Ui.u(20), Ui.u(16))
         val left = Ui.vertical(c)
+        // même import que sur le téléphone : une recette publique de cookomix.com, par son lien
+        if (edit == null) left.addView(Ui.button(c, "Importer depuis Cookomix", Ui.Style.SECONDARY, Icon.Kind.DOWNLOAD, height = 54, textSize = 18f) { cookomixSheet() },
+            Ui.lp(Ui.MATCH, Ui.WRAP, b = 6))
         label(left, "Titre")
-        left.addView(field(name, "Nom de la recette", 1) { name = it }, Ui.lp(Ui.MATCH, Ui.u(58)))
+        titleField = field(name, "Nom de la recette", 1) { name = it }
+        left.addView(titleField, Ui.lp(Ui.MATCH, Ui.u(58)))
         stepper(left, "Personnes", { "$servings" }) { d -> servings = (servings + d).coerceIn(1, 20) }
         stepper(left, "Temps total", { Parts.minutes(minutes) }) { d -> minutes = (minutes + d * 5).coerceIn(5, 600) }
         label(left, "Ingrédients, un par ligne")
-        left.addView(field(ingredients, "200 g farine\n2 œufs\n50 cl lait", 5) { ingredients = it }, Ui.lp(Ui.MATCH, Ui.u(170)))
+        ingField = field(ingredients, "200 g farine\n2 œufs\n50 cl lait", 5) { ingredients = it }
+        left.addView(ingField, Ui.lp(Ui.MATCH, Ui.u(170)))
         root.addView(Ui.scroll(c, left), LinearLayout.LayoutParams(0, Ui.MATCH, 0.9f).apply { rightMargin = Ui.u(22) })
 
         val right = Ui.vertical(c)
@@ -84,6 +93,7 @@ class CreateScreen(a: MainActivity, private val edit: Recipe? = null) : Screen(a
         row.addView(Ui.text(c, label, 18f, Ui.TEXT), LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         val v = Ui.text(c, value(), 22f, Ui.TEXT, Ui.DISPLAY).apply { gravity = Gravity.CENTER }
         fun go(d: Int) { change(d); v.text = value() }
+        refresh += { v.text = value() }
         row.addView(Ui.button(c, "", Ui.Style.SECONDARY, Icon.Kind.MINUS, height = 48) { go(-1) }, Ui.lp(Ui.u(60), Ui.WRAP))
         row.addView(v, LinearLayout.LayoutParams(Ui.u(110), Ui.WRAP))
         row.addView(Ui.button(c, "", Ui.Style.SECONDARY, Icon.Kind.PLUS, height = 48) { go(1) }, Ui.lp(Ui.u(60), Ui.WRAP))
@@ -164,6 +174,57 @@ class CreateScreen(a: MainActivity, private val edit: Recipe? = null) : Screen(a
         }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         card.addView(buttons, Ui.lp(Ui.MATCH, Ui.WRAP, t = 16))
         a.showOverlay(card, 720, dismissOnScrim = false)
+    }
+
+    /** Lien d'une recette cookomix.com : le robot la lit, les réglages écrits dans les étapes deviennent des réglages du robot. */
+    private fun cookomixSheet() {
+        val card = Ui.card(c, 26f, Ui.SURFACE2)
+        card.setPadding(Ui.u(26), Ui.u(20), Ui.u(26), Ui.u(18))
+        card.addView(Ui.text(c, "Importer depuis Cookomix", 24f, Ui.TEXT, Ui.MEDIUM))
+        card.addView(Ui.text(c, "Colle le lien d'une recette cookomix.com. Les réglages écrits dans les étapes (« 15 sec/vitesse 10 », « 100 °C ») deviennent des réglages du robot, vérifiés à l'enregistrement.",
+            16f, Ui.TEXT2).apply { setLineSpacing(0f, 1.1f) }, Ui.lp(t = 8, b = 12))
+        var url = ""
+        val input = field("", "https://www.cookomix.com/recettes/…", 1) { url = it }.apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI }
+        card.addView(input, Ui.lp(Ui.MATCH, Ui.u(58)))
+        val status = Ui.text(c, "", 16f, Ui.TEXT2)
+        card.addView(status, Ui.lp(t = 8))
+        val buttons = Ui.horizontal(c)
+        var busy = false
+        buttons.addView(Ui.button(c, "Annuler", Ui.Style.GHOST, height = 56) { a.hideKeyboard(); a.closeOverlay() }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f).apply { rightMargin = Ui.u(12) })
+        buttons.addView(Ui.button(c, "Importer", Ui.Style.PRIMARY, Icon.Kind.DOWNLOAD, height = 56) {
+            if (busy) return@button
+            val page = Cookomix.normalize(url)
+            if (page == null) { status.setTextColor(Ui.WARN); status.text = "Colle le lien d'une recette cookomix.com (https://www.cookomix.com/recettes/…)."; return@button }
+            busy = true
+            status.setTextColor(Ui.TEXT2); status.text = "Lecture de la recette…"
+            a.hideKeyboard()
+            Thread {
+                val r = try {
+                    Cookomix.parse(app.toque.Http.get(page, mapOf("Accept" to "text/html"), timeoutMs = 20_000, maxBytes = 3 * 1024 * 1024).body, page)
+                } catch (e: Exception) { null.also { view.post { busy = false; status.setTextColor(Ui.WARN); status.text = "Cookomix ne répond pas : vérifie le Wi-Fi du robot, puis réessaie." } }; return@Thread }
+                view.post {
+                    busy = false
+                    if (r == null) { status.setTextColor(Ui.WARN); status.text = "Pas de recette lisible sur cette page."; return@post }
+                    fill(r)
+                    a.closeOverlay()
+                    a.toast("${steps.count { it.machine != null }} réglage(s) robot reconnu(s). Vérifie les étapes avant d'enregistrer.", Ui.OK)
+                }
+            }.start()
+        }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
+        card.addView(buttons, Ui.lp(Ui.MATCH, Ui.WRAP, t = 14))
+        a.showOverlay(card, 720, dismissOnScrim = false)
+        input.requestFocus()
+    }
+
+    private fun fill(r: Cookomix.Imported) {
+        titleField.setText(r.title)
+        servings = r.servings.coerceIn(1, 20)
+        if (r.totalMinutes > 0) minutes = r.totalMinutes.coerceIn(5, 600)
+        ingField.setText(r.ingredients.joinToString("\n"))
+        steps.clear()
+        r.steps.forEach { steps += Draft(it, Cookomix.setting(it)) }
+        refresh.forEach { it() }
+        drawSteps()
     }
 
     private fun nextSeconds(m: StepMachine, d: Int): Int {

@@ -100,6 +100,31 @@ object Cookomix {
         return listOf(m.groupValues[1], short, name).filter { it.isNotEmpty() }.joinToString(" ")
     }
 
+    /**
+     * Réglage du robot écrit dans le texte d'une étape (« 15 sec/vitesse 10 », « 5 min 30 sec/80°C/vitesse 1 »,
+     * « Turbo », « pétrir 2 min ») : même lecture que l'appli téléphone (parseSetting dans app.js), ramené dans les
+     * limites du robot. null : étape à la main (four, « préchauffer à 180 °C »…).
+     */
+    fun setting(text: String): StepMachine? {
+        val t = java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("""\p{M}+"""), "")
+        val mn = Regex("""(\d+(?:[.,]\d+)?)\s*(min|minutes|mn)\b""").find(t)
+        val sc = Regex("""(\d+)\s*(s|sec|secondes?)\b""").find(t)
+        val seconds = (mn?.let { Math.round(it.groupValues[1].replace(',', '.').toDouble() * 60).toInt() } ?: 0) + (sc?.groupValues?.get(1)?.toInt() ?: 0)
+        val temp = Regex("""(\d{2,3})\s*°""").find(t)?.groupValues?.get(1)?.toInt()
+        val sp = Regex("""vitesse\s*(\d+)""").find(t)?.groupValues?.get(1)?.toInt()
+        if (Regex("""turbo""").containsMatchIn(t)) return StepMachine(StepProgram.TURBO, pulses = (if (seconds > 0) seconds else 2).coerceIn(1, 10))
+        if (Regex("""petri|malax""").containsMatchIn(t) && seconds > 0) return StepMachine(StepProgram.KNEAD, seconds.coerceAtMost(120))
+        if (Regex("""vapeur|varoma""").containsMatchIn(t) && seconds > 0) return StepMachine(StepProgram.STEAM, seconds.coerceAtMost(99 * 60))
+        if (seconds == 0 || (sp == null && temp == null)) return null
+        var tempC = if (temp != null) Math.round(temp / 5.0).toInt() * 5 else 0
+        if (tempC > 130) return null   // four : pas un réglage du robot
+        if (tempC in 1..44) tempC = if ((temp ?: 0) <= 41) 37 else 45
+        val reverse = t.contains("inverse")
+        var speed = (sp ?: 1).coerceIn(1, 10)
+        if (tempC > 0 || reverse) speed = minOf(3, speed)
+        return StepMachine(StepProgram.MANUAL, seconds.coerceAtMost((if (speed > 6) 15 else 99) * 60), speed, tempC, reverse)
+    }
+
     /** « le bol du Thermomix » → « le bol du robot ». */
     private fun robot(s: String): String =
         Regex("""\b(du|le|au|ton|votre) Thermomix\b""", RegexOption.IGNORE_CASE).replace(s) { it.groupValues[1] + " robot" }

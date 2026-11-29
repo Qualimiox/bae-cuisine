@@ -50,6 +50,18 @@ class CookomixTest {
         assertNull(Cookomix.parse("<html><body>rien</body></html>", "x"))
     }
 
+    @Test fun robotSettingsFromText() {
+        val a = Cookomix.setting("Pulvériser 15 sec/vitesse 10.")!!
+        assertEquals(app.toque.core.recipes.StepProgram.MANUAL, a.program); assertEquals(15, a.seconds); assertEquals(10, a.speed); assertEquals(0, a.tempC)
+        val b = Cookomix.setting("Chauffer 5 min 30 sec/80°C/vitesse 1.")!!
+        assertEquals(330, b.seconds); assertEquals(80, b.tempC); assertEquals(1, b.speed)
+        // en chauffant : vitesse 3 au plus
+        assertEquals(3, Cookomix.setting("Cuire 10 min/100°C/vitesse 5")!!.speed)
+        assertNull(Cookomix.setting("Préchauffer le four à 180°C."))
+        assertNull(Cookomix.setting("Verser dans un moule."))
+        assertEquals(app.toque.core.recipes.StepProgram.STEAM, Cookomix.setting("Cuire 20 min/Varoma/vitesse 1")!!.program)
+    }
+
     @Test fun durations() {
         assertEquals(80, Cookomix.minutes("PT1H20M"))
         assertEquals(15, Cookomix.minutes("PT15M"))
