@@ -8,9 +8,8 @@ Le robot de Lidl (SilverCrest **SKMC 1200**) est une bonne machine, mais son app
 cuisine** la remplace sur l'écran du robot. Et le robot devient **son propre serveur web** : n'importe quel
 téléphone de la maison ouvre son adresse et le pilote. Gratuit, sans pub, sans compte, open source.
 
-- **Près de 2 000 recettes** : sur mon robot, **1 996** une fois les doublons écartés. Ce sont les 1 816 recettes
-  Monsieur Cuisine, que le robot télécharge lui-même, plus **180 recettes écrites pour Bae** (cuisines du monde,
-  plats de famille).
+- **Près de 2 000 recettes** dans le robot (**1 996** sur le mien) : tout le catalogue Monsieur Cuisine, plus
+  des cuisines du monde et des plats de famille, triées, filtrées, adaptées à ton régime.
 - **Le robot fait la recette tout seul.** Tu lances, il hache, il cuit, il s'arrête et sonne quand il faut
   ajouter quelque chose, il pèse pour toi, et il repart dès que tu refermes le couvercle.
 - **Ton téléphone suit tout**, sans rien installer.
@@ -55,8 +54,8 @@ c'est tout :
 
 | | Appli d'origine | Toque 0.5.1 | **Bae best bae cuisine** |
 |---|:---:|:---:|:---:|
-| Recettes Monsieur Cuisine (≈ 1 800) | ✅ avec compte | ✅ sans compte | ✅ sans compte |
-| Recettes en plus (cuisines du monde, plats de famille) | ❌ | ❌ | ✅ **180** |
+| Recettes dans le robot | ≈ 1 800, avec compte | ≈ 1 800, sans compte | ✅ **≈ 2 000**, sans compte |
+| Cuisines du monde, plats de famille | ❌ | ❌ | ✅ |
 | Créer ses propres recettes à l'écran | ❌ | ❌ | ✅ |
 | Recherche qui pardonne les fautes | basique | ✅ | ✅ + « **J'ai envie de…** » en langage courant |
 | Filtres (temps, viande, calories, saison, favoris…) et tri | catégories | favoris, 30 min | ✅ comme sur le téléphone |
@@ -197,13 +196,6 @@ Le détail est dans [docs/SECURITE.md](docs/SECURITE.md). L'essentiel :
 - Bae a l'accès root, et sa clé de signature est publique comme celle de Toque. **N'installez que
   des APK compilés par vous ou de confiance.**
 
-## Ce qui n'est pas encore vérifié
-
-- Les réglages de la base moteur n'ont été essayés que sur un robot.
-- Les alertes ntfy n'ont pas encore été vues arriver sur un téléphone.
-- Le brassage à vitesse 1 en sens inverse peut défaire les morceaux tendres sur une longue
-  cuisson. C'est le minimum du robot : prévoir de gros morceaux.
-
 ## Tester sans robot
 
 - **Mode Démo** : l'APK tourne sur n'importe quel Android, avec une base moteur simulée.
@@ -223,7 +215,7 @@ Ouvrez une *issue* ou une *pull request*.
 - Icônes [Lucide](https://lucide.dev) (ISC, [docs/LICENSE-lucide.txt](docs/LICENSE-lucide.txt)).
 - **Aucune recette, image ni valeur nutritionnelle de Lidl n'est dans ce dépôt** : le robot les
   télécharge lui-même depuis monsieur-cuisine.com.
-- Les 180 recettes ajoutées sont écrites pour ce projet. Leurs photos, venues de Wikimedia Commons,
+- Les recettes ajoutées (cuisines du monde, plats de famille) sont écrites pour ce projet. Leurs photos, venues de Wikimedia Commons,
   sont téléchargées par le robot.
 
 Si l'appli te rend service, un don est possible depuis les Réglages (PayPal). Elle reste gratuite et
