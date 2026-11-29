@@ -339,7 +339,7 @@ $f.Add_FormClosing({
 $titre.Text = "Bienvenue"
 $deja = (Get-Faites).Count
 $texte.Text = $(if ($deja -gt 0) { "Une installation est déjà commencée : l'assistant reprendra là où elle s'est arrêtée.`r`n`r`n" } else { "" }) +
-    "Cet assistant installe Bae best bae cuisine sur un Monsieur Cuisine Connect SKMC 1200 (A1, B2 ou C3 à carte standard). Comptez 1 à 2 heures. D4, certains C3, SKMC 1100, E5 : ne le lancez pas, voyez la section « Robots compatibles » du site.`r`n`r`n" +
+    "Cet assistant installe Bae best bae cuisine sur un Monsieur Cuisine Connect SKMC 1200 (testé de bout en bout sur un D4). Comptez 1 à 2 heures. SKMC 1100 ou E5 : ne le lancez pas, voyez la section « Robots compatibles » du site.`r`n`r`n" +
     "Il vous faut :`r`n" +
     "   " + [char]0x2022 + "  ce PC Windows 10 ou 11, connecté à Internet ;`r`n" +
     "   " + [char]0x2022 + "  un câble USB-A mâle / USB-A mâle ;`r`n" +

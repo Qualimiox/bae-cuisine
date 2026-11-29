@@ -67,8 +67,9 @@ mêmes robots que Toque. Un seul robot a été testé pour l'instant, vos retour
 
 | Robot | L'appli Bae | L'assistant « Installer Bae » |
 |---|:---:|:---:|
-| Connect **SKMC 1200** A1, B2, C3 (carte standard) | ✅ testée sur un robot (firmware 4923) | ✅ |
-| Connect SKMC 1200 **D4**, certains **C3** (carte `spm188a`), **SKMC 1100 A1** | devrait marcher, non testée | ⚠️ non : ces cartes demandent une étape de plus (TWRP reconstruit). Faites le root avec le [guide de Toque](https://github.com/Wuki60/MrCuisineVibeConnect), puis installez Bae avec `tools\install-robot.ps1` |
+| Connect SKMC 1200 **D4** et certains **C3** (carte `spm188a`) | ✅ **testée** : c'est le robot du projet (firmware 4923) | ✅ **testé de bout en bout** sur ce robot, avec le TWRP standard |
+| Connect SKMC 1200 A1, B2, C3 (carte d'origine) | devrait marcher, non testée | devrait marcher (chaîne d'installation d'origine de Toque), non testé |
+| Connect **SKMC 1100 A1** | devrait marcher, non testée | ⚠️ non : Toque y reconstruit TWRP. Faites le root avec le [guide de Toque](https://github.com/Wuki60/MrCuisineVibeConnect), puis installez Bae avec `tools\install-robot.ps1` |
 | Connect SKMC 1200 **E5** ou plus récent | inconnu | ⚠️ non testé, ne pas lancer |
 | **Smart** SKMS 1200 | ❌ | ❌ |
 

@@ -150,6 +150,32 @@ function Test-BootImage([string]$path, [string]$what) {
     if ([Text.Encoding]::ASCII.GetString($head) -ne "ANDROID!") { Fail "$what is not an Android boot image (no ANDROID! header): do not continue." }
 }
 
+# TWRP 3.0.2's unzip cannot read the Magisk APK (zip-aligned: "invalid zip magic"). twrp-root.sh only needs
+# these files: copy them, unchanged, into a plain zip that old unzip reads.
+function New-MagiskFlat([string]$apk, [string]$dest) {
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $names = "assets/boot_patch.sh", "assets/util_functions.sh", "assets/stub.apk",
+        "lib/armeabi-v7a/libmagiskboot.so", "lib/armeabi-v7a/libmagiskinit.so", "lib/armeabi-v7a/libmagisk.so",
+        "lib/armeabi-v7a/libinit-ld.so", "lib/armeabi-v7a/libbusybox.so"
+    $tmp = "$dest.tmp"
+    if (Test-Path $tmp) { Remove-Item -Force $tmp }
+    $src = [IO.Compression.ZipFile]::OpenRead($apk)
+    try {
+        $out = [IO.Compression.ZipFile]::Open($tmp, "Create")
+        try {
+            foreach ($n in $names) {
+                $e = $src.GetEntry($n)
+                if (-not $e) { throw "$n missing from the Magisk APK" }
+                $ne = $out.CreateEntry($n, [IO.Compression.CompressionLevel]::Optimal)
+                $r = $e.Open(); $w = $ne.Open()
+                try { $r.CopyTo($w) } finally { $w.Dispose(); $r.Dispose() }
+            }
+        } finally { $out.Dispose() }
+    } finally { $src.Dispose() }
+    Move-Item -Force $tmp $dest
+    Ok "Magisk repacked for TWRP: $dest"
+}
+
 function Get-FlashTool {
     $exe = Get-ChildItem -Path $Work -Filter flash_tool.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $exe) { return $null }
@@ -392,7 +418,8 @@ function Step-Root {
     $magisk = Join-Path $Downloads "Magisk-v31.0.apk"
     # Same Magisk files, repacked: the old unzip of TWRP 3.0.2 cannot read the padded APK.
     $flat = Join-Path $Work "magisk-twrp.zip"
-    if (Test-Path $flat) { $magisk = $flat }
+    if (-not (Test-Path $flat)) { New-MagiskFlat $magisk $flat }
+    $magisk = $flat
     $key = Join-Path $env:USERPROFILE ".android\adbkey.pub"
     Say (Adb shell "rm -rf /tmp/magisk /tmp/orig /tmp/twrp-root.sh")
     Say (Adb push $magisk /tmp/magisk.apk)
