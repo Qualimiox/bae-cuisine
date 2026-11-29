@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bae best bae cuisine</title>
+<meta name="description" content="La nouvelle appli gratuite pour le robot Monsieur Cuisine Connect de Lidl : près de 2 000 recettes, le robot enchaîne tout seul, et ton téléphone le pilote sans rien installer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bae best bae cuisine : ton Monsieur Cuisine Connect, en mieux">
+<meta property="og:description" content="Près de 2 000 recettes, le robot enchaîne tout seul, et ton téléphone le pilote sans rien installer. Gratuit, sans pub, open source.">
+<meta property="og:image" content="https://rhaiza93.github.io/bae-cuisine/og.jpg">
+<meta property="og:url" content="https://rhaiza93.github.io/bae-cuisine/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a2f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='%231a1208'%3EBae%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --orange: #ff7a2f; --bg: #0d0f12; --card: #16191d; --line: rgba(255,255,255,.09); --ink: #f4f1ec; --mute: #a3a7ad; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: Oswald, sans-serif; font-weight: 700; line-height: 1.04; letter-spacing: -.005em; }
+  h1 { font-size: clamp(44px, 7vw, 84px); }
+  h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  h3 { font-size: 24px; font-weight: 500; }
+  em { font-style: normal; color: var(--orange); }
+  .eyebrow { font: 600 13px Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+  .lead { font-size: clamp(18px, 2vw, 21px); color: var(--mute); max-width: 640px; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: rgba(255,255,255,.04); transition: transform .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
+  .btn.main { background: var(--orange); color: #1a1208; border-color: transparent; }
+  .btn.main:hover { background: #ff8c4a; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(13,15,18,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 20px Oswald; text-decoration: none; }
+  .logo span { width: 34px; height: 34px; border-radius: 10px; background: var(--orange); color: #1a1208; display: grid; place-items: center; font-size: 14px; }
+  nav { display: flex; gap: 22px; font-size: 15px; color: var(--mute); }
+  nav a { text-decoration: none; } nav a:hover { color: var(--ink); }
+  @media (max-width: 720px) { nav { display: none; } }
+  .hero { position: relative; padding: 70px 0 40px; overflow: hidden;
+    background: radial-gradient(900px 600px at 80% 30%, rgba(255,122,47,.18), transparent 60%); }
+  .hero .shot { margin-top: 44px; border-radius: 22px; border: 1px solid var(--line); overflow: hidden; }
+  .stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 34px; }
+  .stats b { display: block; font: 700 40px Oswald; }
+  .stats span { color: var(--mute); font-size: 14px; }
+  @media (max-width: 560px) { .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; } .stats b { font-size: 32px; } }
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 32px; } }
+  .media { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  ul.check { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  ul.check li { padding-left: 32px; position: relative; color: var(--mute); }
+  ul.check li b { color: var(--ink); }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 6px; width: 18px; height: 18px; border-radius: 6px; background: rgba(255,122,47,.16);
+    box-shadow: inset 0 0 0 1.5px var(--orange); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .card p { color: var(--mute); margin-top: 8px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 15px; }
+  th, td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+  th:first-child, td:first-child { text-align: left; color: var(--ink); }
+  td { color: var(--mute); }
+  td.y { color: var(--ink); font-weight: 600; }
+  thead th { font: 600 13px Inter; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  thead th:last-child { color: var(--orange); }
+  .tablewrap { overflow-x: auto; }
+  .steps { counter-reset: s; display: grid; gap: 14px; margin-top: 34px; }
+  .steps .card { position: relative; padding-left: 74px; }
+  .steps .card::before { counter-increment: s; content: counter(s); position: absolute; left: 24px; top: 22px; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--orange); color: #1a1208; font: 700 18px Oswald; display: grid; place-items: center; }
+  .warn { margin-top: 24px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,122,47,.35); background: rgba(255,122,47,.07); color: var(--mute); font-size: 15px; }
+  .warn b { color: var(--ink); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--mute); margin-top: 10px; }
+  footer { padding: 50px 0 70px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
+  footer p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span>Bae</span>Bae best bae cuisine</a>
+    <nav><a href="#telephone">Téléphone</a><a href="#fonctions">Fonctions</a><a href="#comparer">Comparer</a><a href="#installer">Installer</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Pour le Monsieur Cuisine Connect · SKMC 1200</div>
+    <h1>Ton robot cuisine.<br><em>Ton téléphone</em> suit.</h1>
+    <p class="lead" style="margin-top:22px">Une nouvelle appli pour l'écran du robot Lidl, et une appli téléphone que <b>le robot sert lui-même</b> sur le Wi-Fi de la maison. Gratuit, sans pub, sans compte, open source.</p>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/rhaiza93/bae-cuisine/releases/latest">Télécharger l'APK</a>
+      <a class="btn" href="#demo">Voir la démo</a>
+      <a class="btn" href="https://github.com/rhaiza93/bae-cuisine">Code source</a>
+    </div>
+    <div class="stats">
+      <div><b>≈ 2 000</b><span>recettes dans le robot</span></div>
+      <div><b>0</b><span>appli à installer sur le téléphone</span></div>
+      <div><b>15</b><span>régimes et allergies</span></div>
+      <div><b>0 €</b><span>sans pub, sans compte</span></div>
+    </div>
+    <div class="shot"><img src="captures/hero.webp" alt="L'appli téléphone de Bae best bae cuisine" width="2400" height="1350"></div>
+  </div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">La démo</div>
+    <h2>30 secondes, <em>robot et téléphone</em>.</h2>
+    <div class="media" style="margin-top:36px">
+      <video src="video/bae-cuisine-demo.mp4" poster="og.jpg" controls muted playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<section id="telephone">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Le robot est aussi un serveur web</div>
+      <h2>Ouvre son adresse.<br><em>C'est tout.</em></h2>
+      <ul class="check">
+        <li><b>Pas d'App Store</b> : le téléphone ouvre l'adresse du robot dans le navigateur, Android comme iPhone.</li>
+        <li><b>Pas de compte, pas de cloud</b> : tout reste chez toi, dans le robot.</li>
+        <li><b>Toute la maison</b> partage le même frigo, les mêmes menus, les mêmes favoris.</li>
+        <li><b>Alertes</b> même écran verrouillé : « ajoute la crème », « c'est prêt ».</li>
+      </ul>
+    </div>
+    <div class="media"><img src="captures/serveur-web.webp" alt="Le robot sert l'appli téléphone sur le Wi-Fi" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="fonctions">
+  <div class="wrap">
+    <div class="eyebrow">Ce que tu peux faire</div>
+    <h2>Choisir, ranger, planifier, <em>cuisiner</em>.</h2>
+    <div class="media" style="margin-top:36px"><img src="captures/telephone.webp" alt="Les écrans de l'appli téléphone" loading="lazy"></div>
+    <div class="grid">
+      <div class="card"><h3>Le robot enchaîne seul</h3><p>Il hache, cuit, s'arrête et sonne pour les ajouts, pèse en direct et repart quand tu refermes le couvercle.</p></div>
+      <div class="card"><h3>« J'ai envie de… »</h3><p>« poulet et riz, léger, sans porc, 20 min » : il comprend, et corrige les fautes.</p></div>
+      <div class="card"><h3>Mon frigo</h3><p>300 ingrédients par rayon : les recettes où tout y est, puis celles où il manque une chose.</p></div>
+      <div class="card"><h3>Régimes et allergies</h3><p>Halal, végé, sans gluten, sans lactose… appliqués partout : accueil, recherche, menus.</p></div>
+      <div class="card"><h3>Menus et courses</h3><p>La semaine proposée, la liste de courses par rayon avec le prix estimé, le batch cooking dans le bon ordre.</p></div>
+      <div class="card"><h3>Pas à pas en 3D</h3><p>Le geste du robot animé, le réglage en gros et la dose à verser à chaque étape.</p></div>
+      <div class="card"><h3>Mettre de côté</h3><p>Tu dois hacher autre chose ? La recette attend, puis reprend où tu en étais.</p></div>
+      <div class="card"><h3>Petits pots</h3><p>Ail en poudre, herbes séchées : la dose est convertie à la place du frais.</p></div>
+      <div class="card"><h3>Prêt pour 19 h 30</h3><p>L'appli calcule quand commencer et te le rappelle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comparer">
+  <div class="wrap">
+    <div class="eyebrow">Comparer</div>
+    <h2>Par rapport à l'appli d'origine.</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Appli d'origine</th><th>Bae</th></tr></thead>
+        <tbody>
+          <tr><td>Recettes</td><td>catalogue Lidl, avec compte</td><td class="y">≈ 2 000, sans compte</td></tr>
+          <tr><td>Le robot enchaîne toute la recette</td><td>non</td><td class="y">oui</td></tr>
+          <tr><td>Appli téléphone</td><td>non</td><td class="y">oui, sans installation</td></tr>
+          <tr><td>Régimes et allergies</td><td>non</td><td class="y">15</td></tr>
+          <tr><td>Frigo, menus, courses avec prix</td><td>non</td><td class="y">oui</td></tr>
+          <tr><td>Balance sans le poids du couvercle</td><td>non</td><td class="y">oui</td></tr>
+          <tr><td>Fonctionne sans Internet</td><td>non</td><td class="y">oui</td></tr>
+          <tr><td>Pub, compte, collecte de données</td><td>compte obligatoire</td><td class="y">aucun</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="installer">
+  <div class="wrap">
+    <div class="eyebrow">Installer</div>
+    <h2>Une fois, <em>pour de bon</em>.</h2>
+    <div class="steps">
+      <div class="card"><h3>Préparer le robot</h3><p>Sauvegarde, accès root et ADB par Wi-Fi, en suivant le <a href="https://github.com/rhaiza93/bae-cuisine/blob/main/docs/INSTALLATION.fr.md">guide d'installation</a>. Un script PowerShell automatise la plupart des étapes.</p></div>
+      <div class="card"><h3>Installer l'APK</h3><p>Télécharger <a href="https://github.com/rhaiza93/bae-cuisine/releases/latest">la dernière version</a>, puis <code>adb install -r BaeCuisine.apk</code>.</p></div>
+      <div class="card"><h3>Ouvrir sur le téléphone</h3><p><code>http://&lt;adresse du robot&gt;:8080</code>, puis le code affiché dans Réglages › Connexion.</p></div>
+    </div>
+    <div class="warn"><b>À savoir avant de commencer :</b> compter 1 à 2 heures la première fois, avec un PC Windows et un câble USB-A mâle / mâle. Il faut ouvrir la trappe sous le robot et le rooter : une erreur peut rendre la tablette inutilisable, et la garantie peut ne plus s'appliquer. Lis tout le guide avant de te lancer.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2>FAQ</h2>
+    <div style="margin-top:32px">
+      <details><summary>Ça marche sur mon robot ?</summary><p>Testé sur le Monsieur Cuisine Connect SilverCrest SKMC 1200 (Android 6). Les autres modèles (Smart, Trend) ne sont pas pris en charge.</p></details>
+      <details><summary>Je peux revenir à l'appli d'origine ?</summary><p>Oui : elle reste installée, et un bouton dans les Réglages l'ouvre à tout moment.</p></details>
+      <details><summary>Où sont les recettes Lidl ?</summary><p>Le robot les télécharge lui-même depuis monsieur-cuisine.com, pour son propriétaire. Aucune recette Lidl n'est dans le dépôt.</p></details>
+      <details><summary>C'est sûr ?</summary><p>L'appli téléphone ne marche que sur le Wi-Fi de la maison, après appairage avec un code. Le robot revérifie toutes les limites (vitesse en chauffe, couvercle, durées). Détails dans <a href="https://github.com/rhaiza93/bae-cuisine/blob/main/docs/SECURITE.md">SECURITE.md</a>.</p></details>
+      <details><summary>C'est vraiment gratuit ?</summary><p>Oui, sous licence MIT, sans pub ni compte. Un don est possible depuis les Réglages, rien de plus.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Bae best bae cuisine</b> · <a href="https://github.com/rhaiza93/bae-cuisine">GitHub</a> · licence MIT</p>
+    <p>Projet indépendant, sans lien avec Lidl, SilverCrest ni Hoyer. Monsieur Cuisine est une marque de son propriétaire, citée pour indiquer la compatibilité.</p>
+  </div>
+</footer>
+
+</body>
+</html>

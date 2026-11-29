@@ -4,6 +4,8 @@
 
 ![Bae best bae cuisine](docs/captures/hero.webp)
 
+**Site : https://rhaiza93.github.io/bae-cuisine/** · [Télécharger l'APK](https://github.com/rhaiza93/bae-cuisine/releases/latest)
+
 Le robot de Lidl (SilverCrest **SKMC 1200**) est une bonne machine, mais son appli date. **Bae best bae
 cuisine** la remplace sur l'écran du robot. Et le robot devient **son propre serveur web** : n'importe quel
 téléphone de la maison ouvre son adresse et le pilote. Gratuit, sans pub, sans compte, open source.
