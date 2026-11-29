@@ -1,0 +1,575 @@
+package app.toque.core.cook
+
+import app.toque.core.machine.Accessory
+import app.toque.core.machine.JobSpec
+import app.toque.core.machine.JobState
+import app.toque.core.machine.Limits
+import app.toque.core.machine.SafetyPolicy
+import app.toque.core.machine.Snapshot
+import app.toque.core.machine.Verdict
+import app.toque.core.recipes.StepMachine
+import app.toque.core.recipes.StepProgram
+import kotlin.math.ceil
+import kotlin.math.roundToLong
+
+/**
+ * Ce que le moteur de cuisson demande à la machine. Il ne pilote JAMAIS le matériel lui-même :
+ * chaque réglage part en [JobSpec] vers MachineController, qui applique Safety.kt et peut refuser.
+ * Les réponses ([Verdict]) peuvent arriver plus tard, sur un autre fil.
+ */
+interface CookDriver {
+    fun start(spec: JobSpec, done: (Verdict) -> Unit)
+    /** Arrête le programme en cours (toujours accepté par le contrôleur). */
+    fun stop()
+    fun turboDown(accessory: Accessory, done: (Verdict) -> Unit)
+    fun turboUp()
+    fun beep(kind: String) {}
+    /** Journal : niveau 'I' (info), 'A' (attention), 'E' (erreur). */
+    fun journal(level: Char, tag: String, msg: String) {}
+}
+
+/**
+ * Cuisson autonome : portage de createEngine() de tools/web-dev/autonomie.js.
+ *
+ * Le robot enchaîne seul les réglages ; il s'arrête pour un « ajout » (pesée + cycle du couvercle) ou un geste
+ * « à toi », et repart après un décompte de 5 s. Différence avec le simulateur : le temps d'une étape est celui
+ * que mesure MachineController (instantanés), pas une horloge locale ; une étape ne s'enchaîne qu'une fois le
+ * programme précédent terminé (moteur arrêté). Tout refus de Safety met la cuisson en pause avec son message.
+ *
+ * Fil d'exécution : toutes les méthodes publiques sont synchronisées.
+ */
+class CookEngine(
+    private val driver: CookDriver,
+    private val wall: () -> Long = System::currentTimeMillis,
+    /** Exiger le capteur du bol (réglage « bol obligatoire »), comme MachineController. */
+    @Volatile var requireBowl: Boolean = false,
+) {
+    class Add(val label: String, val grams: Int, var startWeight: Int) {
+        /** Poids de départ couvercle fermé, puis couvercle ouvert (le couvercle pèse aussi) ; null tant qu'il n'est pas stable. */
+        var closed: Int? = null
+        var open: Int? = null
+        /** Dernier ajout mesuré, stable, couvercle ouvert. */
+        var gotOpen = 0
+        var enteredAt = 0L
+        var openedAt = 0L
+    }
+
+    // Poids stable : le doigt sur l'écran ou le couvercle qu'on ferme font monter la balance de plusieurs kilos.
+    private var steadyWeight = 0
+    private var steadySince = 0L
+    private var lastCookAt = Long.MIN_VALUE / 4
+    /** Couvercle posé sans être verrouillé : son poids ne compte pas comme un ingrédient. */
+    val lid = app.toque.core.machine.LidTracker()
+
+    private class Run(val r: CookPlan, var hotBlendOk: Boolean, val from: String, val startedAt: Long, val scale: Double = 1.0) {
+        var step = 0
+        var phase = ""
+        var remaining = 0L
+        var stepMs = 0L
+        var add: Add? = null
+        var sawOpen = false
+        var lidCycled = false
+        var held = false
+        var countdownMs = 0L
+        var pending = 0
+        var finish: List<String> = emptyList()
+        var message = ""
+        var hotPause = false
+        // programme soumis à MachineController pour l'étape en cours
+        var jobLabel: String? = null
+        var jobAccepted = false
+        var jobSawActive = false
+        var jobMs = 0L
+        var jobAcceptedAt = 0L
+        // Turbo : coups de 1 s
+        var turboOn = false
+        var turboPending = false
+        var turboRetryAt = 0L
+        var pulsesLeft = 0
+        var turboOnAt = 0L
+        var turboOffAt = NEVER
+    }
+
+    private val lock = Any()
+    private var run: Run? = null
+    private var snap = Snapshot()
+    private var now = 0L
+    private var lastTick = Long.MIN_VALUE
+    /** Change à chaque arrêt : une réponse arrivée après coup est ignorée. */
+    private var gen = 0
+
+    val active: Boolean get() = synchronized(lock) { run.let { it != null && it.phase != DONE && it.phase != STOPPED } }
+    val phase: String get() = synchronized(lock) { run?.phase ?: "" }
+
+    // ------------------------------------------------------------------ état machine
+    private val lidOpen get() = snap.lidOpen
+    private val bowl get() = !requireBowl || !snap.hasSample || snap.bowlDetected
+    private val tempC get() = snap.actualTempC
+    private val steps get() = run!!.r.steps
+
+    /** Dernier instantané reçu (sans faire avancer le temps). */
+    fun observe(s: Snapshot) = synchronized(lock) { snap = s }
+
+    // ------------------------------------------------------------------ commandes
+
+    /** Cuisson mise de côté : de quoi reprendre exactement où on était. [remainingMs] 0 : l'étape se refait depuis son début. */
+    class Parked(val id: String, val title: String, val step: Int, val steps: Int, val remainingMs: Long, val scale: Double)
+
+    /** Où en est la cuisson, null si rien à garder (aucune, finie, ou réglage manuel). */
+    fun where(): Parked? = synchronized(lock) {
+        val r = run ?: return null
+        if (r.phase == DONE || r.phase == STOPPED || r.r.id == "manuel") return null
+        val i = if (r.phase == COUNTDOWN) r.pending else r.step
+        val m = r.r.steps.getOrNull(i)?.machine
+        val left = when (r.phase) {
+            COOKING, PAUSED -> r.remaining.coerceAtLeast(0)
+            COUNTDOWN -> (m?.seconds ?: 0) * 1000L
+            else -> 0L
+        }
+        Parked(r.r.id, r.r.title, i, r.r.steps.size, if (m == null) 0 else left, r.scale)
+    }
+
+    /** Met la cuisson de côté : tout s'arrête et le robot redevient libre. */
+    fun park(): Parked? = synchronized(lock) {
+        val p = where() ?: return null
+        motorOff()
+        driver.journal('I', "programme", "mis de côté : « ${p.title} » (étape ${p.step + 1})")
+        run = null
+        p
+    }
+
+    /** Lance une recette (ou la reprend à l'étape [at]) ; renvoie le message de refus, ou null. Une reprise attend toujours « Reprendre ». */
+    fun start(plan: CookPlan, hotBlendOk: Boolean, from: String = "robot", scale: Double = 1.0, at: Int = 0, remainingMs: Long = 0): String? = synchronized(lock) {
+        val cur = run
+        if (cur != null && cur.phase != DONE && cur.phase != STOPPED) return "Une cuisson est déjà en cours."
+        if (plan.steps.none { it.machine != null }) return "Aucun réglage du robot dans cette recette."
+        if (!snap.ready) return "Robot pas prêt : " + (snap.faultMessage.ifEmpty { snap.link.label }) + "."
+        if (snap.busy) return "Le robot est occupé : arrête d'abord le programme lancé sur son écran."
+        if (!bowl) return "Bol absent : mets le bol en place."
+        if (plan.hotBlend && !hotBlendOk) return "Autorise le mixage chaud pour lancer cette recette."
+        val back = at in 1 until plan.steps.size || (at == 0 && remainingMs > 0)
+        if (!back && lidOpen && plan.steps.firstOrNull()?.stop == Stop.AUTO) return "Ferme le couvercle du robot."
+        val r = Run(plan, hotBlendOk, from, wall(), scale)
+        run = r
+        driver.journal('I', "programme", "démarré : « ${plan.title} » (${plan.steps.size} étape${if (plan.steps.size > 1) "s" else ""}, depuis le $from)" + if (back) ", reprise à l'étape ${at + 1}" else "")
+        if (!back) { enter(0); return null }
+        val m = plan.steps[at].machine
+        if (m != null && (remainingMs > 0 || plan.steps[at].stop == Stop.AUTO)) {
+            // ingrédients déjà versés : on repart en pause, avec le temps qui restait
+            r.step = at
+            r.stepMs = if (m.program == StepProgram.TURBO) pulses(m) * 2000L - 1000 else m.seconds * 1000L
+            r.remaining = if (remainingMs in 1..r.stepMs) remainingMs else r.stepMs
+            r.pulsesLeft = pulses(m)
+            r.turboOffAt = NEVER
+            r.phase = PAUSED
+            r.message = "Reprise : vérifie le bol, puis touche Reprendre."
+        } else enter(at)
+        return null
+    }
+
+    /** Commande de l'appli (pause, resume, stop, added, wait, timer, skip, clear) ; message de refus ou null. */
+    fun control(action: String, minutes: Double? = null): String? = synchronized(lock) {
+        val r = run ?: return "Aucune cuisson en cours."
+        when (action) {
+            "pause" -> {
+                if (r.phase != COOKING) return "Rien à mettre en pause."
+                motorOff(); r.phase = PAUSED; r.message = "En pause"; null
+            }
+            "resume" -> {
+                if (r.phase != PAUSED) return "La cuisson n'est pas en pause."
+                if (lidOpen) return "Ferme le couvercle pour reprendre."
+                if (r.hotPause) { r.hotBlendOk = true; r.hotPause = false }   // Reprendre = accord explicite (hotBlendConfirmed)
+                cook(r.step, r.remaining > 0); null
+            }
+            "stop" -> {
+                // « Stop » du téléphone = tout s'arrête, y compris un programme lancé sur l'écran du robot
+                motorOff(); driver.stop(); driver.turboUp(); r.phase = STOPPED; r.message = "Cuisson arrêtée"; null
+            }
+            "added" -> {
+                if (r.phase == TIMER) { enter(r.step + 1); return null }
+                if (r.phase != ADD && r.phase != HAND) return "Le robot n'attend rien pour l'instant."
+                if (steps[r.step].machine != null && lidOpen) return "Ferme le couvercle, le robot repart ensuite."
+                resolve(); null
+            }
+            "wait" -> {
+                if (r.phase != COUNTDOWN) return "Pas de reprise en cours."
+                r.step = r.pending; enter(r.pending); r.held = true; null
+            }
+            "timer" -> {
+                if (r.phase != HAND) return "Pas de minuteur pour cette étape."
+                val m = minutes?.takeIf { !it.isNaN() && it != 0.0 } ?: 1.0
+                r.phase = TIMER; r.stepMs = (maxOf(1.0, m).coerceAtMost(24 * 60.0) * 60_000).roundToLong(); r.remaining = r.stepMs; null
+            }
+            "skip" -> {
+                // étape facultative (« si nécessaire… », « sinon passer ») : on ne la fait pas, on passe à la suivante
+                if (r.phase != ADD && r.phase != HAND) return "Rien à passer pour l'instant."
+                r.add = null; enter(r.step + 1); null
+            }
+            "clear" -> {
+                if (r.phase != DONE && r.phase != STOPPED) return "Arrête d'abord la cuisson."
+                run = null; null
+            }
+            else -> "Action inconnue."
+        }
+    }
+
+    /** Arrêt sans condition (serveur coupé, appli fermée). */
+    fun abort() = synchronized(lock) {
+        val r = run ?: return
+        if (r.phase != DONE && r.phase != STOPPED) { motorOff(); r.phase = STOPPED; r.message = "Cuisson arrêtée" }
+    }
+
+    // ------------------------------------------------------------------ déroulement
+
+    /** À appeler régulièrement (~5 fois par seconde) avec l'horloge monotone et le dernier instantané. */
+    fun tick(nowMs: Long, s: Snapshot) = synchronized(lock) {
+        snap = s
+        val dt = if (lastTick == Long.MIN_VALUE) 0L else (nowMs - lastTick).coerceIn(0, 1_000)
+        lastTick = nowMs
+        now = nowMs
+        if (Math.abs(s.weightG - steadyWeight) > STEADY_G) { steadyWeight = s.weightG; steadySince = nowMs }
+        lid.feed(nowMs, s)
+        val r = run ?: return watch(null)
+        // suivi du couvercle : ouvert puis refermé = « j'ai ajouté »
+        if (s.lidOpen) r.sawOpen = true
+        if (!s.lidOpen && r.sawOpen) r.lidCycled = true
+        when (r.phase) {
+            COOKING -> { lastCookAt = now; cookingTick(r, dt) }
+            TIMER -> {
+                r.remaining -= dt
+                if (r.remaining <= 0) { driver.beep("alert"); enter(r.step + 1) }
+            }
+            ADD -> {
+                if (r.held) return
+                val a = r.add
+                val steady = now - steadySince >= STEADY_MS
+                val weightOk = a == null || weighed(a, s, steady, r.sawOpen)
+                val machineStep = steps[r.step].machine != null
+                if (machineStep && weightOk && !s.lidOpen && (r.lidCycled || (a != null && r.sawOpen))) resolve()
+                else if (!machineStep && a != null && weightOk && r.sawOpen) resolve()
+            }
+            COUNTDOWN -> {
+                if (s.lidOpen) { enter(r.pending); r.message = "Couvercle ouvert : reprise annulée."; return }
+                r.countdownMs -= dt
+                if (r.countdownMs <= 0) cook(r.pending)
+            }
+        }
+        watch(run)
+    }
+
+    // journal du déroulement (watch() du simulateur)
+    private var wKey: Run? = null
+    private var wStep = -1
+    private var wPhase = ""
+
+    private fun watch(r: Run?) {
+        if (r !== wKey) {
+            val old = wKey
+            if (old != null && wPhase != DONE && wPhase != STOPPED) driver.journal('I', "programme", "arrêté avant la fin : « ${old.r.title} » (étape ${wStep + 1})")
+            wKey = r; wStep = -1; wPhase = ""
+        }
+        if (r == null) return
+        if (r.step != wStep && r.phase != DONE) steps.getOrNull(r.step)?.let { driver.journal('I', "programme", "étape ${r.step + 1}/${steps.size} : " + it.text.take(140)) }
+        if (r.phase != wPhase) {
+            val what = when (r.phase) {
+                ADD -> "arrêt : ajout d'ingrédients"; HAND -> "arrêt : geste à faire"; DONE -> "terminé : « ${r.r.title} »"
+                PAUSED -> "en pause" + if (r.message.isNotEmpty()) " (${r.message})" else ""
+                COUNTDOWN -> "reprise dans quelques secondes"; COOKING -> "le robot travaille"; STOPPED -> "arrêté : « ${r.r.title} »"
+                else -> "phase « ${r.phase} »"
+            }
+            driver.journal(if (r.phase == PAUSED) 'A' else 'I', "programme", what)
+        }
+        wStep = r.step; wPhase = r.phase
+    }
+
+    private fun cookingTick(r: Run, dt: Long) {
+        val m = steps[r.step].machine ?: return enter(r.step + 1, true)
+        if (lidOpen) { motorOff(); r.phase = PAUSED; r.message = "Couvercle ouvert : pause."; return }
+        if (m.program == StepProgram.TURBO) return turboTick(r, m)
+        if (r.jobLabel == null || !r.jobAccepted) return
+        val s = snap
+        val mine = s.jobLabel == r.jobLabel
+        if (!mine) {
+            // programme effacé ou remplacé depuis l'écran du robot
+            if (r.jobSawActive) interrupted(r, "programme arrêté sur le robot")
+            else if (now - r.jobAcceptedAt > START_TIMEOUT_MS) interrupted(r, "le robot n'a pas démarré l'étape")
+            return
+        }
+        when (s.state) {
+            JobState.STARTING, JobState.RUNNING, JobState.STOPPING -> {
+                r.jobSawActive = true
+                r.remaining = (r.jobMs - s.elapsedMs).coerceAtLeast(0)
+            }
+            JobState.PAUSED -> {
+                // le contrôleur a suspendu l'étape (couvercle, sécurité) : on l'arrête et on attend « Reprendre »
+                r.jobSawActive = true
+                r.remaining = (r.jobMs - s.elapsedMs).coerceAtLeast(0)
+                motorOff()
+                r.phase = PAUSED
+                r.message = if (s.lidOpen || s.pauseReason == "LID") "Couvercle ouvert : pause." else "Interrompu par la sécurité du robot."
+                driver.journal('A', "sécurité", "cuisson : étape ${r.step + 1} suspendue par le contrôleur (${s.pauseReason.ifEmpty { "?" }})")
+            }
+            JobState.FINISHED -> if (r.jobSawActive || now - r.jobAcceptedAt > START_TIMEOUT_MS) {
+                r.jobLabel = null
+                r.remaining = 0
+                next(r)
+            }
+            JobState.ABORTED -> if (r.jobSawActive || now - r.jobAcceptedAt > START_TIMEOUT_MS) {
+                interrupted(r, s.faultMessage.ifEmpty { s.endReason.ifEmpty { "arrêté" } })
+            }
+            null -> Unit
+        }
+    }
+
+    /** Étape machine finie : la suivante si elle s'enchaîne, sinon l'arrêt suivant. */
+    private fun next(r: Run) {
+        val n = steps.getOrNull(r.step + 1)
+        if (n != null && n.stop == Stop.AUTO) cook(r.step + 1) else enter(r.step + 1, true)
+    }
+
+    private fun interrupted(r: Run, why: String) {
+        r.jobLabel = null
+        motorOff()
+        r.phase = PAUSED
+        r.message = "Étape interrompue : $why."
+        driver.journal('A', "sécurité", "cuisson « ${r.r.title} » : étape ${r.step + 1} interrompue : $why")
+    }
+
+    private fun done(i: Int) {
+        val r = run!!
+        motorOff()
+        r.phase = DONE
+        r.finish = steps.drop(i).filter { it.stop == Stop.END }.map { it.text }
+        driver.beep("alert")
+    }
+
+    /**
+     * Ingrédient versé ? La base envoie 0 g tant que le programme tourne, puis le vrai poids une fois arrêtée (relevé le
+     * 24/11) : le poids de départ suit donc la balance quelques secondes, sinon tout le bol passerait pour l'ingrédient.
+     * On compare toujours couvercle fermé à couvercle fermé, ouvert à ouvert.
+     */
+    private fun weighed(a: Add, s: Snapshot, steady: Boolean, sawOpen: Boolean): Boolean {
+        val w = if (s.lidOpen && lid.lidOn) s.weightG - (lid.lidWeight ?: 0) else s.weightG
+        if (!s.lidOpen) {
+            a.openedAt = 0L
+            if (!sawOpen && steady && (a.closed == null || now - a.enteredAt < SETTLE_MS)) a.closed = s.weightG
+        } else {
+            if (a.openedAt == 0L) a.openedAt = now
+            if (steady && a.open == null && now - a.openedAt >= STEADY_MS && bowlHere(s)) a.open = w
+            val o = a.open
+            if (o != null && steady) a.gotOpen = w - o
+        }
+        val c = a.closed
+        // ce qui est versé, sans le poids du couvercle : ouvert on compare à ouvert, fermé à fermé ; si on ne l'a jamais vu fermé, on garde la mesure ouverte
+        val got = if (s.lidOpen) a.open?.let { w - it } ?: 0 else if (c != null && steady) maxOf(a.gotOpen, s.weightG - c) else a.gotOpen
+        a.startWeight = s.weightG - got
+        val need = a.grams * 0.95
+        if (!steady) return false
+        // fermé, et déjà pesé fermé avant : c'est la mesure sûre ; la mesure ouverte ne suffit plus (couvercle posé trop tôt)
+        if (!s.lidOpen && c != null) return s.weightG - c >= need || (a.gotOpen >= need && s.weightG - c >= a.grams * 0.5 - 25)
+        return a.gotOpen >= need
+    }
+
+    private fun bowlHere(s: Snapshot) = !s.hasSample || s.bowlDetected
+
+    private fun enter(i: Int, chainedFromCook: Boolean = false) {
+        val r = run!!
+        r.step = i
+        r.message = ""
+        val s = steps.getOrNull(i)
+        if (s == null || s.stop == Stop.END) return done(i)
+        if (s.stop == Stop.ADD || s.stop == Stop.HAND) {
+            motorOff()
+            r.phase = s.stop
+            r.add = s.weigh?.let {
+                Add(it.label, it.grams, snap.weightG).apply {
+                    enteredAt = now
+                    // rien n'a tourné récemment : le poids affiché est déjà le bon
+                    if (!lidOpen && now - steadySince >= STEADY_MS && now - lastCookAt > SETTLE_MS) closed = snap.weightG
+                }
+            }
+            r.sawOpen = lidOpen; r.lidCycled = false; r.held = false
+            driver.beep("alert")
+            return
+        }
+        // étape enchaînée
+        if (chainedFromCook) return cook(i)
+        countdown(i)
+    }
+
+    private fun countdown(i: Int) {
+        val r = run!!
+        motorOff()
+        r.phase = COUNTDOWN; r.pending = i; r.countdownMs = COUNTDOWN_MS
+        driver.beep("short")
+    }
+
+    private fun cook(i: Int, keepRemaining: Boolean = false) {
+        val r = run!!
+        val s = steps[i]
+        r.step = i
+        val m = s.machine ?: return enter(i + 1, true)
+        if (lidOpen) { r.phase = PAUSED; r.message = "Couvercle ouvert : ferme-le pour continuer."; motorOff(); return }
+        if (!bowl) { r.phase = PAUSED; r.message = "Bol absent."; motorOff(); return }
+        // Safety.kt juge sur la température RÉELLE du contenu (bol déjà chaud avant la recette, par ex.)
+        val hotNow = tempC >= 60
+        if (m.program == StepProgram.TURBO && hotNow) { r.phase = PAUSED; r.message = "Turbo refusé : contenu à $tempC °C (60 °C maximum)."; motorOff(); return }
+        if ((s.hot || (hotNow && m.program != StepProgram.TURBO && m.tempC == 0 && (m.program == StepProgram.KNEAD || m.speed >= 4))) && !r.hotBlendOk) {
+            r.phase = PAUSED; r.hotPause = true; r.message = HOT_MESSAGE; motorOff(); return
+        }
+        r.phase = COOKING; r.message = ""
+        // Turbo : N coups de 1 s séparés de 1 s (Safety.kt : 3 s max par appui), jamais N secondes d'affilée
+        if (!keepRemaining) {
+            r.stepMs = if (m.program == StepProgram.TURBO) pulses(m) * 2000L - 1000 else m.seconds * 1000L
+            r.remaining = r.stepMs
+            r.pulsesLeft = pulses(m)
+            r.turboOffAt = NEVER
+        }
+        if (m.program == StepProgram.TURBO) return turboTick(r, m)
+        if (r.remaining < Limits.MIN_MS) { r.remaining = 0; return next(r) }   // reste < 1 s : étape finie
+        val label = "${r.r.title.take(60)} · étape ${i + 1}"
+        val base = m.toJob(label, r.hotBlendOk) ?: return
+        // reprise : seulement le temps restant
+        val spec = if (r.remaining == base.totalMs) base
+        else base.copy(totalMs = r.remaining, phases = if (base.cyclic) base.phases else base.phases.map { it.copy(durationMs = r.remaining) })
+        submit(r, spec)
+    }
+
+    private fun pulses(m: StepMachine) = (if (m.seconds > 0) m.seconds else m.pulses).coerceIn(1, 10)
+
+    private fun submit(r: Run, spec: JobSpec) {
+        val g = ++gen
+        r.jobLabel = spec.label; r.jobAccepted = false; r.jobSawActive = false; r.jobMs = spec.totalMs
+        driver.start(spec) { v -> onStart(g, v) }
+    }
+
+    private fun onStart(g: Int, v: Verdict) = synchronized(lock) {
+        val r = run
+        // réponse périmée : l'arrêt envoyé entre-temps passe après ce démarrage (messages traités dans l'ordre)
+        if (r == null || g != gen || r.phase != COOKING) return
+        if (v.ok) { r.jobAccepted = true; r.jobAcceptedAt = now; return }
+        r.jobLabel = null
+        refused(r, v)
+    }
+
+    /**
+     * Turbo : [Run.pulsesLeft] coups de 1 s, au moins 1 s entre deux. Chaque coup est un appui soumis au contrôleur
+     * (Turbo à froid seulement, moteur arrêté, 3 s max) : s'il refuse parce que le moteur ralentit encore, on attend.
+     */
+    private fun turboTick(r: Run, m: StepMachine) {
+        if (r.turboOn && now - r.turboOnAt >= TURBO_PULSE_MS) {
+            driver.turboUp()
+            r.turboOn = false
+            r.pulsesLeft--
+            r.turboOffAt = now
+        }
+        r.remaining = maxOf(0L, r.pulsesLeft * 2000L - 1000 - (if (r.turboOn) now - r.turboOnAt else 0L))
+        if (r.pulsesLeft <= 0 && !r.turboOn && !r.turboPending) { motorOff(); r.remaining = 0; return next(r) }
+        if (!r.turboOn && !r.turboPending && now - r.turboOffAt >= TURBO_PULSE_MS && now >= r.turboRetryAt) {
+            if (r.turboOffAt != NEVER && now - r.turboOffAt > START_TIMEOUT_MS) return interrupted(r, "le moteur ne s'arrête pas entre deux coups de Turbo")
+            if (snap.motorOn || snap.rpm > 0) return   // le contrôleur refuserait (« moving ») : on attend l'arrêt
+            r.turboPending = true
+            val g = gen
+            driver.turboDown(m.accessory) { v -> onTurbo(g, v) }
+        }
+    }
+
+    private fun onTurbo(g: Int, v: Verdict) = synchronized(lock) {
+        val r = run
+        if (r == null || g != gen || r.phase != COOKING) return
+        r.turboPending = false
+        when {
+            v.ok -> { r.turboOn = true; r.turboOnAt = now }
+            // moteur pas encore arrêté depuis le coup précédent : on réessaie un peu plus tard
+            v.violations.all { it.code == "moving" } -> r.turboRetryAt = now + 200
+            else -> refused(r, v)
+        }
+    }
+
+    private fun refused(r: Run, v: Verdict) {
+        motorOff()
+        r.phase = PAUSED
+        if (v.has(SafetyPolicy.HOT_BLEND)) { r.hotPause = true; r.message = HOT_MESSAGE }
+        else r.message = "Refusé par la sécurité du robot : " + v.violations.joinToString(" ; ") { it.message } + "."
+        driver.journal('A', "sécurité", "cuisson « ${r.r.title} » : étape ${r.step + 1} refusée : " +
+            v.violations.joinToString(" ; ") { it.code + " — " + it.message })
+    }
+
+    /** Coupe ce que le moteur de cuisson a lancé (et seulement ça : un programme de l'écran du robot n'est pas touché). */
+    private fun motorOff() {
+        val r = run ?: return
+        gen++
+        if (r.jobLabel != null) { driver.stop(); r.jobLabel = null }
+        r.jobAccepted = false
+        if (r.turboOn || r.turboPending) { driver.turboUp(); r.turboOn = false; r.turboPending = false }
+    }
+
+    private fun resolve() {
+        val r = run!!
+        val i = r.step
+        val s = steps[i]
+        r.add = null
+        if (s.machine != null) countdown(i)
+        else {
+            val n = steps.getOrNull(i + 1)
+            if (n?.machine != null && n.stop == Stop.AUTO) countdown(i + 1) else enter(i + 1)
+        }
+    }
+
+    // ------------------------------------------------------------------ vue (même forme que view() du simulateur)
+
+    fun view(): Map<String, Any?>? = synchronized(lock) {
+        val r = run ?: return null
+        val all = r.r.steps
+        val i = if (r.phase == COUNTDOWN) r.pending else r.step
+        val s = all.getOrNull(i)
+        var nextStop: Map<String, Any?>? = null
+        if (r.phase == COOKING) {
+            var inMs = maxOf(0L, r.remaining)
+            for (k in r.step + 1 until all.size) {
+                val x = all[k]
+                if (x.stop == Stop.AUTO) { inMs += (x.machine?.seconds ?: 0) * 1000L; continue }
+                nextStop = linkedMapOf("text" to if (x.stop == Stop.END) "Fin de la recette" else x.text, "inMs" to inMs)
+                break
+            }
+        }
+        var chained = 1
+        while (all.getOrNull(r.step + chained)?.stop == Stop.AUTO) chained++
+        val a = r.add
+        linkedMapOf(
+            "recipeId" to r.r.id, "startedAt" to r.startedAt, "title" to r.r.title, "step" to i, "steps" to all.size, "phase" to r.phase,
+            "text" to (s?.text ?: ""), "setting" to s?.machine?.let { settingMap(it) },
+            "remainingMs" to maxOf(0L, r.remaining), "stepMs" to r.stepMs,
+            "countdown" to ceil(r.countdownMs / 1000.0).toLong().coerceAtLeast(0),
+            "add" to a?.let { linkedMapOf("label" to it.label, "grams" to it.grams, "startWeight" to it.startWeight) },
+            "lidCycled" to r.lidCycled, "next" to (all.getOrNull(i + 1)?.text ?: ""), "nextStop" to nextStop, "chained" to chained,
+            "finish" to r.finish, "timerMinutes" to (s?.timerMinutes ?: 0), "message" to r.message, "from" to r.from, "scale" to r.scale,
+        )
+    }
+
+    companion object {
+        const val COOKING = "cooking"
+        const val ADD = "add"
+        const val HAND = "hand"
+        const val COUNTDOWN = "countdown"
+        /** Poids stable : écart toléré et durée. */
+        const val STEADY_G = 5
+        const val STEADY_MS = 1_200L
+        const val SETTLE_MS = 8_000L
+        const val PAUSED = "paused"
+        const val DONE = "done"
+        const val STOPPED = "stopped"
+        const val TIMER = "timer"
+        const val COUNTDOWN_MS = 5_000L
+        const val TURBO_PULSE_MS = 1_000L
+        private const val NEVER = Long.MIN_VALUE / 4
+        /** Sans signe du programme accepté au bout de ce délai : l'étape est considérée interrompue. */
+        const val START_TIMEOUT_MS = 10_000L
+        const val HOT_MESSAGE = "Contenu chaud : appuie sur Reprendre pour autoriser le mixage (bouchon en place)."
+
+        fun settingMap(m: StepMachine): Map<String, Any?> = linkedMapOf(
+            "program" to m.program.key, "seconds" to m.seconds, "speed" to m.speed, "tempC" to m.tempC,
+            "reverse" to m.reverse, "accessory" to m.accessory.name.lowercase(), "pulses" to m.pulses,
+        )
+    }
+}

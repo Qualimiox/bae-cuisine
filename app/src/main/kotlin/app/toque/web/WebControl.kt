@@ -1,0 +1,171 @@
+package app.toque.web
+
+import android.os.Handler
+import android.os.Looper
+import app.toque.Sessions
+import app.toque.ToqueApp
+import app.toque.core.json.Json
+import java.net.Inet4Address
+import java.net.NetworkInterface
+import java.util.concurrent.Executors
+
+/**
+ * Marche/arrêt du serveur de l'appli téléphone (Réglages › Appli téléphone), dans le processus de l'interface.
+ * Les appels publics se font sur le fil principal ; l'ouverture du port se fait à part.
+ */
+object WebControl {
+    enum class State { OFF, STARTING, ON, FAILED }
+
+    @Volatile var state = State.OFF
+        private set
+    @Volatile var port = 0
+        private set
+    /** Code d'appairage affiché sur le robot (vide si le serveur est arrêté). */
+    @Volatile var code = ""
+        private set
+
+    /** Prévenu (fil principal) à chaque changement d'état ou de code. */
+    var onChange: (() -> Unit)? = null
+
+    private val main = Handler(Looper.getMainLooper())
+    private val exec = Executors.newSingleThreadExecutor { r -> Thread(r, "toque-web-ctl").apply { isDaemon = true } }
+    private var server: WebServer? = null
+    private var unsubscribe: (() -> Unit)? = null
+    private var cook: WebCook? = null
+    /** Données partagées avec les téléphones (semaine, rappels) ; null tant que le serveur n'a jamais démarré. */
+    val store: UserStore? get() = cook?.service?.store
+    fun syncProfile() { cook?.syncProfile() }
+
+    /** Rappel « Prêt pour » arrivé à l'heure : montré et sonné sur l'écran du robot. */
+    @Volatile var onReminder: ((String, String) -> Unit)? = null
+
+    /** Cuisson pilotée en cours (même vue que le téléphone), null s'il n'y en a pas. */
+    fun run(): Map<String, Any?>? = cook?.engine?.view()
+
+    /** Commande de cuisson (pause, resume, added, wait, timer, stop, clear) ; message de refus ou null. */
+    fun control(action: String, minutes: Double? = null): String? = cook?.engine?.let { it.control(action, minutes) } ?: if (cook == null) "Moteur de recettes arrêté (Réglages › Appli téléphone)." else null
+
+    /** Lance une recette sur l'écran du robot ; message de refus ou null. */
+    fun cook(id: String, hotBlendOk: Boolean, at: Int = 0, remainingMs: Long = 0, scale: Double = 1.0): String? {
+        val s = cook?.service ?: return "Moteur de recettes arrêté (Réglages › Appli téléphone)."
+        val o = s.command("/api/cook", mapOf("id" to id, "hotBlendOk" to hotBlendOk, "at" to at, "remainingMs" to remainingMs, "scale" to scale, "screen" to true)) ?: return "Commande inconnue"
+        return if (o.status == 200) null else (o.body as? Map<*, *>)?.get("error")?.toString() ?: "Refusé"
+    }
+
+    /** Met la cuisson pilotée de côté (gardée dans Sessions) ; titre de la recette, ou null s'il n'y en a pas. */
+    fun park(app: ToqueApp): String? {
+        val p = cook?.engine?.park() ?: return null
+        app.sessions.put(Sessions.Session(p.id, p.title, true, p.step, p.steps, p.remainingMs, System.currentTimeMillis(), p.scale))
+        return p.title
+    }
+
+    /** Recette pilotée en cours (pas finie), null sinon. */
+    fun activeId(): String? = cook?.engine?.where()?.id
+
+    /** Enregistre une recette créée sur l'écran du robot : (identifiant, null) ou (null, refus). */
+    fun saveRecipe(r: Map<String, Any?>): Pair<String?, String?> {
+        val s = cook?.service ?: return null to "Active l'appli téléphone dans les Réglages."
+        val o = s.command("/api/recipes", mapOf("recipe" to r)) ?: return null to "Commande inconnue"
+        val b = o.body as? Map<*, *>
+        return if (o.status == 200) b?.get("id")?.toString() to null else null to (b?.get("error")?.toString() ?: "Refusé")
+    }
+
+    /** Phase de la cuisson pilotée (add, hand, cooking, paused, done…), vide s'il n'y en a pas. */
+    fun phase(): String = cook?.engine?.view()?.get("phase") as? String ?: ""
+    private val lastErrors = HashMap<String, Long>()
+
+    /** Applique les réglages : arrête le serveur, puis le relance s'il est activé. */
+    fun apply(app: ToqueApp) {
+        stop(app)
+        if (!app.prefs.webServer) return
+        val wanted = app.prefs.webPort
+        try {
+            val hub = EventHub { e -> error(app, "flux", e) }
+            val pub: (String) -> Unit = { json -> try { hub.publish(json) } catch (e: Throwable) { error(app, "état", e) } }
+            // une cuisson lancée avant la coupure du serveur continue : on la retrouve au redémarrage
+            val wc = cook ?: WebCook(app, pub)
+            cook = wc
+            val backend = RobotBackend(app, wc)
+            val limiter = RateLimiter()
+            val pairing = Pairing(limiter)
+            val srv = WebServer(ApiRouter(backend, pairing, limiter, hub), hub) { where, e -> error(app, where, e) }
+            pairing.onCodeChanged = { c -> main.post { code = c; notifyChange() } }
+            server = srv
+            code = pairing.code
+            port = wanted
+            state = State.STARTING
+            app.machine.connect()
+            unsubscribe = app.machine.onSnapshot { s ->
+                try {
+                    backend.snapshot = s
+                    hub.publish(Json.write(backend.state()))
+                } catch (e: Throwable) {
+                    error(app, "état", e)
+                }
+            }
+            wc.attach(pub)
+            exec.execute {
+                val ok = try {
+                    srv.start(wanted)
+                    app.log.write("web", "serveur de l'appli téléphone démarré sur le port $wanted")
+                    try { backend.recipeList() } catch (e: Throwable) { error(app, "recettes", e) }   // liste prête au premier téléphone
+                    true
+                } catch (e: Throwable) {
+                    app.log.error("web", "port $wanted indisponible : $e")
+                    false
+                }
+                main.post { if (server === srv) { state = if (ok) State.ON else State.FAILED; notifyChange() } }
+            }
+        } catch (e: Throwable) {
+            error(app, "démarrage", e)
+            state = State.FAILED
+        }
+        notifyChange()
+    }
+
+    fun stop(app: ToqueApp) {
+        unsubscribe?.invoke()
+        unsubscribe = null
+        cook?.detach()   // la cuisson en cours n'est PAS arrêtée (le même objet est repris au redémarrage)
+        val srv = server ?: return
+        server = null
+        state = State.OFF
+        code = ""
+        exec.execute {
+            try { srv.stop() } catch (e: Throwable) { error(app, "arrêt", e) }
+            app.log.write("web", "serveur de l'appli téléphone arrêté")
+        }
+        notifyChange()
+    }
+
+    /** Adresses IPv4 du robot sur le réseau (Wi-Fi). */
+    fun addresses(): List<String> = try {
+        NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
+            .filter { it.isUp && !it.isLoopback }
+            .flatMap { it.inetAddresses.toList() }
+            .filterIsInstance<Inet4Address>()
+            .map { it.hostAddress ?: "" }.filter { it.isNotEmpty() }
+    } catch (_: Throwable) {
+        emptyList()
+    }
+
+    private fun notifyChange() {
+        try { onChange?.invoke() } catch (_: Throwable) {}
+    }
+
+    /** Erreur notée dans le journal (une fois par minute pour la même cause), jamais propagée. */
+    private fun error(app: ToqueApp, where: String, e: Throwable) {
+        try {
+            val key = where + e.javaClass.name
+            val now = System.currentTimeMillis()
+            synchronized(lastErrors) {
+                if (now - (lastErrors[key] ?: 0L) < 60_000) return
+                if (lastErrors.size > 100) lastErrors.clear()
+                lastErrors[key] = now
+            }
+            val trace = e.stackTrace.take(4).joinToString("\n") { "  at $it" }
+            app.log.error("web", "$where : $e\n$trace")
+        } catch (_: Throwable) {
+        }
+    }
+}

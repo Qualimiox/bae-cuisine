@@ -1,0 +1,6001 @@
+{
+  "format": "toque-recettes-1",
+  "recipes": [
+    {
+      "id": "perso-bechamel",
+      "title": "Béchamel",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Sauces et bases",
+        "rapide",
+        "végétarien"
+      ],
+      "servings": 4,
+      "prepMinutes": 2,
+      "totalMinutes": 10,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2021_Sos_beszamelowy.jpg/1280px-2021_Sos_beszamelowy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "muscade",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "poivre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Lait",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Cuire en remuant.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 480,
+            "speed": 3,
+            "tempC": 90,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Vérifier la texture : si trop épaisse, ajouter un peu de lait et mélanger 10 s.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 3,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Jacek Halicki · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-sauce-tomate",
+      "title": "Sauce tomate maison",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Italien",
+        "plat:Sauces et bases",
+        "batch cooking",
+        "végétarien",
+        "vegan"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Fresh_Tomato_Sauce_%28Unsplash%29.jpg/1280px-Fresh_Tomato_Sauce_%28Unsplash%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "Se congèle très bien en portions. Base pour pizzas, pâtes, lasagnes.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": "coupé en quatre"
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "800",
+              "unit": "g",
+              "name": "tomates concassées en conserve",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "concentré de tomate",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "origan séché",
+              "note": ""
+            },
+            {
+              "qty": "6",
+              "unit": "",
+              "name": "feuilles de basilic",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'oignon et l'ail dans le bol, hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Racler les parois avec la spatule, ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter tomates, concentré, sucre, sel et origan. Mijoter, gobelet retiré (panier posé dessus contre les éclaboussures).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1200,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Tomates concassées",
+            "grams": 800
+          }
+        },
+        {
+          "text": "Ajouter le basilic et mixer pour une sauce lisse (facultatif).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 6,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Dennis Klein klein2 · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pate-brisee",
+      "title": "Pâte brisée",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Sauces et bases",
+        "pâtisserie",
+        "végétarien"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vegan_Meat_Pie_01_Pengo.jpg/1280px-Vegan_Meat_Pie_01_Pengo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "125",
+              "unit": "g",
+              "name": "beurre froid",
+              "note": "en dés"
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "60",
+              "unit": "ml",
+              "name": "eau froide",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre la farine, le beurre et le sel dans le bol. Sabler.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Farine",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Ajouter l'eau froide et pétrir.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 40,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Former une boule, filmer et laisser reposer 30 min au réfrigérateur avant d'étaler."
+        }
+      ],
+      "imageCredit": "Pengo · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pate-pizza",
+      "title": "Pâte à pizza",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Italien",
+        "plat:Sauces et bases",
+        "végétarien",
+        "vegan"
+      ],
+      "servings": 2,
+      "prepMinutes": 10,
+      "totalMinutes": 75,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/1280px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "230",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "10",
+              "unit": "g",
+              "name": "levure boulangère fraîche",
+              "note": "ou 4 g sèche"
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "farine T45 ou T55",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'eau et la levure dans le bol, tiédir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 2,
+            "tempC": 37,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Eau",
+            "grams": 230
+          }
+        },
+        {
+          "text": "Ajouter la farine, le sel et l'huile.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Farine",
+            "grams": 400
+          }
+        },
+        {
+          "text": "Pétrir.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 120,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Laisser lever 1 h dans le bol couvert, puis étaler en 2 pizzas. Four 250 °C, 10 à 12 min."
+        }
+      ],
+      "imageCredit": "igorovsyannykov · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-mayonnaise",
+      "title": "Mayonnaise",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Sauces et bases",
+        "rapide",
+        "végétarien"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 5,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mayonnaise_%281%29.jpg/1280px-Mayonnaise_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "Tous les ingrédients doivent être à la même température.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "œuf entier",
+              "note": "à température ambiante"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "moutarde",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "vinaigre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "ml",
+              "name": "huile de tournesol",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'œuf, la moutarde, le vinaigre et le sel dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser l'huile en filet très fin sur le couvercle (gobelet en place) pendant que le robot tourne.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 80,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "jules · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pesto",
+      "title": "Pesto au basilic",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Italien",
+        "plat:Sauces et bases",
+        "rapide",
+        "végétarien"
+      ],
+      "servings": 4,
+      "prepMinutes": 5,
+      "totalMinutes": 5,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/BasilPesto.JPG/1280px-BasilPesto.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "parmesan",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse d'ail",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "pignons de pin",
+              "note": ""
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "basilic frais",
+              "note": "feuilles"
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Râper le parmesan.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'ail, les pignons et le basilic. Hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 8,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et le sel, mélanger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Ɱ · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-houmous",
+      "title": "Houmous",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Arabe",
+        "plat:Apéritif",
+        "rapide",
+        "vegan",
+        "apéritif"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 5,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lebanese_style_hummus.jpg/1280px-Lebanese_style_hummus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "pois chiches cuits",
+              "note": "égouttés, garder l'eau"
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "tahini",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "citron",
+              "note": "jus"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse d'ail",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "60",
+              "unit": "ml",
+              "name": "eau des pois chiches",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "cumin",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'ail.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter tous les autres ingrédients et mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Pois chiches",
+            "grams": 400
+          }
+        },
+        {
+          "text": "Racler les parois et mixer à nouveau jusqu'à ce que ce soit bien lisse.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 30,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Beyrouthhh at English Wikipedia · CC BY 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-veloute-potiron",
+      "title": "Velouté de potiron",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Soupes",
+        "batch cooking",
+        "végétarien",
+        "hiver"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG/1280px-K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "700",
+              "unit": "g",
+              "name": "potiron ou butternut",
+              "note": "en cubes"
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "pommes de terre",
+              "note": "en cubes"
+            },
+            {
+              "qty": "700",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "cube de bouillon de légumes",
+              "note": ""
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "crème liquide",
+              "note": "facultatif"
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "muscade",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le potiron, les pommes de terre, l'eau et le bouillon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Potiron",
+            "grams": 700
+          }
+        },
+        {
+          "text": "Ajouter la crème et la muscade, puis mixer en augmentant progressivement (gobelet en place).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Wald1siedel · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-soupe-poireaux",
+      "title": "Soupe poireaux pommes de terre",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Soupes",
+        "batch cooking",
+        "végétarien",
+        "hiver"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Vichyssoise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "poireaux",
+              "note": "en tronçons"
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "pommes de terre",
+              "note": "en cubes"
+            },
+            {
+              "qty": "800",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "cube de bouillon de volaille ou de légumes",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel et poivre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher grossièrement les poireaux.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le beurre et faire suer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les pommes de terre, l'eau et le bouillon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Pommes de terre",
+            "grams": 400
+          }
+        },
+        {
+          "text": "Mixer (gobelet en place).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 50,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "BocaDorada · CC BY-SA 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-veloute-carottes",
+      "title": "Velouté de carottes au cumin",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Soupes",
+        "batch cooking",
+        "végétarien",
+        "vegan"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Carrot_soup.jpg/1280px-Carrot_soup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "carottes",
+              "note": "en rondelles"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "cumin",
+              "note": ""
+            },
+            {
+              "qty": "700",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "cube de bouillon de légumes",
+              "note": ""
+            },
+            {
+              "qty": "10",
+              "unit": "cl",
+              "name": "lait de coco",
+              "note": "facultatif"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et le cumin, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les carottes, l'eau et le bouillon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1320,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Carottes",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter le lait de coco et mixer (gobelet en place).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "jules / stone soup · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-gaspacho",
+      "title": "Gaspacho",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Espagnol",
+        "plat:Soupes",
+        "été",
+        "vegan",
+        "sans cuisson"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 10,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno%2C_Playa_Burriana_%28cropped%29.jpg/1280px-Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno%2C_Playa_Burriana_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "700",
+              "unit": "g",
+              "name": "tomates bien mûres",
+              "note": "en quartiers"
+            },
+            {
+              "qty": "0.5",
+              "unit": "",
+              "name": "concombre",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "0.5",
+              "unit": "",
+              "name": "poivron rouge",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "",
+              "name": "oignon rouge",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse d'ail",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "vinaigre de xérès",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "ml",
+              "name": "eau froide",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les légumes dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Tomates",
+            "grams": 700
+          }
+        },
+        {
+          "text": "Ajouter huile, vinaigre, sel et eau. Mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 90,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Réserver au moins 2 h au réfrigérateur. Servir très frais."
+        }
+      ],
+      "imageCredit": "Haydn Blackey · CC BY-SA 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-risotto-champignons",
+      "title": "Risotto aux champignons",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Italien",
+        "plat:Plats",
+        "végétarien"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg/1280px-Risotto_with_speck_and_goat_cheese_%286101067436%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "parmesan",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "riz arborio",
+              "note": ""
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "vin blanc sec",
+              "note": ""
+            },
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "champignons de Paris",
+              "note": "émincés"
+            },
+            {
+              "qty": "850",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "cube de bouillon de volaille ou de légumes",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Râper le parmesan, réserver.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Hacher l'oignon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le riz et le nacrer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Riz",
+            "grams": 300
+          }
+        },
+        {
+          "text": "Verser le vin blanc.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les champignons, l'eau et le bouillon. Cuire gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1020,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le parmesan et le beurre, mélanger. Laisser reposer 2 min avant de servir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 30,
+            "speed": 1,
+            "tempC": 0,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Luca Nebuloni from Milan, Italy · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-bolognaise",
+      "title": "Sauce bolognaise",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Italien",
+        "plat:Plats",
+        "batch cooking",
+        "familial"
+      ],
+      "servings": 6,
+      "prepMinutes": 10,
+      "totalMinutes": 45,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg/1280px-Tagliatelle_al_rag%C3%B9_%28image_modified%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "Pour 500 g de pâtes. Se congèle en portions.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "carotte",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "branche de céleri",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse d'ail",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "500",
+              "unit": "g",
+              "name": "bœuf haché",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "concentré de tomate",
+              "note": ""
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "herbes de Provence",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher oignon, carotte, céleri et ail.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la viande et la faire dorer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Bœuf haché",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Ajouter tomates, concentré, eau, sel et herbes. Mijoter gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Ivan Vighetto · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-poulet-curry-coco",
+      "title": "Poulet au curry et lait de coco",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Indien",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bengali_Style_Chicken_Curry_-_Howrah_20230623_113027.jpg/1280px-Bengali_Style_Chicken_Curry_-_Howrah_20230623_113027.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "cm",
+              "name": "gingembre frais",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "curry en poudre",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "blancs de poulet",
+              "note": "en cubes de 3 cm"
+            },
+            {
+              "qty": "400",
+              "unit": "ml",
+              "name": "lait de coco",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "poignée",
+              "name": "coriandre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon, l'ail et le gingembre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et le curry, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet et le saisir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter le lait de coco, les tomates et le sel. Mijoter gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1200,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Parsemer de coriandre. Servir avec du riz basmati."
+        }
+      ],
+      "imageCredit": "Biswarup Ganguly · CC BY 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-chili-sin-carne",
+      "title": "Chili sin carne",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Mexicain",
+        "plat:Plats",
+        "batch cooking",
+        "vegan"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 40,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bowl_of_chili.jpg/1280px-Bowl_of_chili.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "poivron rouge",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "cumin",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "paprika fumé",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "c. à café",
+              "name": "piment",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "lentilles corail",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "haricots rouges",
+              "note": "égouttés"
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "maïs",
+              "note": "égoutté"
+            },
+            {
+              "qty": "350",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher oignon, ail et poivron.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et les épices, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les lentilles, les tomates, l'eau et le sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1200,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter haricots rouges et maïs, réchauffer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Carstor · CC BY-SA 2.5 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-dahl-lentilles",
+      "title": "Dahl de lentilles corail",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Indien",
+        "plat:Plats",
+        "batch cooking",
+        "vegan",
+        "rapide"
+      ],
+      "servings": 4,
+      "prepMinutes": 5,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://mc-web-content-cdn.tecpal.com/media-service-upload/images/20240112121621/EPYbI-dd020c86e4b396a2a12f17431e23e6d9-photocuisine60361816.jpg",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "cm",
+              "name": "gingembre",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile de coco ou d'olive",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à café",
+              "name": "curry",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "curcuma",
+              "note": ""
+            },
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "lentilles corail",
+              "note": "rincées"
+            },
+            {
+              "qty": "400",
+              "unit": "ml",
+              "name": "lait de coco",
+              "note": ""
+            },
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "",
+              "name": "citron",
+              "note": "jus"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher oignon, ail et gingembre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et les épices, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter lentilles, lait de coco, eau, tomates et sel. Cuire gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1200,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Lentilles",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Ajouter le jus de citron. Servir avec du riz ou du pain naan."
+        }
+      ],
+      "imageCredit": "Lidl / Monsieur Cuisine"
+    },
+    {
+      "id": "perso-puree",
+      "title": "Purée de pommes de terre",
+      "category": "Accompagnements",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Accompagnements",
+        "familial",
+        "végétarien"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Sous_vide_mashed_potatoes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "Ne pas mixer avec la lame : la purée deviendrait élastique.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "800",
+              "unit": "g",
+              "name": "pommes de terre farineuses",
+              "note": "en cubes de 2 cm"
+            },
+            {
+              "qty": "300",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "muscade",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre les pommes de terre, le lait et le sel dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Pommes de terre",
+            "grams": 800
+          }
+        },
+        {
+          "text": "Mettre le fouet. Ajouter le beurre et la muscade, mélanger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 3,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "whisk",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "sousvideguy · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-riz-basmati",
+      "title": "Riz basmati au panier",
+      "category": "Accompagnements",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Indien",
+        "plat:Accompagnements",
+        "vegan",
+        "batch cooking"
+      ],
+      "servings": 4,
+      "prepMinutes": 2,
+      "totalMinutes": 22,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Khyma_and_Basmati_rice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "l",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "riz basmati",
+              "note": "rincé"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'eau et le sel dans le bol. Peser le riz dans le panier de cuisson et l'insérer.",
+          "weigh": {
+            "label": "Riz",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Cuire, gobelet en place.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1080,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Retirer le panier avec la spatule et égoutter."
+        }
+      ],
+      "imageCredit": "nagualdesign · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-saumon-legumes-vapeur",
+      "title": "Saumon et légumes vapeur",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Plats",
+        "léger",
+        "sans gluten"
+      ],
+      "servings": 2,
+      "prepMinutes": 10,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Salmon_with_Lime_%26_Garlic_Butter_%284437041010%29.jpg/1280px-Salmon_with_Lime_%26_Garlic_Butter_%284437041010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "pavés de saumon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "carottes",
+              "note": "en rondelles"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "courgette",
+              "note": "en rondelles"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "brocoli",
+              "note": "en fleurettes"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "citron",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel, poivre, aneth",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Verser l'eau dans le bol.",
+          "weigh": {
+            "label": "Eau",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Disposer les carottes dans le cuiseur vapeur, la courgette et le brocoli par-dessus, le saumon sur le plateau supérieur. Assaisonner."
+        },
+        {
+          "text": "Lancer la cuisson vapeur.",
+          "machine": {
+            "program": "vapeur",
+            "seconds": 1500,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Vérifier la cuisson du saumon, arroser de citron."
+        }
+      ],
+      "imageCredit": "Ewan Munro from London, UK · CC BY-SA 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-ratatouille",
+      "title": "Ratatouille",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Plats",
+        "batch cooking",
+        "vegan",
+        "été"
+      ],
+      "servings": 4,
+      "prepMinutes": 15,
+      "totalMinutes": 40,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ratatouille_home_cooked.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "Le bol ne doit pas dépasser le repère maximum : réduire les quantités si besoin.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "poivron",
+              "note": "en dés de 2 cm"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "aubergine",
+              "note": "en dés de 2 cm"
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "courgettes",
+              "note": "en dés de 2 cm"
+            },
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "tomates",
+              "note": "en dés"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "herbes de Provence",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon et l'ail.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter tous les légumes, les herbes et le sel. Mijoter gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Jack145945 · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-quiche-lorraine",
+      "title": "Quiche lorraine",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 6,
+      "prepMinutes": 15,
+      "totalMinutes": 55,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Quiche.jpg/1280px-Quiche.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "Pâte",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "pâte brisée",
+              "note": "voir recette « Pâte brisée »"
+            }
+          ]
+        },
+        {
+          "group": "Garniture",
+          "items": [
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "lardons",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "ml",
+              "name": "crème liquide",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel, poivre, muscade",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Étaler la pâte dans un moule, la piquer. Préchauffer le four à 200 °C."
+        },
+        {
+          "text": "Faire dorer les lardons à la poêle, les répartir sur la pâte."
+        },
+        {
+          "text": "Mettre les œufs, la crème, le lait et l'assaisonnement dans le bol, mélanger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser sur les lardons. Cuire 35 min à 200 °C."
+        }
+      ],
+      "imageCredit": "Ghouston · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-creme-anglaise",
+      "title": "Crème anglaise",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "végétarien",
+        "sans gluten"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 15,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Creme_anglaise_p1050164.jpg/1280px-Creme_anglaise_p1050164.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "lait entier",
+              "note": ""
+            },
+            {
+              "qty": "4",
+              "unit": "",
+              "name": "jaunes d'œufs",
+              "note": ""
+            },
+            {
+              "qty": "80",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse de vanille",
+              "note": "grattée"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Lait",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Cuire sans dépasser 80 °C.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 540,
+            "speed": 3,
+            "tempC": 80,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans un récipient froid et laisser refroidir. Elle épaissit en refroidissant."
+        }
+      ],
+      "imageCredit": "David Monniaux · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-creme-patissiere",
+      "title": "Crème pâtissière",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "pâtisserie",
+        "végétarien"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 15,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Custard.jpg/1280px-Custard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "100",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "maïzena",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "extrait de vanille",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Lait",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Cuire.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 480,
+            "speed": 3,
+            "tempC": 90,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Filmer au contact et laisser refroidir."
+        }
+      ],
+      "imageCredit": "No machine-readable author provided. Interiot~commonswiki assumed (based on copyright claims). · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-mousse-chocolat",
+      "title": "Mousse au chocolat",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "végétarien",
+        "sans gluten"
+      ],
+      "servings": 6,
+      "prepMinutes": 15,
+      "totalMinutes": 195,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Chocolate_coffee_mousse.jpg/1280px-Chocolate_coffee_mousse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "chocolat noir",
+              "note": "en carrés"
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            },
+            {
+              "qty": "6",
+              "unit": "",
+              "name": "œufs",
+              "note": "blancs et jaunes séparés"
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher le chocolat.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Chocolat",
+            "grams": 200
+          }
+        },
+        {
+          "text": "Ajouter le beurre et faire fondre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 2,
+            "tempC": 50,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les jaunes et mélanger. Transvaser dans un saladier, laver et sécher soigneusement le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 3,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Mettre le fouet. Monter les blancs avec le sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "whisk",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le sucre et serrer les blancs.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 30,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "whisk",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Incorporer délicatement les blancs au chocolat à la spatule. Réfrigérer au moins 3 h."
+        }
+      ],
+      "imageCredit": "Lu from Seattle, USA · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-compote-pommes",
+      "title": "Compote de pommes",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "vegan",
+        "bébé",
+        "sans gluten"
+      ],
+      "servings": 6,
+      "prepMinutes": 10,
+      "totalMinutes": 25,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Applesauce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "kg",
+              "name": "pommes",
+              "note": "épluchées, en quartiers"
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "sucre",
+              "note": "facultatif"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "cannelle",
+              "note": "facultatif"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre les pommes, l'eau, le sucre et la cannelle dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 900,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Pommes",
+            "grams": 1000
+          }
+        },
+        {
+          "text": "Pour une compote lisse, mixer (gobelet en place). Pour une compote en morceaux, sauter cette étape.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "David Benbennick · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-riz-au-lait",
+      "title": "Riz au lait",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "végétarien",
+        "sans gluten",
+        "familial"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 45,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/1280px-Kheer_with_condensed_milk..JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "l",
+              "name": "lait entier",
+              "note": ""
+            },
+            {
+              "qty": "120",
+              "unit": "g",
+              "name": "riz rond",
+              "note": ""
+            },
+            {
+              "qty": "80",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gousse de vanille",
+              "note": "grattée"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Lait",
+            "grams": 1000
+          }
+        },
+        {
+          "text": "Cuire gobelet en place.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 2400,
+            "speed": 1,
+            "tempC": 90,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans des ramequins. Servir tiède ou froid (il épaissit en refroidissant)."
+        }
+      ],
+      "imageCredit": "Shivangisj · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pate-tartiner",
+      "title": "Pâte à tartiner chocolat noisette",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Confiseries",
+        "végétarien",
+        "goûter"
+      ],
+      "servings": 10,
+      "prepMinutes": 10,
+      "totalMinutes": 20,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Schockelasbotterschmir.jpg/1280px-Schockelasbotterschmir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "noisettes torréfiées",
+              "note": "sans peau"
+            },
+            {
+              "qty": "100",
+              "unit": "g",
+              "name": "chocolat au lait",
+              "note": ""
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "chocolat noir",
+              "note": ""
+            },
+            {
+              "qty": "80",
+              "unit": "g",
+              "name": "sucre glace",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile de tournesol",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mixer les noisettes jusqu'à obtenir une pâte. Racler les parois à mi-parcours.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 10,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Noisettes",
+            "grams": 200
+          }
+        },
+        {
+          "text": "Ajouter les chocolats.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Faire fondre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 2,
+            "tempC": 50,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le sucre glace, l'huile et le sel. Mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans un pot. Se garde 2 semaines à température ambiante."
+        }
+      ],
+      "imageCredit": "Cornischong at Luxembourgish Wikipedia · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-sucre-glace",
+      "title": "Sucre glace",
+      "category": "Sauces et bases",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Bases sucrées",
+        "rapide",
+        "pâtisserie"
+      ],
+      "servings": 1,
+      "prepMinutes": 1,
+      "totalMinutes": 1,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Powdered_Sugar_-_Macro.jpg/1280px-Powdered_Sugar_-_Macro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "sucre en poudre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre le sucre dans le bol, bien sec.",
+          "weigh": {
+            "label": "Sucre",
+            "grams": 200
+          }
+        },
+        {
+          "text": "Pulvériser, gobelet en place.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 10,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Laisser retomber la poussière 1 min avant d'ouvrir."
+        }
+      ],
+      "imageCredit": "Atm100 · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pate-crepes",
+      "title": "Pâte à crêpes",
+      "category": "Pâtisserie",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Desserts",
+        "végétarien",
+        "goûter",
+        "rapide"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 65,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/1280px-Crepes_dsc07085.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "4",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "beurre",
+              "note": "fondu"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Farine",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 25,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Racler les parois et mixer encore quelques secondes.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Laisser reposer 1 h si possible avant de cuire les crêpes."
+        }
+      ],
+      "imageCredit": "David Monniaux · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-gateau-yaourt",
+      "title": "Gâteau au yaourt",
+      "category": "Pâtisserie",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Gâteaux",
+        "végétarien",
+        "familial",
+        "goûter"
+      ],
+      "servings": 8,
+      "prepMinutes": 10,
+      "totalMinutes": 45,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/G%C3%A2teau_au_Yaourt.jpg/1280px-G%C3%A2teau_au_Yaourt.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "pot de yaourt nature",
+              "note": "le pot sert de mesure"
+            },
+            {
+              "qty": "2",
+              "unit": "pots",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "pots",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "pot",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "sachet",
+              "name": "levure chimique",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Préchauffer le four à 180 °C. Beurrer un moule."
+        },
+        {
+          "text": "Mettre le yaourt, le sucre et les œufs dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter farine, levure, huile et sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans le moule. Cuire 35 min à 180 °C (la lame d'un couteau doit ressortir sèche)."
+        }
+      ],
+      "imageCredit": "Mathieu MD · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pain-blanc",
+      "title": "Pain blanc maison",
+      "category": "Pains",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Pains",
+        "vegan"
+      ],
+      "servings": 8,
+      "prepMinutes": 15,
+      "totalMinutes": 180,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Wei%C3%9Fbrot-1.jpg/1280px-Wei%C3%9Fbrot-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "320",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "15",
+              "unit": "g",
+              "name": "levure boulangère fraîche",
+              "note": "ou 5 g sèche"
+            },
+            {
+              "qty": "550",
+              "unit": "g",
+              "name": "farine T65",
+              "note": ""
+            },
+            {
+              "qty": "10",
+              "unit": "g",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'eau et la levure dans le bol, tiédir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 2,
+            "tempC": 37,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Eau",
+            "grams": 320
+          }
+        },
+        {
+          "text": "Ajouter la farine et le sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Farine",
+            "grams": 550
+          }
+        },
+        {
+          "text": "Pétrir.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 120,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Pétrir à nouveau pour une pâte bien élastique.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 90,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Laisser lever 1 h 30 couvert. Façonner, laisser lever 45 min. Four 230 °C, 30 min, avec un bol d'eau dans le four."
+        }
+      ],
+      "imageCredit": "Rainer Zenz · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-brioche",
+      "title": "Brioche",
+      "category": "Pains",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Français",
+        "plat:Petit-déjeuner",
+        "végétarien",
+        "petit-déjeuner"
+      ],
+      "servings": 8,
+      "prepMinutes": 20,
+      "totalMinutes": 240,
+      "difficulty": 3,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Brioche.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "levure boulangère fraîche",
+              "note": ""
+            },
+            {
+              "qty": "500",
+              "unit": "g",
+              "name": "farine T45",
+              "note": ""
+            },
+            {
+              "qty": "60",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "4",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "beurre mou",
+              "note": "en dés"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre le lait et la levure dans le bol, tiédir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 2,
+            "tempC": 37,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la farine, le sucre, le sel et les œufs.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 120,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Farine",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Ajouter le beurre en morceaux et pétrir.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 120,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Pétrir encore jusqu'à ce que la pâte se décolle des parois.",
+          "machine": {
+            "program": "petrir",
+            "seconds": 120,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Laisser lever 2 h, dégazer, façonner dans un moule, laisser lever 1 h. Dorer à l'œuf. Four 180 °C, 30 min."
+        }
+      ],
+      "imageCredit": "CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-smoothie-banane-fraise",
+      "title": "Smoothie banane fraise",
+      "category": "Petit-déjeuner",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Américain",
+        "plat:Boissons",
+        "rapide",
+        "végétarien",
+        "sans cuisson"
+      ],
+      "servings": 2,
+      "prepMinutes": 5,
+      "totalMinutes": 5,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Banana_and_strawberry_smoothie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "banane",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "fraises",
+              "note": "fraîches ou surgelées"
+            },
+            {
+              "qty": "250",
+              "unit": "ml",
+              "name": "lait ou boisson végétale",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "miel",
+              "note": ""
+            },
+            {
+              "qty": "4",
+              "unit": "",
+              "name": "glaçons",
+              "note": "facultatif"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Fraises",
+            "grams": 200
+          }
+        },
+        {
+          "text": "Mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 8,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "Frankie Roberto from London, UK best blender for smoothies from Evakitchen · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-puree-carottes-bebe",
+      "title": "Purée de carottes pour bébé",
+      "category": "Bébé",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Français",
+        "plat:Bébé",
+        "bébé",
+        "vegan",
+        "sans gluten"
+      ],
+      "servings": 4,
+      "prepMinutes": 5,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Carrot_soup.jpg/1280px-Carrot_soup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "carottes",
+              "note": "épluchées, en rondelles"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "huile de colza",
+              "note": "à ajouter au moment de servir"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Verser l'eau dans le bol. Mettre les carottes dans le cuiseur vapeur.",
+          "weigh": {
+            "label": "Carottes",
+            "grams": 400
+          }
+        },
+        {
+          "text": "Cuire à la vapeur.",
+          "machine": {
+            "program": "vapeur",
+            "seconds": 1500,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Vider l'eau du bol en en gardant 100 ml. Remettre les carottes et mixer (gobelet en place).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 40,
+            "speed": 6,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter un peu d'eau de cuisson si besoin. Se congèle en portions."
+        }
+      ],
+      "imageCredit": "jules / stone soup · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-tajine-poulet-citron",
+      "title": "Tajine de poulet au citron confit",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Arabe",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 15,
+      "totalMinutes": 50,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tajine-marocain-un-plat-varie-et-sain_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "oignons",
+              "note": "coupés en quatre"
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "cm",
+              "name": "gingembre frais",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "curcuma",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "cumin",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "ras el hanout",
+              "note": ""
+            },
+            {
+              "qty": "700",
+              "unit": "g",
+              "name": "hauts de cuisse de poulet désossés",
+              "note": "en gros morceaux"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "citron confit",
+              "note": "en lanières"
+            },
+            {
+              "qty": "100",
+              "unit": "g",
+              "name": "olives vertes",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "bouquet",
+              "name": "coriandre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre les oignons, l'ail et le gingembre dans le bol, hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et les épices, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet et le saisir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 700
+          }
+        },
+        {
+          "text": "Ajouter le citron confit, les olives, l'eau et le sel. Mijoter gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1500,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Parsemer de coriandre ciselée. Servir avec du pain ou de la semoule."
+        }
+      ],
+      "imageCredit": "BBouchra00 · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-chorba",
+      "title": "Chorba au poulet",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Arabe",
+        "plat:Soupes",
+        "hiver",
+        "ramadan"
+      ],
+      "servings": 6,
+      "prepMinutes": 15,
+      "totalMinutes": 50,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Chorba_tunisienne_%D8%B4%D9%88%D8%B1%D8%A8%D8%A9_%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D8%A9.jpg/1280px-Chorba_tunisienne_%D8%B4%D9%88%D8%B1%D8%A8%D8%A9_%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "bouquet",
+              "name": "coriandre",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "blanc de poulet",
+              "note": "en petits dés"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "ras el hanout",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "paprika",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "c. à café",
+              "name": "cannelle",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "concentré de tomate",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "1.2",
+              "unit": "l",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "pois chiches cuits",
+              "note": "égouttés"
+            },
+            {
+              "qty": "60",
+              "unit": "g",
+              "name": "vermicelles ou frik",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "citron",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'oignon et la coriandre dans le bol, hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet et les épices, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 300
+          }
+        },
+        {
+          "text": "Ajouter concentré, tomates, eau, pois chiches et sel. Cuire gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1800,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les vermicelles.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 480,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Servir avec un filet de citron."
+        }
+      ],
+      "imageCredit": "Sami Mlouhi · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-couscous-poulet",
+      "title": "Couscous poulet légumes",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Arabe",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 20,
+      "totalMinutes": 60,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Moroccan_cuscus%2C_from_Casablanca%2C_September_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "Bouillon",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "450",
+              "unit": "g",
+              "name": "hauts de cuisse de poulet",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "2",
+              "unit": "c. à café",
+              "name": "ras el hanout",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "carottes",
+              "note": "en tronçons"
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "navets",
+              "note": "en quartiers"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "courgette",
+              "note": "en tronçons"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "pois chiches cuits",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "group": "Semoule",
+          "items": [
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "semoule moyenne",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et le ras el hanout, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet et le saisir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 450
+          }
+        },
+        {
+          "text": "Ajouter carottes, navets, tomates, eau et sel. Cuire gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1200,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la courgette et les pois chiches.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 720,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Pendant ce temps : verser 300 ml de bouillon chaud sur la semoule, couvrir 5 min, ajouter le beurre et égrener à la fourchette."
+        }
+      ],
+      "imageCredit": "Lmmima · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-taboule-libanais",
+      "title": "Taboulé libanais",
+      "category": "Entrées",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Arabe",
+        "plat:Entrées",
+        "été",
+        "vegan",
+        "sans cuisson"
+      ],
+      "servings": 4,
+      "prepMinutes": 20,
+      "totalMinutes": 50,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/1280px-Tabouleh_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "60",
+              "unit": "g",
+              "name": "boulgour fin",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "bouquets",
+              "name": "persil plat",
+              "note": "feuilles"
+            },
+            {
+              "qty": "0.5",
+              "unit": "bouquet",
+              "name": "menthe",
+              "note": "feuilles"
+            },
+            {
+              "qty": "0.5",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "",
+              "name": "tomates",
+              "note": "en quartiers"
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "citrons",
+              "note": "jus"
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "huile d'olive",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Faire tremper le boulgour 30 min dans de l'eau froide, puis bien l'égoutter."
+        },
+        {
+          "text": "Mettre le persil et la menthe dans le bol bien sec, hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 6,
+            "speed": 6,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'oignon.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 3,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les tomates.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 3,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans un saladier, ajouter le boulgour, le citron, l'huile et le sel. Mélanger."
+        }
+      ],
+      "imageCredit": "Miansari66 · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-mhalbi",
+      "title": "Mhalbi à la fleur d'oranger",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Oriental",
+        "plat:Desserts",
+        "végétarien",
+        "sans gluten",
+        "ramadan"
+      ],
+      "servings": 6,
+      "prepMinutes": 5,
+      "totalMinutes": 135,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg/1280px-Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "l",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "60",
+              "unit": "g",
+              "name": "maïzena",
+              "note": ""
+            },
+            {
+              "qty": "90",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "eau de fleur d'oranger",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "pistaches",
+              "note": "concassées"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre le lait, la maïzena et le sucre dans le bol, mélanger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Lait",
+            "grams": 1000
+          }
+        },
+        {
+          "text": "Cuire jusqu'à épaississement.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 600,
+            "speed": 3,
+            "tempC": 90,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la fleur d'oranger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 10,
+            "speed": 3,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Verser dans des coupelles, parsemer de pistaches. Réfrigérer 2 h."
+        }
+      ],
+      "imageCredit": "Jktab · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-poulet-aigre-doux",
+      "title": "Poulet aigre-doux",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Chinois",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 15,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sweet_and_sour_pork.jpg/1280px-Sweet_and_sour_pork.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "cm",
+              "name": "gingembre",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "blancs de poulet",
+              "note": "en cubes"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "poivron rouge",
+              "note": "en carrés"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "poivron vert",
+              "note": "en carrés"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "ananas",
+              "note": "en morceaux"
+            },
+            {
+              "qty": "3",
+              "unit": "c. à soupe",
+              "name": "ketchup",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "sauce soja",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "vinaigre de riz",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "maïzena",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'ail et le gingembre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 360,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter les poivrons.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter ananas, ketchup, soja, vinaigre, sucre et la maïzena délayée dans l'eau.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 360,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Servir avec du riz."
+        }
+      ],
+      "imageCredit": "ProjectManhattan · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-riz-cantonais",
+      "title": "Riz cantonais",
+      "category": "Accompagnements",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Chinois",
+        "plat:Accompagnements",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 40,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Chinese_fried_rice_by_stu_spivack_in_Cleveland%2C_OH.jpg/1280px-Chinese_fried_rice_by_stu_spivack_in_Cleveland%2C_OH.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "l",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "riz long",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "œufs",
+              "note": "battus"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "dés de jambon",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "petits pois surgelés",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "sauce soja",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'eau salée dans le bol. Peser le riz dans le panier de cuisson et l'insérer.",
+          "weigh": {
+            "label": "Riz",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Cuire le riz.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1080,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Retirer le panier, égoutter le riz, vider et essuyer le bol."
+        },
+        {
+          "text": "Mettre l'oignon dans le bol, hacher.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 4,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les œufs battus.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le jambon, les petits pois, le riz et la sauce soja.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        }
+      ],
+      "imageCredit": "stu_spivack from C &amp; Y Chinese Restaurant in Cleveland's Chinatown, Ohio · CC BY-SA 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-porc-caramel",
+      "title": "Porc au caramel",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Vietnamien",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 45,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Porc_au_caramel.jpg/1280px-Porc_au_caramel.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "échalotes",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "échine de porc",
+              "note": "en cubes"
+            },
+            {
+              "qty": "60",
+              "unit": "g",
+              "name": "sucre roux",
+              "note": ""
+            },
+            {
+              "qty": "3",
+              "unit": "c. à soupe",
+              "name": "nuoc-mâm",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "sauce soja",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "poivre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher les échalotes et l'ail.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'huile et le sucre, caraméliser.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le porc.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Porc",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter nuoc-mâm, soja, eau et poivre. Mijoter gobelet retiré.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 1800,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Servir avec du riz et de la coriandre."
+        }
+      ],
+      "imageCredit": "Arnaud 25 · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-curry-vert-poulet",
+      "title": "Curry vert de poulet",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Thaï",
+        "plat:Plats"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 35,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Thai_green_chicken_curry_and_roti.jpg/1280px-Thai_green_chicken_curry_and_roti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "20",
+              "unit": "g",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "pâte de curry vert",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "ml",
+              "name": "lait de coco",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "blancs de poulet",
+              "note": "en lamelles"
+            },
+            {
+              "qty": "200",
+              "unit": "g",
+              "name": "haricots verts ou aubergine thaï",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "nuoc-mâm",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "poignée",
+              "name": "basilic thaï",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre l'huile et la pâte de curry dans le bol, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la moitié du lait de coco.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 240,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter le reste du lait de coco, les légumes, le nuoc-mâm et le sucre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 900,
+            "speed": 1,
+            "tempC": 95,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le basilic thaï. Servir avec du riz jasmin."
+        }
+      ],
+      "imageCredit": "Takeaway · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-tom-kha-kai",
+      "title": "Soupe tom kha kaï",
+      "category": "Soupes",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Thaï",
+        "plat:Soupes"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Flickr_preppybyday_4711943668--Tom_kha_gai.jpg/1280px-Flickr_preppybyday_4711943668--Tom_kha_gai.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "tiges",
+              "name": "citronnelle",
+              "note": "en tronçons"
+            },
+            {
+              "qty": "4",
+              "unit": "tranches",
+              "name": "galanga ou gingembre",
+              "note": ""
+            },
+            {
+              "qty": "4",
+              "unit": "",
+              "name": "feuilles de kaffir",
+              "note": ""
+            },
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "bouillon de volaille",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "ml",
+              "name": "lait de coco",
+              "note": ""
+            },
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "blanc de poulet",
+              "note": "en lamelles"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "champignons",
+              "note": "émincés"
+            },
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "nuoc-mâm",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "citron vert",
+              "note": "jus"
+            },
+            {
+              "qty": "1",
+              "unit": "poignée",
+              "name": "coriandre",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre la citronnelle, le galanga, le kaffir, le bouillon et le lait de coco dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 300,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet et les champignons.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 720,
+            "speed": 1,
+            "tempC": 95,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 300
+          }
+        },
+        {
+          "text": "Ajouter le nuoc-mâm et le jus de citron vert. Servir avec la coriandre."
+        }
+      ],
+      "imageCredit": "Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, USA; hometown of Ames, Iowa, USA · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-butter-chicken",
+      "title": "Butter chicken",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Indien",
+        "plat:Plats",
+        "familial"
+      ],
+      "servings": 4,
+      "prepMinutes": 15,
+      "totalMinutes": 105,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/1280px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "oignon",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "gousses d'ail",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "cm",
+              "name": "gingembre",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "beurre",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à café",
+              "name": "garam masala",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "paprika",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "curcuma",
+              "note": ""
+            },
+            {
+              "qty": "400",
+              "unit": "g",
+              "name": "tomates concassées",
+              "note": ""
+            },
+            {
+              "qty": "600",
+              "unit": "g",
+              "name": "blancs de poulet",
+              "note": "en cubes, marinés 1 h dans le yaourt"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "yaourt nature",
+              "note": "pour la marinade"
+            },
+            {
+              "qty": "100",
+              "unit": "ml",
+              "name": "crème liquide",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Hacher l'oignon, l'ail et le gingembre.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le beurre, faire revenir.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les épices.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 60,
+            "speed": 1,
+            "tempC": 120,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les tomates.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 600,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Mixer la sauce (gobelet en place).",
+          "machine": {
+            "program": "manuel",
+            "seconds": 30,
+            "speed": 7,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter le poulet mariné.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 900,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Poulet",
+            "grams": 600
+          }
+        },
+        {
+          "text": "Ajouter la crème et le sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 120,
+            "speed": 1,
+            "tempC": 90,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Servir avec du riz basmati ou des naans."
+        }
+      ],
+      "imageCredit": "Yuvraj Singh 97 · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-riz-gluant-mangue",
+      "title": "Riz gluant à la mangue",
+      "category": "Desserts",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Asiatique",
+        "plat:Desserts",
+        "vegan",
+        "sans gluten"
+      ],
+      "servings": 4,
+      "prepMinutes": 10,
+      "totalMinutes": 45,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Mango_sticy_rice_%283859549574%29.jpg/1280px-Mango_sticy_rice_%283859549574%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "riz gluant",
+              "note": "trempé 4 h, égoutté"
+            },
+            {
+              "qty": "500",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "200",
+              "unit": "ml",
+              "name": "lait de coco",
+              "note": ""
+            },
+            {
+              "qty": "50",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "mangues mûres",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Verser l'eau dans le bol. Étaler le riz dans le cuiseur vapeur garni d'un torchon humide.",
+          "weigh": {
+            "label": "Eau",
+            "grams": 500
+          }
+        },
+        {
+          "text": "Cuire à la vapeur.",
+          "machine": {
+            "program": "vapeur",
+            "seconds": 1800,
+            "speed": 0,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Retirer le riz, vider le bol. Mettre le lait de coco, le sucre et le sel dans le bol.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 180,
+            "speed": 2,
+            "tempC": 80,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Mélanger le riz avec les deux tiers de la sauce coco. Servir avec la mangue en tranches et le reste de sauce."
+        }
+      ],
+      "imageCredit": "Dennis Wong from Hong Kong, Hong Kong · CC BY 2.0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pancakes",
+      "title": "Pancakes",
+      "category": "Petit-déjeuner",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Américain",
+        "plat:Petit-déjeuner",
+        "végétarien",
+        "goûter",
+        "rapide"
+      ],
+      "servings": 4,
+      "prepMinutes": 5,
+      "totalMinutes": 25,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/1280px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "250",
+              "unit": "g",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "sachet",
+              "name": "levure chimique",
+              "note": ""
+            },
+            {
+              "qty": "30",
+              "unit": "g",
+              "name": "sucre",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "œufs",
+              "note": ""
+            },
+            {
+              "qty": "300",
+              "unit": "ml",
+              "name": "lait",
+              "note": ""
+            },
+            {
+              "qty": "40",
+              "unit": "g",
+              "name": "beurre",
+              "note": "fondu"
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Mettre tous les ingrédients dans le bol.",
+          "weigh": {
+            "label": "Farine",
+            "grams": 250
+          }
+        },
+        {
+          "text": "Mixer.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 5,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Cuire à la poêle, une petite louche par pancake, 2 min de chaque côté."
+        }
+      ],
+      "imageCredit": "Mae Mu · CC0 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-cookies",
+      "title": "Cookies aux pépites de chocolat",
+      "category": "Pâtisserie",
+      "tags": [
+        "theme:Sucré",
+        "cuisine:Américain",
+        "plat:Biscuits",
+        "végétarien",
+        "goûter"
+      ],
+      "servings": 20,
+      "prepMinutes": 15,
+      "totalMinutes": 30,
+      "difficulty": 1,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2ChocolateChipCookies.jpg/1280px-2ChocolateChipCookies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "",
+          "items": [
+            {
+              "qty": "125",
+              "unit": "g",
+              "name": "beurre mou",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "sucre roux",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "œuf",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "extrait de vanille",
+              "note": ""
+            },
+            {
+              "qty": "225",
+              "unit": "g",
+              "name": "farine",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "sachet",
+              "name": "levure chimique",
+              "note": ""
+            },
+            {
+              "qty": "1",
+              "unit": "pincée",
+              "name": "sel",
+              "note": ""
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "pépites de chocolat",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "Préchauffer le four à 180 °C."
+        },
+        {
+          "text": "Mettre le beurre et le sucre dans le bol, mélanger.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 30,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter l'œuf et la vanille.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter la farine, la levure et le sel.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 20,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Farine",
+            "grams": 225
+          }
+        },
+        {
+          "text": "Ajouter les pépites.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 15,
+            "speed": 3,
+            "tempC": 0,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Former des boules sur une plaque. Cuire 10 à 12 min : le centre doit rester mou."
+        }
+      ],
+      "imageCredit": "Jonathunder · GFDL 1.2 · Wikimedia Commons"
+    },
+    {
+      "id": "perso-pasulj-pejanovic",
+      "title": "Pasulj Pejanović (haricots blancs fumés de maman)",
+      "category": "Plats",
+      "tags": [
+        "theme:Salé",
+        "cuisine:Serbe",
+        "plat:Plats",
+        "batch cooking",
+        "hiver"
+      ],
+      "servings": 4,
+      "prepMinutes": 20,
+      "totalMinutes": 185,
+      "difficulty": 2,
+      "source": "user",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%C5%A0areni_pasulj_obrok_%28pinto_beans%29.jpg/1280px-%C5%A0areni_pasulj_obrok_%28pinto_beans%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "favorite": false,
+      "notes": "La recette de maman, pour toi. Ne sale pas trop au début : il vaut mieux ajuster en fin de cuisson. Pour la quantité d'origine (750 g à 1 kg de haricots), fais deux ou trois tournées, ou garde la cocotte-minute.",
+      "author": "Pack perso",
+      "rating": 0.0,
+      "ratingCount": 0,
+      "ingredients": [
+        {
+          "group": "Dans le bol",
+          "items": [
+            {
+              "qty": "300",
+              "unit": "g",
+              "name": "haricots blancs secs (lingots du Nord)",
+              "note": "trempés une nuit, égouttés"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "gros oignon",
+              "note": "coupé en quatre"
+            },
+            {
+              "qty": "1",
+              "unit": "",
+              "name": "pomme de terre",
+              "note": "moyenne, épluchée, coupée en morceaux"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "poivrons en bocal",
+              "note": "égouttés"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à soupe",
+              "name": "concentré de tomate",
+              "note": ""
+            },
+            {
+              "qty": "100",
+              "unit": "g",
+              "name": "lardons fumés",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "",
+              "name": "saucisses fumées",
+              "note": "en rondelles"
+            },
+            {
+              "qty": "150",
+              "unit": "g",
+              "name": "viande fumée",
+              "note": "poitrine ou jarret, en morceaux"
+            },
+            {
+              "qty": "900",
+              "unit": "ml",
+              "name": "eau",
+              "note": ""
+            },
+            {
+              "qty": "0.5",
+              "unit": "c. à café",
+              "name": "Vegeta ou sel",
+              "note": "on ajuste à la fin"
+            },
+            {
+              "qty": "1",
+              "unit": "c. à café",
+              "name": "poivre",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "group": "Pour finir (à la poêle)",
+          "items": [
+            {
+              "qty": "2",
+              "unit": "c. à soupe",
+              "name": "huile",
+              "note": ""
+            },
+            {
+              "qty": "2",
+              "unit": "c. à café",
+              "name": "paprika fumé",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "text": "La veille : faire tremper les haricots une nuit entière dans un grand saladier d'eau froide."
+        },
+        {
+          "text": "Mettre l'oignon et la pomme de terre dans le bol. Hacher en petits morceaux.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 4,
+            "speed": 4,
+            "tempC": 0,
+            "reverse": false,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Ajouter les haricots égouttés, les poivrons, le concentré de tomate, les lardons, les saucisses, la viande fumée, la Vegeta, le poivre. Remplir d'eau avant de fermer : environ 900 ml, jusqu'au trait maximum du bol, tout doit être bien recouvert. Ne pas mettre le paprika. Le robot mijote doucement, gobelet en place, lame à l'envers pour ne pas écraser les haricots.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 5400,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          },
+          "weigh": {
+            "label": "Haricots trempés",
+            "grams": 650
+          }
+        },
+        {
+          "text": "Continuer la cuisson douce.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 3600,
+            "speed": 1,
+            "tempC": 100,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Vers la fin de la cuisson, à la poêle : chauffer l'huile à feu doux, ajouter le paprika et le faire mousser 30 secondes. Attention : il ne faut pas que ça noircisse. Verser l'huile au paprika dans le bol, le robot mélange doucement.",
+          "machine": {
+            "program": "manuel",
+            "seconds": 600,
+            "speed": 1,
+            "tempC": 95,
+            "reverse": true,
+            "accessory": "blade",
+            "pulses": 0
+          }
+        },
+        {
+          "text": "Goûter les haricots : ils doivent être fondants. Sinon, relancer 15 à 20 minutes à 100 °C. Saler à la fin si besoin, puis servir bien chaud."
+        }
+      ],
+      "imageCredit": "Petar Milošević · CC BY-SA 4.0 · Wikimedia Commons"
+    }
+  ]
+}

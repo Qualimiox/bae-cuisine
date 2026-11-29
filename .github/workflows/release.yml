@@ -1,0 +1,57 @@
+# Publishes a Bae best bae cuisine release automatically when versionName changes in app/build.gradle.kts.
+# Robots then find it in Settings › Updates.
+name: Publish a release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: App version
+        id: version
+        run: |
+          v=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "name=$v" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+            echo "Version $v is already published: nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.version.outputs.publish == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Tests and build
+        if: steps.version.outputs.publish == 'true'
+        run: ./gradlew --no-daemon :core:test :app:assembleRelease
+
+      - name: Publish on GitHub
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.version.outputs.name }}"
+          cp app/build/outputs/apk/release/app-release.apk "BaeCuisine-$v.apk"
+          prev=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -n "$prev" ]; then range="$prev..HEAD"; else range="HEAD"; fi
+          git log --no-merges --pretty='- %s' $range > notes.md
+          gh release create "v$v" "BaeCuisine-$v.apk" --title "Bae best bae cuisine $v" --notes-file notes.md --target "$GITHUB_SHA"

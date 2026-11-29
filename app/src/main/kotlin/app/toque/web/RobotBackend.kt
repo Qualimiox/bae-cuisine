@@ -1,0 +1,115 @@
+package app.toque.web
+
+import app.toque.Logbook
+import app.toque.ToqueApp
+import app.toque.recipes.RecipeRepo
+import app.toque.core.machine.Snapshot
+import app.toque.core.json.Json
+import java.io.File
+import java.io.FileNotFoundException
+
+/** Branchement du serveur sur l'appli : ressources web/, recettes (RecipeRepo), instantanés machine, journal. */
+class RobotBackend(private val app: ToqueApp, private val cook: WebCook) : WebBackend {
+    @Volatile var snapshot: Snapshot = app.machine.snapshot
+    private val version: String = try { app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "?" } catch (_: Throwable) { "?" }
+    private val listLock = Any()
+    private var listKey: Any? = null
+    private var list: WebBackend.CachedJson? = null
+
+    override val journal: Journal = LogbookJournal(app.log)
+
+    override fun info(): Map<String, Any?> = linkedMapOf(
+        "name" to "Toque", "robot" to "Monsieur Cuisine Connect", "version" to version, "recipes" to app.recipes.count,
+    )
+
+    /** ~2000 résumés sérialisés et compressés une fois ; refaits quand le catalogue ou un favori change (nouvel index). */
+    override fun recipeList(): WebBackend.CachedJson? {
+        val repo = app.recipes
+        if (!repo.loaded) return null
+        synchronized(listLock) {
+            val index = repo.index
+            if (index === listKey) list?.let { return it }
+            val json = repo.summariesJson(index).toByteArray(Charsets.UTF_8)
+            val c = WebBackend.CachedJson(Response.gzip(json))
+            listKey = index
+            list = c
+            return c
+        }
+    }
+
+    override fun recipeDetail(id: String): Map<String, Any?>? {
+        if (id.isEmpty() || id.length > 200) return null
+        val r = app.recipes.get(id) ?: return null
+        return RecipeJson.detail(r, r.favorite).let { d ->
+            val n = app.recipes.nutrition(id)
+            if (n == null || n.size < 4) d else LinkedHashMap(d).apply { put("nutrition", linkedMapOf("kcal" to n[0], "glucides" to n[1], "lipides" to n[2], "proteines" to n[3])) }
+        }
+    }
+
+    override fun image(id: String, large: Boolean): WebBackend.Image? {
+        if (id.isEmpty() || id.length > 200) return null
+        val r = app.recipes.get(id) ?: return null
+        if (r.image.isBlank()) return null
+        val name = RecipeRepo.photoName(r.image)
+        if (name.isNotEmpty() && !name.contains("..")) {
+            val order = if (large) listOf("large-", "", "small-") else listOf("small-", "", "large-")
+            for (prefix in order) {
+                val f = File(app.recipes.imagesDir, prefix + name)
+                if (f.isFile && f.length() in 1..8_000_000) {
+                    val bytes = f.readBytes()
+                    return WebBackend.Image(bytes, imageType(bytes))
+                }
+            }
+        }
+        if (r.image.startsWith("https://") || r.image.startsWith("http://")) return WebBackend.Image(redirect = r.image)
+        return null
+    }
+
+    override fun asset(rel: String): ByteArray? = try {
+        app.assets.open("web/$rel").use { it.readBytes() }
+    } catch (_: FileNotFoundException) {
+        null
+    } catch (_: java.io.IOException) {
+        null
+    }
+
+    override fun state(): Map<String, Any?> = StateJson.state(snapshot, cook.engine.view(), cook.service.store.rev)
+
+    override fun command(path: String, body: Map<String, Any?>): WebBackend.Outcome? {
+        if (path in FROM_PHONE) app.led.phone()
+        return cook.service.command(path, body)
+    }
+
+    /** Commandes qui se voient sur l'anneau lumineux : on sait qu'un téléphone agit. */
+    private val FROM_PHONE = setOf("/api/cook", "/api/control", "/api/manual", "/api/warm")
+    override fun describe(path: String, body: Map<String, Any?>): String = cook.service.describe(path, body)
+    override fun settings(authed: Boolean): Map<String, Any?> = cook.service.store.settingsJson(authed)
+    override fun week(): Map<String, Any?> = cook.service.store.weekJson()
+    override fun notes(): Map<String, Any?> = cook.service.store.notesJson()
+    override fun history(): Map<String, Any?> = cook.service.store.historyJson()
+    override fun reminders(): Map<String, Any?> = cook.service.store.remindersJson()
+
+    private fun imageType(b: ByteArray): String = when {
+        b.size > 12 && b[0] == 'R'.code.toByte() && b[8] == 'W'.code.toByte() && b[9] == 'E'.code.toByte() -> "image/webp"
+        b.size > 3 && b[0] == 0xFF.toByte() && b[1] == 0xD8.toByte() -> "image/jpeg"
+        b.size > 3 && b[0] == 0x89.toByte() && b[1] == 'P'.code.toByte() -> "image/png"
+        else -> "application/octet-stream"
+    }
+}
+
+/** [Journal] branché sur [Logbook]. */
+class LogbookJournal(private val log: Logbook) : Journal {
+    private fun level(c: Char) = when (c) { 'E' -> Logbook.Level.ERROR; 'A' -> Logbook.Level.WARN; else -> Logbook.Level.INFO }
+
+    override fun entries(min: Char, query: String, max: Int): List<Journal.Line> =
+        log.entries(level(min), query, max).map { Journal.Line(it.time, it.level.letter, it.tag, it.message) }
+
+    override fun counts(): Map<Char, Int> = log.counts().mapKeys { it.key.letter }
+    override fun sizeBytes(): Long = log.size()
+    override var days: Int
+        get() = log.retentionDays
+        set(v) { log.retentionDays = v }
+    override fun fullText(): String = log.fullText()
+    override fun clear() = log.clear()
+    override fun add(level: Char, tag: String, msg: String) = log.add(level(level), tag, msg)
+}

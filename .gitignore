@@ -1,0 +1,33 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+# Clé publique du projet (voir app/build.gradle.kts)
+!app/signature/toque.p12
+# Système
+.DS_Store
+Thumbs.db
+# Ne jamais publier de contenu Lidl (recettes, images, bases)
+# fichiers « Recipes » (base de l'appli d'origine) : seulement ces noms exacts, pas les dossiers recipes/ du code
+/Recipes
+/Recipes-journal
+**/databases/Recipes
+**/databases/Recipes-journal
+recipe_images/
+diagnostic-recettes.txt
+
+__pycache__/
+
+# Valeurs nutritionnelles tirées de monsieur-cuisine.com : refaites par tools/web-dev/exporter-regles.js, jamais publiées
+app/src/main/assets/robot/nutrition.json
