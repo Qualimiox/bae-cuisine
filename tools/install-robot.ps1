@@ -19,6 +19,9 @@ Write-Host "Installing Toque..."
 & $adb push tools\robot\restore.sh /data/local/tmp/toque-restore.sh | Out-Null
 & $adb push tools\robot\setup-root.sh /data/local/tmp/toque-setup-root.sh | Out-Null
 & $adb shell "su -c 'sh /data/local/tmp/toque-setup-root.sh'" | Out-Host
+# Magisk forgets app permissions at every boot on this Android 6: bae-root.sh gives root back to app.toque only.
+& $adb push tools\robot\bae-root.sh /data/local/tmp/bae-root.sh | Out-Null
+& $adb shell "su -c 'mkdir -p /data/adb/service.d && cp /data/local/tmp/bae-root.sh /data/adb/service.d/bae-root.sh && chmod 755 /data/adb/service.d/bae-root.sh'" | Out-Host
 & $adb shell am start -n app.toque/.ui.MainActivity | Out-Null
 Write-Host ""
 Write-Host "Toque is running. On the robot:"

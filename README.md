@@ -175,28 +175,78 @@ Retiré : les mises à jour automatiques depuis les versions de Toque, qui ne so
 
 ## Installer
 
-1. Suivre la procédure de Toque ([AGENTS.md](AGENTS.md) ou
-   [docs/INSTALLATION.fr.md](docs/INSTALLATION.fr.md)) : sauvegarde, root, ADB par Wi-Fi.
-   Elle installe l'APK de Toque : remplacez-le par celui de ce dépôt.
-2. Compiler : `gradlew assembleDebug` (Android Studio fournit Java), puis
-   `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
-3. Pour garder l'accès root après chaque redémarrage : copier
-   [`tools/robot/bae-root.sh`](tools/robot/bae-root.sh) dans `/data/adb/service.d/` (droits 755).
-4. Sur le téléphone : ouvrir `http://<adresse du robot>:8080` et entrer le code affiché dans
-   Réglages › Connexion › Appli téléphone.
+Il faut rooter le robot une fois : comptez 1 à 2 heures, un PC Windows, un câble USB-A mâle / mâle et un
+petit tournevis Torx. Une erreur peut rendre la tablette du robot inutilisable : la sauvegarde est
+obligatoire, et faite automatiquement. Trois façons de faire, au choix :
 
-Pas envie de compiler ? L'APK de chaque version est dans les [Releases](https://github.com/rhaiza93/bae-cuisine/releases) du dépôt.
+### 1. À la main, ou avec un agent IA
 
-## Sécurité
+Le guide pas à pas : [docs/INSTALLATION.fr.md](docs/INSTALLATION.fr.md) (sauvegarde, root, installation,
+ADB par Wi-Fi). [AGENTS.md](AGENTS.md) permet de confier l'installation à un agent IA (Claude Code, etc.),
+qui vous dit quoi faire à chaque geste physique.
 
-Le détail est dans [docs/SECURITE.md](docs/SECURITE.md). L'essentiel :
-- L'appli téléphone ne marche **que sur le Wi-Fi de la maison**. N'ouvrez jamais les ports 8080
-  ou 5555 du robot sur Internet.
-- Chaque commande du moteur demande un téléphone **appairé** avec le code affiché sur le robot.
-- Le robot revérifie toutes les limites (vitesse en chauffe, Turbo à froid, durées, couvercle),
-  quoi que le téléphone envoie.
-- Bae a l'accès root, et sa clé de signature est publique comme celle de Toque. **N'installez que
-  des APK compilés par vous ou de confiance.**
+### 2. Avec l'assistant Windows « Installer Bae » (le plus simple)
+
+![L'assistant d'installation](docs/captures/installeur.webp)
+
+1. Télécharger [**BaeCuisine-Installeur.zip**](https://github.com/rhaiza93/bae-cuisine/releases/latest/download/BaeCuisine-Installeur.zip)
+   et le décompresser.
+2. Double-cliquer sur **`Installer Bae.cmd`**.
+
+Une fenêtre en français enchaîne les 9 étapes et vous dit, à chaque fois, quoi faire de vos mains
+(débrancher, allumer, toucher l'écran du robot). Ce qu'elle fait pour vous :
+- **tous les téléchargements** (adb, Magisk, TWRP, pilote MediaTek, SP Flash Tool, Bae), chacun vérifié par
+  son empreinte SHA-256 : un fichier modifié est refusé ;
+- **la sauvegarde du robot d'origine** avant toute écriture, vérifiée (taille, en-tête Android) ; sans elle,
+  rien n'est écrit ;
+- **l'arrêt au moindre doute**, avant toute action risquée, et la reprise là où vous en étiez si vous fermez ;
+- jamais de moteur ni de chauffe : le premier essai de cuisson, c'est vous qui le lancez, bol vide.
+
+Le même travail en ligne de commande : `tools\setup\toque-setup.ps1 -Step status`.
+
+### 3. Compiler soi-même
+
+`gradlew assembleDebug` (Android Studio fournit Java), puis
+`adb install -r app/build/outputs/apk/debug/app-debug.apk` sur un robot déjà rooté. Pour garder l'accès
+root après chaque redémarrage : copier [`tools/robot/bae-root.sh`](tools/robot/bae-root.sh) dans
+`/data/adb/service.d/` (droits 755). L'APK de chaque version est aussi dans les
+[Releases](https://github.com/rhaiza93/bae-cuisine/releases).
+
+**Ensuite, sur le téléphone** : ouvrir `http://<adresse du robot>:8080` et entrer le code affiché dans
+Réglages › Connexion › Appli téléphone.
+
+## Sécurité : la couche ajoutée
+
+Ouvrir un robot qui chauffe et qui tourne à un serveur web, ça ne se fait pas à la légère. Bae ajoute une
+couche de sécurité complète autour de l'appli téléphone, testée à chaque version (37 tests d'API, plus les
+tests unitaires). Le détail, menace par menace, est dans [docs/SECURITE.md](docs/SECURITE.md).
+
+**Personne ne pilote le robot sans y être autorisé**
+- Chaque commande exige un téléphone **appairé** avec le code à 4 chiffres affiché sur le robot.
+- Deviner le code est bloqué : 5 essais ratés par appareil en 10 minutes, 20 au total, comparaison à
+  temps constant.
+- Le régime, les allergies, le frigo et le profil nutrition (prénom, âge, taille) ne sont lisibles que par
+  les téléphones appairés.
+
+**Le robot a le dernier mot sur le moteur et la chauffe**
+- Le robot revérifie toutes les limites, quoi que le téléphone envoie : pas de vitesse haute à chaud,
+  pas de Turbo hors des conditions prévues, durées bornées, couvercle contrôlé.
+- Les recettes créées ou importées passent par les mêmes contrôles ; un bol trop rempli (plus de 2,2 kg)
+  est refusé.
+
+**Les attaques web classiques sont fermées**
+- Un site piégé ne peut pas viser le robot depuis votre navigateur (protection « DNS rebinding »).
+- Pas d'injection de code par un titre de recette (CSP stricte, aucun HTML venant de l'utilisateur), pas
+  d'intégration de la page dans un autre site, pas de lecture de fichiers hors de l'appli.
+- Débit limité par appareil, pour qu'un appareil du Wi-Fi ne puisse pas saturer le robot (1 Go de mémoire).
+
+**À savoir**
+- L'appli téléphone ne marche **que sur le Wi-Fi de la maison**. N'ouvrez jamais les ports 8080 ou 5555
+  du robot sur Internet : il tourne sous Android 6, sans mises à jour de sécurité.
+- Bae a l'accès root, et sa clé de signature est publique comme celle de Toque. **N'installez que des
+  APK compilés par vous ou de confiance.**
+- Les risques restants (HTTP en local, jetons sans expiration) sont listés franchement dans
+  [docs/SECURITE.md](docs/SECURITE.md).
 
 ## Tester sans robot
 

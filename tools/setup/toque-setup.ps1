@@ -32,11 +32,18 @@ $Known = @{
     Twrp       = @{ Sha = "fc9ac999fc3b0a6c0cb563f39359084a6fcc211aeb42e7b754990afa4b543d3e"; Size = 11452416 }
     Scatter    = @{ Sha = "13b8260dba9e4efba874c09e35803af43cc69556ba0f1937226240b0ab318364" }
     Tools      = @{ Url = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip" }
-    DriverCab  = @{ Name = "20896845_fdc6bb5aa9a9bac99adf85d931d6c21d1130a96e.cab"; Sha = "ce72e97c07582ad41debfaeee6f6284ecd28285df5f9caa05193653fb236561f" }
+    DriverCab  = @{ Name = "20896845_fdc6bb5aa9a9bac99adf85d931d6c21d1130a96e.cab"; Sha = "ce72e97c07582ad41debfaeee6f6284ecd28285df5f9caa05193653fb236561f"
+                    Url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2016/07/20896845_fdc6bb5aa9a9bac99adf85d931d6c21d1130a96e.cab" }
     FlashTool  = @{ Sha = "67e9eb48161087d43eca845b2dc0e9beacac3c0381bd1ce7989d48b17e2084a7" }
     FlashDA    = @{ Sha = "9cbf39f3925fe88d18bd4c4e45dd1c01741bf7a31a4f69252dfb318d229c0346" }
-    Releases   = "https://api.github.com/repos/Wuki60/MrCuisineVibeConnect/releases/latest"
+    # SP Flash Tool v5.1924 is only published as a RAR protected by the password shown on its download page.
+    FlashRar   = @{ Url = "https://spflashtool.com/files/SP_Flash_Tool_v5.1924_Win.rar"; Referer = "https://spflashtool.com/download/"; Password = "spflashtool.com" }
+    # Official 7-Zip, used without installing it: 7zr.exe opens the 7-Zip 23.01 package, whose 7z.exe reads RAR.
+    SevenZr    = @{ Url = "https://www.7-zip.org/a/7zr.exe"; Sha = "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282" }
+    SevenZip   = @{ Url = "https://www.7-zip.org/a/7z2301-x64.exe"; Sha = "26cb6e9f56333682122fafe79dbcdfd51e9f47cc7217dccd29ac6fc33b5598cd" }
+    Releases   = "https://api.github.com/repos/rhaiza93/bae-cuisine/releases/latest"
 }
+$ApkPatterns = "BaeCuisine-*.apk", "Toque-*.apk"
 $PartitionSize = 16777216   # boot and recovery: 16 MiB each
 $ByName = "/dev/block/platform/mtk-msdc.0/11120000.msdc0/by-name"
 
@@ -67,9 +74,30 @@ function Set-State([string]$key, $value) {
 }
 function Sha([string]$path) { (Get-FileHash -Algorithm SHA256 -Path $path).Hash.ToLowerInvariant() }
 
-function Fetch([string]$url, [string]$dest) {
+function Fetch([string]$url, [string]$dest, [string]$referer = "") {
     Say ("Downloading " + $url)
-    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $dest -Headers @{ "User-Agent" = "toque-setup" }
+    $h = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) bae-setup" }
+    if ($referer) { $h["Referer"] = $referer }
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $dest -Headers $h
+}
+
+# Downloads SP Flash Tool v5.1924 and extracts it into $Work\SP_Flash_Tool. Returns $true when done.
+function Get-SpFlashTool {
+    try {
+        $rar = Join-Path $Downloads "SP_Flash_Tool_v5.1924_Win.rar"
+        if (-not (Test-Path $rar) -or (Get-Item $rar).Length -lt 10MB) { Fetch $Known.FlashRar.Url $rar $Known.FlashRar.Referer }
+        $zr = Join-Path $Downloads "7zr.exe"
+        if (-not (Test-Path $zr)) { Fetch $Known.SevenZr.Url $zr }
+        if ((Sha $zr) -ne $Known.SevenZr.Sha) { Say "7zr.exe checksum differs from the known one: not used."; return $false }
+        $pkg = Join-Path $Downloads "7z2301-x64.exe"
+        if (-not (Test-Path $pkg)) { Fetch $Known.SevenZip.Url $pkg }
+        if ((Sha $pkg) -ne $Known.SevenZip.Sha) { Say "7-Zip package checksum differs from the known one: not used."; return $false }
+        $seven = Join-Path $Downloads "7zip"
+        & $zr x -y "-o$seven" $pkg 7z.exe 7z.dll | Out-Null
+        $dest = Join-Path $Work "SP_Flash_Tool"
+        & (Join-Path $seven "7z.exe") x -y ("-p" + $Known.FlashRar.Password) "-o$dest" $rar | Out-Null
+        return [bool](Get-FlashTool)
+    } catch { Say ("SP Flash Tool download failed: " + $_.Exception.Message); return $false }
 }
 
 function Get-Adb {
@@ -252,17 +280,21 @@ function Step-Prepare {
     if ($Apk -eq "") {
         try {
             $rel = Invoke-RestMethod -Uri $Known.Releases -Headers @{ "User-Agent" = "toque-setup" }
-            $asset = $rel.assets | Where-Object { $_.name -like "Toque-*.apk" } | Select-Object -First 1
+            $asset = $rel.assets | Where-Object { $n = $_.name; $ApkPatterns | Where-Object { $n -like $_ } } | Select-Object -First 1
             if ($asset) {
                 $dest = Join-Path $Downloads $asset.name
                 if (-not (Test-Path $dest)) { Fetch $asset.browser_download_url $dest }
-                Ok ("Toque " + $rel.tag_name + ": " + $dest)
-            } else { Say "No Toque APK in the latest release: build it (see README) or pass -Apk later." }
+                Ok ("Bae " + $rel.tag_name + ": " + $dest)
+            } else { Say "No APK in the latest release: build it (see README) or pass -Apk later." }
         } catch { Say ("GitHub releases unreachable: " + $_.Exception.Message) }
     }
 
-    # Things that need a browser: the MediaTek driver and SP Flash Tool.
+    # The MediaTek driver (Microsoft Update Catalog) and SP Flash Tool, checked by their SHA-256.
     $cab = Join-Path $Downloads $Known.DriverCab.Name
+    if (-not (Test-Path $cab)) {
+        try { Fetch $Known.DriverCab.Url $cab } catch { Say ("Driver download failed: " + $_.Exception.Message) }
+    }
+    if (-not (Get-FlashTool)) { [void](Get-SpFlashTool) }
     $missing = $false
     if (-not (Test-Path $cab)) {
         $missing = $true
@@ -425,10 +457,10 @@ function Step-Android {
 function Step-Install {
     $apkPath = $Apk
     if ($apkPath -eq "") {
-        $latest = Get-ChildItem $Downloads -Filter "Toque-*.apk" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        $latest = $ApkPatterns | ForEach-Object { Get-ChildItem $Downloads -Filter $_ -ErrorAction SilentlyContinue } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($latest) { $apkPath = $latest.FullName }
     }
-    if ($apkPath -eq "" -or -not (Test-Path $apkPath)) { Fail "No Toque APK: run 'prepare' (downloads the latest release) or pass -Apk <file>." }
+    if ($apkPath -eq "" -or -not (Test-Path $apkPath)) { Fail "No Bae APK: run 'prepare' (downloads the latest release) or pass -Apk <file>." }
     $adb = Get-Adb
     $env:Path = (Split-Path $adb) + ";" + $env:Path
     Push-Location $Repo

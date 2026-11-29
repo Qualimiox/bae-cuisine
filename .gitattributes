@@ -1,2 +1,6 @@
 # Scripts run on the robot (Android shell): always LF, even in a Windows checkout.
 *.sh text eol=lf
+
+# Windows launchers and scripts: CRLF, also in the release zip built on Linux.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

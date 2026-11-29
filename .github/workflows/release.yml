@@ -51,7 +51,9 @@ jobs:
         run: |
           v="${{ steps.version.outputs.name }}"
           cp app/build/outputs/apk/release/app-release.apk "BaeCuisine-$v.apk"
+          # Windows install wizard: double-click "Installer Bae.cmd" after unzipping.
+          zip -r BaeCuisine-Installeur.zip "Installer Bae.cmd" tools/setup tools/robot tools/install-robot.ps1 tools/restore-robot.ps1
           prev=$(git describe --tags --abbrev=0 2>/dev/null || true)
           if [ -n "$prev" ]; then range="$prev..HEAD"; else range="HEAD"; fi
           git log --no-merges --pretty='- %s' $range > notes.md
-          gh release create "v$v" "BaeCuisine-$v.apk" --title "Bae best bae cuisine $v" --notes-file notes.md --target "$GITHUB_SHA"
+          gh release create "v$v" "BaeCuisine-$v.apk" BaeCuisine-Installeur.zip --title "Bae best bae cuisine $v" --notes-file notes.md --target "$GITHUB_SHA"
