@@ -201,7 +201,7 @@ démo ; l'installation guidée. Ce fork ajoute :
   - les certificats récents sont ajoutés pour Android 6 ;
 - des **règles identiques sur le robot et le téléphone**, vérifiées par des tests de parité.
 
-Retiré : les mises à jour automatiques depuis les versions de Toque, qui ne sont pas celles de ce projet.
+Mises à jour : *Réglages › Mises à jour* télécharge et installe la dernière version publiée sur ce dépôt (jamais pendant un programme).
 
 ---
 
@@ -293,6 +293,14 @@ tests unitaires). Le détail, menace par menace, est dans [docs/SECURITE.md](doc
 
 Toutes les idées sont bienvenues : recettes, traductions, essais sur d'autres robots, corrections.
 Ouvrez une *issue* ou une *pull request*.
+
+Idées proposées par la communauté :
+- **Recettes [Cookomix](https://www.cookomix.com)** : relier son compte pour retrouver sa base de recettes
+  communautaire sur le robot (proposé par [@rerem8433](https://github.com/rerem8433)).
+
+Outil utile : **[ADB Pilot](https://github.com/rerem8433/adb_pilot)** (Windows, Linux, macOS, et
+[version Android](https://github.com/rerem8433/adb_pilot_android)) pour piloter le robot en ADB : installer
+une appli, nettoyer les applis inutiles, etc.
 
 ## Données et licences
 

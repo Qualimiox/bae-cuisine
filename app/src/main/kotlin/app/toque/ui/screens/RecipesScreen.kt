@@ -104,13 +104,13 @@ class RecipesScreen(a: MainActivity, private val focusSearch: Boolean = false, s
         count = Ui.text(c, "", 17f, Ui.TEXT2)
         root.addView(bar)
 
-        val scroller = HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false; overScrollMode = View.OVER_SCROLL_NEVER }
+        val scroller = app.toque.ui.TapHScrollView(c).apply { isHorizontalScrollBarEnabled = false; overScrollMode = View.OVER_SCROLL_NEVER }
         chips = Ui.horizontal(c)
         scroller.addView(chips)
         root.addView(scroller, Ui.lp(t = 10, b = 10))
 
         val body = FrameLayout(c)
-        grid = GridView(c).apply {
+        grid = app.toque.ui.TapGridView(c).apply {
             numColumns = 3
             horizontalSpacing = Ui.u(14)
             verticalSpacing = Ui.u(14)

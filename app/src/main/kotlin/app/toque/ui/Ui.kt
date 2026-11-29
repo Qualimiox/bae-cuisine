@@ -18,6 +18,36 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
+/**
+ * L'écran tactile du robot tremble de quelques pixels sous le doigt : avec le seuil d'Android (8 dp), un simple
+ * appui devenait un début de défilement et le clic était perdu. Les listes ne prennent la main qu'après un vrai
+ * glissé ; tant que le doigt reste à moins de [slop], l'appui va au bouton touché.
+ */
+class TapGuard(private val slop: Int) {
+    private var x = 0f
+    private var y = 0f
+    fun allows(ev: android.view.MotionEvent): Boolean {
+        if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN) { x = ev.x; y = ev.y; return true }
+        if (ev.actionMasked != android.view.MotionEvent.ACTION_MOVE) return true
+        return Math.abs(ev.x - x) > slop || Math.abs(ev.y - y) > slop
+    }
+}
+
+class TapScrollView(c: Context) : ScrollView(c) {
+    private val guard = TapGuard(Ui.u(22))
+    override fun onInterceptTouchEvent(ev: android.view.MotionEvent) = guard.allows(ev) && super.onInterceptTouchEvent(ev)
+}
+
+class TapHScrollView(c: Context) : android.widget.HorizontalScrollView(c) {
+    private val guard = TapGuard(Ui.u(22))
+    override fun onInterceptTouchEvent(ev: android.view.MotionEvent) = guard.allows(ev) && super.onInterceptTouchEvent(ev)
+}
+
+class TapGridView(c: Context) : android.widget.GridView(c) {
+    private val guard = TapGuard(Ui.u(22))
+    override fun onInterceptTouchEvent(ev: android.view.MotionEvent) = guard.allows(ev) && super.onInterceptTouchEvent(ev)
+}
+
 /** Thème sombre et utilitaires de mise en page, à l'échelle d'un écran de référence 1024×600. */
 object Ui {
     // mêmes couleurs que l'appli du téléphone (DESIGN.md)
@@ -135,7 +165,7 @@ object Ui {
         return v
     }
 
-    fun scroll(c: Context, child: View): ScrollView = ScrollView(c).apply {
+    fun scroll(c: Context, child: View): ScrollView = TapScrollView(c).apply {
         isFillViewport = true
         isVerticalScrollBarEnabled = false
         overScrollMode = View.OVER_SCROLL_NEVER

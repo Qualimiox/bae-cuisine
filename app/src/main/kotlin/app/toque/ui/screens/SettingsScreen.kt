@@ -27,6 +27,8 @@ import app.toque.ui.MainActivity
 import app.toque.ui.Screen
 import app.toque.ui.Ui
 import app.toque.web.WebControl
+import app.toque.core.update.Release
+import app.toque.update.Updater
 
 class SettingsScreen(a: MainActivity) : Screen(a) {
     override val tab = "reglages"
@@ -46,6 +48,15 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
     private var settingTime = false
     private var mode = a.prefs.mode
     private var syncing = false
+
+    private enum class Upd { IDLE, CHECKING, UP_TO_DATE, AVAILABLE, DOWNLOADING, INSTALLING, ERROR }
+    private val updater by lazy { Updater(a) }
+    private lateinit var updText: TextView
+    private lateinit var updButtons: LinearLayout
+    private var upd = Upd.IDLE
+    private var release: Release? = null
+    private var updMessage = ""
+    private var updPercent = 0
 
     override fun build(): View {
         val root = Ui.horizontal(c, Gravity.TOP)
@@ -154,6 +165,15 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         lidl.addView(b2, Ui.lp(t = 6))
         lidl.addView(toggle(tr("Synchro automatique chaque nuit"), a.prefs.autoSync) { a.prefs.autoSync = it }, Ui.lp(t = 10))
 
+        // ---- Mises à jour (versions publiées sur github.com/rhaiza93/bae-cuisine)
+        val updates = section(right, tr("Mises à jour"), Icon.Kind.SYNC)
+        updText = Ui.text(c, "", 16f, Ui.TEXT2).apply { setLineSpacing(0f, 1.15f) }
+        updates.addView(updText)
+        updButtons = Ui.horizontal(c)
+        updates.addView(updButtons, Ui.lp(t = 12))
+        Updater.onInstallError = { msg -> updateFailed(msg) }
+        renderUpdate()
+
         // ---- Outils
         val tools = section(right, tr("Outils"), Icon.Kind.WRENCH)
         tools.addView(link(tr("Diagnostic de la base moteur")) { a.push(DiagnosticsScreen(a)) })
@@ -203,6 +223,7 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         cats += Cat("Sons et lumière", Icon.Kind.VOLUME, p("Sons et lumière"))
         cats += Cat(tr("Sécurité"), Icon.Kind.SHIELD, p(tr("Sécurité")))
         cats += Cat("Recettes", Icon.Kind.DOWNLOAD, p(tr("Recettes Lidl")))
+        cats += Cat(tr("Mises à jour"), Icon.Kind.SYNC, p(tr("Mises à jour")))
         cats += Cat("Mon activité", Icon.Kind.CALENDAR, emptyList()) { ActivityScreen(a) }
         val used = cats.flatMap { it.pages }.toSet()
         cats += Cat("Avancé", Icon.Kind.WRENCH, pages.filter { it !in used }.sortedBy { if (it.title == "Appli d'origine") 0 else 1 })
@@ -449,7 +470,7 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         box.setOnClickListener {
             val list = Ui.vertical(c)
             list.setPadding(0, Ui.u(6), 0, Ui.u(6))
-            val scroll = ScrollView(c).apply {
+            val scroll = app.toque.ui.TapScrollView(c).apply {
                 addView(list)
                 background = Ui.round(Ui.SURFACE3, 16f, Ui.STROKE, 1f)
             }
@@ -608,6 +629,105 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         val last = a.prefs.lastSyncResult
         syncText.text = (if (last.isEmpty()) tr("Jamais synchronisé") else tr("Dernière synchro le %s", last)) +
             "\n" + tr("%d recettes dans Bae Cuisine", a.app.recipes.count)
+    }
+
+    // ------------------------------------------------------------------ mises à jour
+
+    private fun renderUpdate() {
+        val r = release
+        val installed = tr("Version installée : %s", updater.installedVersion)
+        updText.setTextColor(if (upd == Upd.ERROR) Ui.WARN else if (upd == Upd.AVAILABLE) Ui.TEXT else Ui.TEXT2)
+        updText.text = when (upd) {
+            Upd.IDLE -> installed + "\n" + tr("Les nouvelles versions sont publiées sur GitHub (rhaiza93/bae-cuisine). Le robot doit être sur le Wi-Fi.")
+            Upd.CHECKING -> installed + "\n" + tr("Recherche sur GitHub…")
+            Upd.UP_TO_DATE -> installed + "\n" + tr("Bae Cuisine est à jour.")
+            Upd.AVAILABLE -> installed + "\n" + tr("Nouvelle version disponible : %s", r?.version) + notes(r)
+            Upd.DOWNLOADING -> tr("Téléchargement de la version %s… %d %%", r?.version, updPercent)
+            Upd.INSTALLING -> tr("Installation de la version %s… Bae Cuisine va redémarrer.", r?.version)
+            Upd.ERROR -> installed + "\n" + updMessage
+        }
+        updButtons.removeAllViews()
+        when (upd) {
+            Upd.IDLE, Upd.UP_TO_DATE, Upd.ERROR ->
+                updButtons.addView(Ui.button(c, tr("Rechercher une mise à jour"), Ui.Style.PRIMARY, Icon.Kind.SYNC, height = 58) { checkUpdate() })
+            Upd.AVAILABLE -> {
+                updButtons.addView(Ui.button(c, tr("Installer la version %s", r?.version), Ui.Style.PRIMARY, Icon.Kind.CHECK, height = 58) { installUpdate() },
+                    Ui.lp(Ui.WRAP, Ui.WRAP, r = 10))
+                updButtons.addView(Ui.button(c, tr("Plus tard"), Ui.Style.GHOST, height = 58) { upd = Upd.IDLE; renderUpdate() })
+            }
+            else -> {}
+        }
+    }
+
+    private fun notes(r: Release?): String {
+        val text = r?.notes?.lines()?.map { it.trim() }?.filter { it.isNotEmpty() }?.take(4)?.joinToString("\n") ?: ""
+        if (text.isEmpty()) return ""
+        return "\n\n" + if (text.length > 280) text.substring(0, 280) + "…" else text
+    }
+
+    private fun checkUpdate() {
+        if (upd == Upd.CHECKING || upd == Upd.DOWNLOADING || upd == Upd.INSTALLING) return
+        upd = Upd.CHECKING
+        renderUpdate()
+        Thread {
+            try {
+                val r = updater.latest()
+                view.post {
+                    release = r
+                    upd = if (updater.isNewer(r)) Upd.AVAILABLE else Upd.UP_TO_DATE
+                    renderUpdate()
+                    if (upd == Upd.AVAILABLE) installUpdate()
+                }
+            } catch (e: Updater.Failure) {
+                view.post { upd = Upd.ERROR; updMessage = e.message ?: tr("Erreur"); renderUpdate() }
+            } catch (e: Exception) {
+                a.app.log.crash("maj", e)
+                view.post { upd = Upd.ERROR; updMessage = tr("Erreur inattendue : %s", e.message); renderUpdate() }
+            }
+        }.start()
+    }
+
+    /** Propose l'installation dans une fenêtre ; jamais pendant un programme (le moteur reste arrêté). */
+    private fun installUpdate() {
+        val r = release ?: return
+        if (a.snapshot.busy) {
+            a.toast(tr("Arrêtez d'abord le programme en cours"), Ui.WARN)
+            return
+        }
+        a.confirm(
+            tr("Version %s disponible", r.version),
+            notes(r).trim().let { if (it.isEmpty()) "" else it + "\n\n" } +
+                tr("Bae Cuisine va la télécharger depuis GitHub, l'installer puis redémarrer (environ une minute). " +
+                    "Le moteur reste arrêté pendant l'opération."),
+            tr("Installer"), tr("Plus tard"), icon = Icon.Kind.SYNC,
+        ) {
+            a.machine.suspendPort { v ->
+                if (!v.ok) { a.refusal(v); return@suspendPort }
+                upd = Upd.DOWNLOADING
+                updPercent = 0
+                renderUpdate()
+                Thread {
+                    try {
+                        val file = updater.download(r) { p -> view.post { updPercent = p; renderUpdate() } }
+                        view.post { upd = Upd.INSTALLING; renderUpdate() }
+                        updater.install(file)
+                    } catch (e: Updater.Failure) {
+                        view.post { updateFailed(e.message ?: tr("Erreur")) }
+                    } catch (e: Exception) {
+                        a.app.log.crash("maj", e)
+                        view.post { updateFailed(tr("Erreur inattendue : %s", e.message)) }
+                    }
+                }.start()
+            }
+        }
+    }
+
+    private fun updateFailed(message: String) {
+        a.machine.resumePort()
+        upd = Upd.ERROR
+        updMessage = message
+        renderUpdate()
+        a.toast(message, Ui.WARN)
     }
 
     private fun applyWebPort() {

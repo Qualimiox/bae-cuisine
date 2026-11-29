@@ -64,6 +64,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".update.InstallResultReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".update.UpdatedReceiver"
             android:exported="false">
             <intent-filter>

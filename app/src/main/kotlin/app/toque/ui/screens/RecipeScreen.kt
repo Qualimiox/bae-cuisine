@@ -159,13 +159,17 @@ class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.
         if (mine != null) words.addView(Ui.text(c, "ou " + mine.text, 16f, Ui.ACCENT).apply { setLineSpacing(0f, 1.05f) }, Ui.lp(t = 3))
         row.addView(words, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         if (alts.isNotEmpty()) {
-            val swap = Icon(c, Icon.Kind.SWAP, Ui.ACCENT)
-            swap.setPadding(Ui.u(9), Ui.u(9), Ui.u(9), Ui.u(9))
-            swap.background = Ui.pressable(Ui.round(Ui.ACCENT_BG, 20f), 20f)
+            // pastille de 40 à l'écran, mais zone d'appui de 56 : sur l'écran du robot, 40 se rate facilement
+            val icon = Icon(c, Icon.Kind.SWAP, Ui.ACCENT)
+            icon.setPadding(Ui.u(9), Ui.u(9), Ui.u(9), Ui.u(9))
+            icon.background = Ui.pressable(Ui.round(Ui.ACCENT_BG, 20f), 20f)
+            icon.isDuplicateParentStateEnabled = true
+            val swap = FrameLayout(c)
+            swap.addView(icon, Ui.flp(Ui.u(40), Ui.u(40), Gravity.CENTER))
             swap.isClickable = true
             swap.contentDescription = "Remplacer " + name
             swap.setOnClickListener { RecipeSheets.replace(a, name, alts) }
-            row.addView(swap, LinearLayout.LayoutParams(Ui.u(40), Ui.u(40)).apply { leftMargin = Ui.u(8) })
+            row.addView(swap, LinearLayout.LayoutParams(Ui.u(56), Ui.u(56)).apply { leftMargin = Ui.u(4) })
         }
         row.isClickable = true
         row.setOnClickListener { if (!checked.remove(text)) checked += text; paint() }

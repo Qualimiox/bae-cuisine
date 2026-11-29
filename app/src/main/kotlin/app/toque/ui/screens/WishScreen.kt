@@ -109,7 +109,7 @@ class WishScreen(a: MainActivity, private var wanted: String = "") : Screen(a) {
         body.removeAllViews()
         val words = r.parsed.ings.map { it.word } + r.parsed.understood
         if (words.isNotEmpty() && other.isEmpty()) {
-            val scroller = android.widget.HorizontalScrollView(c).apply { isHorizontalScrollBarEnabled = false }
+            val scroller = app.toque.ui.TapHScrollView(c).apply { isHorizontalScrollBarEnabled = false }
             val line = Ui.horizontal(c)
             line.addView(Ui.text(c, "Compris :", 16f, Ui.TEXT2), Ui.lp(Ui.WRAP, Ui.WRAP, r = 10))
             for (w in words) line.addView(Ui.chip(c, w, null, Ui.ACCENT, Ui.ACCENT_BG, 16f), Ui.lp(Ui.WRAP, Ui.WRAP, r = 8))
