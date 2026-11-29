@@ -16,6 +16,15 @@ téléphone de la maison ouvre son adresse et le pilote. Gratuit, sans pub, sans
   ajouter quelque chose, il pèse pour toi, et il repart dès que tu refermes le couvercle.
 - **Ton téléphone suit tout**, sans rien installer.
 
+> **In English:** a free, open-source replacement app for Lidl's **Monsieur Cuisine Connect** (SilverCrest
+> SKMC 1200, sold across Europe). The robot runs whole recipes on its own (stops for additions, live
+> weighing, resumes when the lid closes), carries **~2,000 recipes** with no account, and **serves a web app
+> on your home Wi-Fi**: any phone browses recipes, starts a cook and follows it live, with no app store and
+> no cloud. Motor commands need a paired phone and the robot re-checks every safety limit. Install needs a
+> one-time root (1–2 h, Windows wizard provided). UI in French for now; MIT licence.
+
+⭐ **Si Bae te plaît, mets une étoile au dépôt** : c'est ce qui le fait connaître aux autres propriétaires du robot.
+
 ## La démo en 30 secondes
 
 [![Démo : le robot et le téléphone](docs/video/apercu.webp)](docs/video/bae-cuisine-demo.mp4)
@@ -214,6 +223,9 @@ root après chaque redémarrage : copier [`tools/robot/bae-root.sh`](tools/robot
 
 **Ensuite, sur le téléphone** : ouvrir `http://<adresse du robot>:8080` et entrer le code affiché dans
 Réglages › Connexion › Appli téléphone.
+
+**Bloqué quelque part ?** Pose ta question dans les [Discussions](https://github.com/rhaiza93/bae-cuisine/discussions), avec le journal `C:\BaeCuisine\setup-log.txt`.
+Tu as réussi ? Dis-le aussi : ça rassure les suivants, et tu pourras aider d'autres propriétaires.
 
 ## Sécurité : la couche ajoutée
 
