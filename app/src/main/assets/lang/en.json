@@ -1409,5 +1409,10 @@
   "Œufs de saumon": "Salmon roe",
   "Œufs durs": "Hard-boiled eggs",
   "Œufs et laitages": "Eggs & dairy",
-  "… et %d autres": "… and %d more"
+  "… et %d autres": "… and %d more",
+  "Traduire les recettes (ingrédients et étapes)": "Translate recipes (ingredients & steps)",
+  "Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie.": "Translates French recipe titles, ingredients, and steps into the chosen language.",
+  "Voir en français": "View in French",
+  "Traduire la recette": "Translate recipe",
+  "Traduction en cours…": "Translating…"
 }

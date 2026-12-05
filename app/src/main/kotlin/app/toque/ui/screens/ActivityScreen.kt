@@ -121,7 +121,7 @@ class ActivityScreen(a: MainActivity, private var which: Int = 0) : Screen(a) {
         Thread({
             val total = try {
                 val shop = Shopping(c.applicationContext)
-                last.take(40).sumOf { (e, _) -> a.app.recipes.get(e.id)?.let { shop.list(listOf(it), 0).total } ?: 0.0 }
+                last.take(40).sumOf { (e, _) -> a.app.recipes.getCanonical(e.id)?.let { shop.list(listOf(it), 0).total } ?: 0.0 }
             } catch (_: Throwable) {
                 0.0
             }

@@ -208,17 +208,16 @@ class RunScreen(a: MainActivity) : Screen(a) {
     private fun swaps(v: Map<String, Any?>): String {
         val owned = WebControl.store?.fridge() ?: return ""
         val id = v["recipeId"] as? String ?: return ""
-        if (full?.id != id) full = a.app.recipes.get(id)
+        if (full?.id != id) full = a.app.recipes.getCanonical(id)
         val r = full ?: return ""
-        return app.toque.recipes.Pots.get(c).forStep(r, v["text"] as? String ?: "", owned).joinToString("") { "\n" + tr("%s : ou %s", it.first, it.second) }
+        val stepText = r.steps.getOrNull(num(v["step"]).toInt())?.text ?: (v["text"] as? String ?: "")
+        return app.toque.recipes.Pots.get(c).forStep(r, stepText, owned).joinToString("") { "\n" + tr("%s : ou %s", it.first, it.second) }
     }
 
     /** Doses de l'étape, aux portions demandées. */
     private fun doses(v: Map<String, Any?>): String {
         val id = v["recipeId"] as? String ?: return ""
-        if (full?.id != id) full = a.app.recipes.get(id)
-        val r = full ?: return ""
-        return app.toque.core.cook.StepDoses.of(r, num(v["step"]).toInt(), (v["scale"] as? Number)?.toDouble() ?: 1.0).joinToString("\n") { it.text }
+        return a.app.recipes.doses(id, num(v["step"]).toInt(), (v["scale"] as? Number)?.toDouble() ?: 1.0).joinToString("\n") { it.text }
     }
 
     private fun buildButtons(phase: String, v: Map<String, Any?>) {

@@ -137,6 +137,12 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
             a.prefs.language = code
             a.applyLanguage()
         }, Ui.lp(Ui.MATCH, Ui.u(58), t = 4))
+        language.addView(toggle(tr("Traduire les recettes (ingrédients et étapes)"), a.prefs.translateRecipes) { on ->
+            a.prefs.translateRecipes = on
+            a.app.recipes.reloadDisplay()
+            WebControl.store?.bump()
+        }, Ui.lp(t = 22))
+        note(language, tr("Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie."))
 
         // ---- Date et heure
         val time = section(right, tr("Date et heure"), Icon.Kind.CLOCK)

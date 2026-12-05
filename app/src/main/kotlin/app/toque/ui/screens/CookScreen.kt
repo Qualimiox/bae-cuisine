@@ -37,7 +37,8 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
     private val resumeStep = startStep
     private lateinit var needs: LinearLayout
     override val title = recipe.title
-    private val plan = app.toque.core.cook.StepAnalysis.plan(recipe)
+    private val canonical = a.app.recipes.getCanonical(recipe.id) ?: recipe
+    private val plan = a.app.recipes.plan(recipe)
     private lateinit var sceneBox: FrameLayout
     private var index = startStep.coerceIn(0, maxOf(0, recipe.steps.size - 1))
     private val owned by lazy { app.toque.web.WebControl.store?.fridge() ?: emptyList() }
@@ -216,17 +217,22 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
     private fun drawNeeds(stepText: String) {
         needs.removeAllViews()
         val pots = app.toque.recipes.Pots.get(c)
-        val doses = app.toque.core.cook.StepDoses.of(recipe, index)
+        val doses = a.app.recipes.doses(recipe.id, index)
+        val dispAll = recipe.allIngredients
+        val canonAll = canonical.allIngredients
         for (d in doses) {
+            val idx = dispAll.indexOfFirst { it === d.ingredient || it == d.ingredient }
+            val matchIng = if (idx in canonAll.indices) canonAll[idx] else d.ingredient
             val row = Ui.horizontal(c, Gravity.BOTTOM)
             row.addView(Ui.text(c, d.qty, 27f, Ui.ACCENT, Ui.DISPLAY), Ui.lp(Ui.WRAP, Ui.WRAP, r = 12))
             row.addView(Ui.text(c, d.name + if (d.total) " " + tr("(en tout)") else "", 20f, Ui.TEXT).apply { setLineSpacing(0f, 1.05f) }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
             needs.addView(row, Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
-            pots.alternatives(d.ingredient, owned).firstOrNull()?.let { needs.addView(Ui.text(c, tr("ou %s", it.text), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 10)) }
+            pots.alternatives(matchIng, owned).firstOrNull()?.let { needs.addView(Ui.text(c, tr("ou %s", it.text), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 10)) }
         }
         // l'étape dit déjà la quantité : il ne reste que le petit pot à proposer
         val shown = doses.map { it.name }.toSet()
-        for ((n, t) in pots.forStep(recipe, stepText, owned)) if (n !in shown) needs.addView(Ui.text(c, tr("%s : ou %s", n, t), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
+        val canonStepText = canonical.steps.getOrNull(index)?.text ?: stepText
+        for ((n, t) in pots.forStep(canonical, canonStepText, owned)) if (n !in shown) needs.addView(Ui.text(c, tr("%s : ou %s", n, t), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
         needs.visibility = if (needs.childCount == 0) View.GONE else View.VISIBLE
     }
 

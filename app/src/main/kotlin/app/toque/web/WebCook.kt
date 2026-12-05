@@ -49,6 +49,7 @@ class WebCook(private val app: ToqueApp, publish: (String) -> Unit) {
 
     private val recipes = object : RecipeStore {
         override fun get(id: String): Recipe? = if (id.isEmpty() || id.length > 200) null else app.recipes.get(id)
+        override fun getCanonical(id: String): Recipe? = if (id.isEmpty() || id.length > 200) null else app.recipes.getCanonical(id)
         override fun setFavorite(id: String, on: Boolean) = app.recipes.setFavorite(id, on)
         override fun saveUser(r: Recipe) = app.recipes.saveUser(r)
         override fun deleteUser(id: String) = app.recipes.deleteUser(id)

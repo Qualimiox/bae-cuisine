@@ -116,11 +116,11 @@
   const STOP = new Set(["de", "du", "des", "la", "le", "les", "et", "en", "au", "aux", "a", "d", "l", "un", "une", "frais", "fraiche", "fraiches", "cuit", "cuits", "cuites", "moulu", "sec", "seche", "secs", "grosse", "gros", "petit", "petite", "petits", "eau"]);
   const stem = (w) => w.replace(/(aux|eaux|s|x)$/, "").slice(0, 7);
   function stepIngredients(r, step) {
-    const text = " " + norm(step.text).replace(/[^a-z0-9]+/g, " ") + " ";
+    const text = " " + norm(step.orig || step.text).replace(/[^a-z0-9]+/g, " ") + " ";
     const words = new Set(text.split(" ").filter(Boolean).map(stem));
     const out = [];
     for (const g of r.ingredients || []) for (const it of g.items || []) {
-      const keys = norm(it.name).replace(/[^a-z0-9]+/g, " ").split(" ").filter((w) => w.length > 2 && !STOP.has(w));
+      const keys = norm(it.orig || it.name).replace(/[^a-z0-9]+/g, " ").split(" ").filter((w) => w.length > 2 && !STOP.has(w));
       if (!keys.length) continue;
       if (words.has(stem(keys[0])) || (keys[1] && words.has(stem(keys[1])) && keys[0].length < 4)) out.push(it);
     }
@@ -131,13 +131,13 @@
   // ================================================================ schémas animés
   function handKind(text) {
     const t = norm(text);
-    if (/four|enfourn/.test(t)) return "oven";
-    if (/poele|griller|frire|friteuse|plancha|barbecue/.test(t)) return "pan";
-    if (/refriger|frigo|congel|au frais/.test(t)) return "fridge";
-    if (/lever|reposer|attendre|mariner/.test(t)) return "wait";
-    if (/servir|deguster|dresser|parsemer|garnir/.test(t)) return "serve";
-    if (/couper|eplucher|emincer|trancher|laver|peler|tailler/.test(t)) return "knife";
-    if (/former|faconner|etaler|rouler|abaisser|boule/.test(t)) return "shape";
+    if (/four|enfourn|oven|bake|backofen|backen/.test(t)) return "oven";
+    if (/poele|griller|frire|friteuse|plancha|barbecue|skillet|pan-fry|pan fry|pfanne|braten/.test(t)) return "pan";
+    if (/refriger|frigo|congel|au frais|chill|fridge|freeze|kuhl|gefrier/.test(t)) return "fridge";
+    if (/lever|reposer|attendre|mariner|proof|rest|marinate|gehen lassen|ruhen|marinier/.test(t)) return "wait";
+    if (/servir|deguster|dresser|parsemer|garnir|serve|garnish|servieren|anrichten|bestreuen/.test(t)) return "serve";
+    if (/couper|eplucher|emincer|trancher|laver|peler|tailler|chop|peel|slice|dice|wash|schneiden|schalen|waschen/.test(t)) return "knife";
+    if (/former|faconner|etaler|rouler|abaisser|boule|shape|roll out|formen|ausrollen/.test(t)) return "shape";
     return "hand";
   }
   // étape → scène + informations affichées (écran du robot, ingrédients qui tombent, température du four…)
@@ -520,7 +520,7 @@
   }
   // pots qui remplacent cet ingrédient {qty, unit, name} ; owned : ceux qu'on a (tous si absent)
   function potsFor(it, owned, scale) {
-    let name = norm(it.name).replace(/[’ʼ]/g, "'").trim(), unit = potUnit(norm(it.unit).replace(/[’ʼ]/g, "'").trim());
+    let name = norm(it.orig || it.name).replace(/[’ʼ]/g, "'").trim(), unit = potUnit(norm(it.unit).replace(/[’ʼ]/g, "'").trim());
     const p = POT_PREFIX.exec(name);
     if (p) { name = name.slice(p[0].length); if (unit === "piece") unit = potUnit(p[1]); }
     let n = potQty(it.qty) * (scale || 1);

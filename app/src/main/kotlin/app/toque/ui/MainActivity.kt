@@ -157,6 +157,7 @@ class MainActivity : Activity() {
     /** Applique la langue choisie dans les réglages : l'interface est reconstruite, on revient aux réglages. */
     fun applyLanguage() {
         I18n.select(I18n.resolve(prefs.language, Locale.getDefault().language).code)
+        app.recipes.reloadDisplay()
         reopenSettings = true
         recreate()
     }
@@ -228,9 +229,10 @@ class MainActivity : Activity() {
         openingAt = now
         val from = current
         opener.execute {
-            val r = try { app.recipes.get(id) } catch (_: Throwable) { null }
-            if (r != null) for (i in r.allIngredients) Scenes.substitutes(this, i.name)
-            val plan = r?.let { StepAnalysis.plan(it) }
+            val canon = try { app.recipes.getCanonical(id) } catch (_: Throwable) { null }
+            val r = canon?.let { try { app.recipes.get(id) } catch (_: Throwable) { it } }
+            if (canon != null) for (i in canon.allIngredients) Scenes.substitutes(this, i.name)
+            val plan = r?.let { app.recipes.plan(it) }
             main.post {
                 openingAt = 0L
                 if (r == null) toast(tr("Recette introuvable"), Ui.WARN)

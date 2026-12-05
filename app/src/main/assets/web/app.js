@@ -219,10 +219,10 @@
 
   function setRecipes(list) {
     // le robot n'envoie plus « keywords » (doublon des ingrédients) : recalculé ici
-    for (const r of list) if (r.keywords == null) r.keywords = (r.ing || []).join(" ");
+    for (const r of list) { if (r.keywords == null) r.keywords = (r.ing || []).join(" "); r._ingTxt = (r.ing || []).join(" "); }
     S.all = list.map((r) => Object.assign(r, {
-      tN: norm(r.title), kw: norm((r.keywords || "") + " " + r.title + " " + r.cuisine), tagsN: (r.tags || []).map(norm),
-      ingN: " " + norm((r.ing || []).join(" ") + " " + r.title) + " ",
+      tN: norm(r.title), kw: norm((r.keywords || "") + " " + (r._ingTxt || "") + " " + r.title + " " + r.cuisine), tagsN: (r.tags || []).map(norm),
+      ingN: " " + norm((r.keywords || "") + " " + (r._ingTxt || "") + " " + r.title) + " ",
       // d'où vient la recette : Monsieur Cuisine (Lidl, d'origine), sélection Bae, créée par moi, importée du web
       origin: /^web-/.test(r.id) ? "mc" : /^(perso|monde)-/.test(r.id) ? "bae" : (r.tags || []).some((t) => norm(t) === "importee") ? "import" : "moi",
     }));
@@ -608,9 +608,26 @@
   }
 
   // ------------------------------------------------------------------ FICHE RECETTE
+  function recipeView(r0) {
+    if (!S.showOrig || !r0 || !r0.translated) return r0;
+    return Object.assign({}, r0, {
+      title: r0.origTitle || r0.title,
+      notes: r0.origNotes !== undefined ? r0.origNotes : r0.notes,
+      ingredients: (r0.ingredients || []).map((g) => Object.assign({}, g, {
+        group: g.origGroup !== undefined ? g.origGroup : g.group,
+        items: (g.items || []).map((it) => Object.assign({}, it, { name: it.orig || it.name })),
+      })),
+      steps: (r0.steps || []).map((s) => Object.assign({}, s, {
+        text: s.orig || s.text,
+        weigh: s.weigh && s.weigh.orig ? Object.assign({}, s.weigh, { label: s.weigh.orig }) : s.weigh,
+      })),
+    });
+  }
+
   async function pageRecipe(id) {
-    let r = S.full[id];
-    if (!r) r = (await prefetch(id)) || (S.full[id] = await api.get("/api/recipes/" + encodeURIComponent(id)));
+    let rRaw = S.full[id];
+    if (!rRaw) rRaw = (await prefetch(id)) || (S.full[id] = await api.get("/api/recipes/" + encodeURIComponent(id)));
+    const r = recipeView(rRaw);
     const sum = S.byId && S.byId.get(id) || {};
     const all = Object.assign({}, sum, r);
     const favBtn = h("button", { class: "round favbtn" + (sum.favorite ? " on" : ""), "aria-label": sum.favorite ? T("Retirer des favoris") : T("Ajouter aux favoris"), onclick: async () => {
@@ -630,7 +647,7 @@
       ? h("div", { class: "ings" }, r.ingredients.map((g) => h("div", { class: "ing-group" }, g.group ? h("span", { class: "eyebrow" }, g.group) : null,
           g.items.map((it, j) => { const key = (g.group || "") + j + it.name;
             const pots = Guide.potsFor(it, null, f), mine = Guide.potsFor(it, S.fridge || [], f);
-            const alts0 = Guide.subsFor(it.name), alts = pots.length || alts0 ? [...pots.map((p) => p.text.replace(/^≈ /, "") + (p.tip ? " (" + p.tip + ")" : "")), ...(alts0 || [])] : null;
+            const alts0 = Guide.subsFor(it.orig || it.name), alts = pots.length || alts0 ? [...pots.map((p) => p.text.replace(/^≈ /, "") + (p.tip ? " (" + p.tip + ")" : "")), ...(alts0 || [])] : null;
             return h("div", { class: "ing-wrap" },
               h("button", { class: "ing" + (checked.has(key) ? " done" : ""), onclick: (e) => { if (checked.has(key)) checked.delete(key); else checked.add(key); e.currentTarget.classList.toggle("done"); } },
                 h("span", { class: "box" }, svg(ICON.check)), h("span", { class: "name" }, it.name, it.note ? h("small", null, it.note) : null, mine.length ? h("small", { class: "pot" }, T("ou {0}", mine[0].text)) : null),
@@ -658,17 +675,28 @@
       r.hotBlend ? h("p", { class: "note" }, T("Cette recette mixe un contenu chaud : tu l'autoriseras une fois au lancement.")) : null,
       (() => { const iss = Courses.dietIssues(r, S.diet); return iss.length ? h("div", { class: "note warn" },
         h("b", null, T("Ne convient pas à ton régime ({0}) : ", dietLabel())),
-        iss.map((x) => { const alts = Guide.subsFor(x.item.name); return h("span", null, x.item.name + (alts ? T(" → remplace par {0}", alts[0]) : "") + ". "); })) : null; })(),
+        iss.map((x) => { const alts = Guide.subsFor(x.item.orig || x.item.name); return h("span", null, x.item.name + (alts ? T(" → remplace par {0}", alts[0]) : "") + ". "); })) : null; })(),
       (() => { const se = Courses.seasonOf(all); return se.ok ? h("p", { class: "note good" }, T("De saison : {0}.", se.in.map(TL).join(", "))) : se.out.length ? h("p", { class: "note" }, T("Hors saison : {0} (conserve ou surgelé, ça va).", se.out.map(TL).join(", "))) : null; })(),
       r.nutrition && S.settings.nutrition.kcal && !Courses.isBatchKcal(all) ? h("p", { class: "muted small" }, T("Une portion ≈ {0} % de ton objectif du jour ({1} kcal)", Math.round(100 * r.nutrition.kcal / S.settings.nutrition.kcal), S.settings.nutrition.kcal) + (S.settings.nutrition.protein ? T(" et {0} % de tes protéines.", Math.round(100 * r.nutrition.proteines / S.settings.nutrition.protein)) : ".")) : null,
-      String(id).startsWith("user-") ? h("div", { class: "btn-row" }, h("button", { class: "btn ghost", onclick: () => { S.draft = { id, title: r.title, servings: r.servings, totalMinutes: r.totalMinutes, ingredients: r.ingredients.flatMap((g) => g.items), steps: r.steps.map((s) => ({ text: s.text, machine: s.machine || null })) }; location.hash = "#creer"; } }, T("Modifier")),
+      String(id).startsWith("user-") ? h("div", { class: "btn-row" }, h("button", { class: "btn ghost", onclick: () => { S.draft = { id, title: rRaw.origTitle || rRaw.title, servings: rRaw.servings, totalMinutes: rRaw.totalMinutes, ingredients: rRaw.ingredients.flatMap((g) => g.items).map((it) => Object.assign({}, it, { name: it.orig || it.name })), steps: rRaw.steps.map((s) => ({ text: s.orig || s.text, machine: s.machine || null })) }; location.hash = "#creer"; } }, T("Modifier")),
         h("button", { class: "btn danger", onclick: () => openSheet(h("h2", null, T("Supprimer « {0} » ?", r.title)), h("p", { class: "muted" }, T("La recette sera effacée du robot.")),
           h("button", { class: "btn danger", onclick: async () => { try { await api.post("/api/recipes/delete", { id }); closeSheet(); await loadRecipes(); location.hash = "#recettes"; toast(T("Recette supprimée")); } catch (e) { toast(e.message); } } }, T("Supprimer")),
           h("button", { class: "btn ghost", onclick: closeSheet }, T("Annuler"))) }, T("Supprimer"))) : null,
       (() => { const c = Courses.recipeCost(r), e = c.euros * f; return c.coverage > .5 ? h("p", { class: "cost" }, svg(ICON.euro), T("≈ {0} pour {1} · {2} par personne", Courses.euro(e), people || "?", Courses.euro(e / (people || 1)))) : null; })(),
       readyBanner(r),
       h("div", { class: "btn-row" }, h("button", { class: "btn ghost small", onclick: () => readySheet(r) }, svg(ICON.clock), T("Prêt pour…")),
-        h("button", { class: "btn ghost small", onclick: () => missingSheet(r) }, svg(ICON.swap), T("Il me manque…"))),
+        h("button", { class: "btn ghost small", onclick: () => missingSheet(r) }, svg(ICON.swap), T("Il me manque…")),
+        (rRaw.translated || (window.I18n && window.I18n.lang() !== "fr" && api.token && !String(id).startsWith("perso-") && !String(id).startsWith("monde-")))
+          ? h("button", { class: "btn ghost small", onclick: async (ev) => {
+              if (rRaw.translated) { S.showOrig = !S.showOrig; render(); return; }
+              const b = ev.currentTarget; b.disabled = true; b.textContent = T("Traduction en cours…");
+              try {
+                const res = await api.post("/api/translate", { id, lang: window.I18n ? window.I18n.lang() : "en" });
+                if (res && res.recipe) { S.full[id] = res.recipe; S.showOrig = false; }
+                render();
+              } catch (err) { b.disabled = false; b.textContent = T("Traduire la recette"); toast(err.message); }
+            } }, svg(ICON.globe), rRaw.translated ? (S.showOrig ? T("Traduire la recette") : T("Voir en français")) : T("Traduire la recette"))
+          : null),
       h("div", { class: "seg tabs-r", role: "tablist" }, tab("ing", T("Ingrédients · {0}", nIng)), tab("steps", T("En images"))),
       content,
       f !== 1 ? h("p", { class: "note" + (load > bowlMax ? " warn" : "") }, load > bowlMax
@@ -1219,7 +1247,20 @@
       h("header", { class: "top sub" }, backBtn("#accueil"), h("div", { class: "left" }, h("span", { class: "eyebrow" }, T("Bae best bae cuisine")), h("h1", null, T("Réglages"))), robotChip()),
       h("section", { class: "set" }, h("h2", null, T("Langue · Language · Sprache")),
         h("div", { class: "chips wrap" }, langs.map(([code, lbl]) => h("button", { class: "chip", "aria-pressed": String(curLang === code),
-          onclick: () => { if (window.I18n) window.I18n.setLang(code); render(); } }, lbl)))),
+          onclick: () => { if (window.I18n) window.I18n.setLang(code); render(); } }, lbl))),
+        h("label", { class: "toggle", for: "tr-rec" }, h("input", { type: "checkbox", id: "tr-rec", checked: S.info ? S.info.translateRecipes !== false : true, onchange: async (e) => {
+          const on = e.target.checked;
+          if (S.info) S.info.translateRecipes = on;
+          if (api.token) {
+            try {
+              const res = await api.post("/api/translate", { enabled: on });
+              if (S.info) S.info.translateRecipes = res.translateRecipes;
+              S.full = {};
+              await loadRecipes();
+              render();
+            } catch (err) { toast(err.message); render(); }
+          } else { toast(T("Appaire ce téléphone pour enregistrer ce réglage sur le robot.")); render(); }
+        } }), h("span", null, h("b", null, T("Traduire les recettes (ingrédients et étapes). ")), h("span", { class: "muted" }, T("Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie."))))),
       h("section", { class: "set" }, h("h2", null, T("Alimentation")),
         h("a", { class: "week-card", href: "#profil" }, svg(ICON.shield), h("span", { class: "tx" }, h("b", null, T("Mon profil")),
           h("span", null, T("Régime : {0}", dietLabel()) + ((S.exclude || []).length ? T(" · {0} aliment(s) exclu(s)", S.exclude.length) : "") + T(" · dîner ≈ {0} kcal", dinnerKcal()))), svg(ICON.arrow))),
@@ -1430,10 +1471,10 @@
 
   // ------------------------------------------------------------------ IL ME MANQUE UN INGRÉDIENT
   function missingSheet(r) {
-    const items = r.ingredients.flatMap((g) => g.items).filter((x, i, a) => a.findIndex((y) => y.name === x.name) === i && !/^eau( |$)/.test(norm(x.name)));
+    const items = r.ingredients.flatMap((g) => g.items).filter((x, i, a) => a.findIndex((y) => y.name === x.name) === i && !/^eau( |$)/.test(norm(x.orig || x.name)));
     const rows = items.map((it) => {
       // un « remplaçant » déjà nommé dans l'ingrédient (« potiron ou butternut » → butternut) n'en est pas un
-      const alts0 = (Guide.subsFor(it.name) || []).filter((t) => !norm(it.name).includes(norm(t).split(" (")[0]));
+      const alts0 = (Guide.subsFor(it.orig || it.name) || []).filter((t) => !norm(it.orig || it.name).includes(norm(t).split(" (")[0]));
       const alts = alts0.length ? alts0 : null;
       return h("details", { class: "fix" + (alts ? "" : " none") }, h("summary", null, it.name),
         alts ? h("ul", null, alts.map((t) => h("li", null, t))) : h("p", { class: "muted small" }, T("Pas de remplaçant sûr : garde-le, ou cherche une autre recette avec ce que tu as (Mon frigo).")));
@@ -2442,7 +2483,7 @@
     else window.scrollTo(0, 0);
     render.sameRoute = hash;
   }
-  window.addEventListener("hashchange", () => { S.navCount = (S.navCount || 0) + 1; render.sameRoute = null; S.cookKey = null; closeSheet(); render(); });
+  window.addEventListener("hashchange", () => { S.navCount = (S.navCount || 0) + 1; render.sameRoute = null; S.cookKey = null; S.showOrig = false; closeSheet(); render(); });
 
   // ------------------------------------------------------------------ suivi du robot en direct
   function liveValues(m) {

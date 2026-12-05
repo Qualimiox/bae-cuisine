@@ -162,7 +162,8 @@ class WeekScreen(a: MainActivity) : Screen(a) {
 
     private fun shop(recipes: List<app.toque.core.recipes.Recipe>, w: Map<String, Any?>) {
         val people = (w["people"] as? Number)?.toInt() ?: 2
-        val res = shopping.list(recipes, people)
+        val canonical = recipes.map { a.app.recipes.getCanonical(it.id) ?: it }
+        val res = shopping.list(canonical, people)
         val checked = w["checked"].list().map { it.toString() }.toHashSet()
         if (res.total > 0) tools.addView(Ui.text(c, "≈ " + euro(res.total), 28f, Ui.TEXT, Ui.DISPLAY))
         val left = Ui.vertical(c)
