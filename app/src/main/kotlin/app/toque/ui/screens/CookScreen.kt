@@ -112,9 +112,9 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
         prevBtn = Ui.button(c, tr("Précédent"), Ui.Style.GHOST, Icon.Kind.BACK, height = 64) { go(index - 1) }
         nav.addView(prevBtn)
         nav.addView(Ui.spacer(c, weight = 1f), LinearLayout.LayoutParams(0, 1, 1f))
-        nav.addView(Ui.button(c, "Plus tard", Ui.Style.GHOST, Icon.Kind.CLOCK, height = 64) {
+        nav.addView(Ui.button(c, tr("Plus tard"), Ui.Style.GHOST, Icon.Kind.CLOCK, height = 64) {
             setAside()
-            a.toast("Mise de côté. Touche « Reprendre » en haut pour y revenir.", Ui.OK)
+            a.toast(tr("Mise de côté. Touche « Reprendre » en haut pour y revenir."), Ui.OK)
             a.home()
         })
         nav.addView(Ui.spacer(c, weight = 1f), LinearLayout.LayoutParams(0, 1, 1f))
@@ -220,13 +220,13 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
         for (d in doses) {
             val row = Ui.horizontal(c, Gravity.BOTTOM)
             row.addView(Ui.text(c, d.qty, 27f, Ui.ACCENT, Ui.DISPLAY), Ui.lp(Ui.WRAP, Ui.WRAP, r = 12))
-            row.addView(Ui.text(c, d.name + if (d.total) " (en tout)" else "", 20f, Ui.TEXT).apply { setLineSpacing(0f, 1.05f) }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
+            row.addView(Ui.text(c, d.name + if (d.total) " " + tr("(en tout)") else "", 20f, Ui.TEXT).apply { setLineSpacing(0f, 1.05f) }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
             needs.addView(row, Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
-            pots.alternatives(d.ingredient, owned).firstOrNull()?.let { needs.addView(Ui.text(c, "ou " + it.text, 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 10)) }
+            pots.alternatives(d.ingredient, owned).firstOrNull()?.let { needs.addView(Ui.text(c, tr("ou %s", it.text), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 10)) }
         }
         // l'étape dit déjà la quantité : il ne reste que le petit pot à proposer
         val shown = doses.map { it.name }.toSet()
-        for ((n, t) in pots.forStep(recipe, stepText, owned)) if (n !in shown) needs.addView(Ui.text(c, "$n : ou $t", 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
+        for ((n, t) in pots.forStep(recipe, stepText, owned)) if (n !in shown) needs.addView(Ui.text(c, tr("%s : ou %s", n, t), 17f, Ui.TEXT2), Ui.lp(Ui.MATCH, Ui.WRAP, b = 8))
         needs.visibility = if (needs.childCount == 0) View.GONE else View.VISIBLE
     }
 
@@ -324,7 +324,7 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
             startBtn = t
             panel.addView(t, Ui.lp(Ui.MATCH, Ui.u(70)))
         } else {
-            startBtn = Ui.button(c, if (index == resumeStep && resumeMs > 0) "Reprendre " + Ui.clock(resumeMs) else tr("Lancer"), Ui.Style.PRIMARY, Icon.Kind.PLAY, height = 66, textSize = 21f) { launch() }
+            startBtn = Ui.button(c, if (index == resumeStep && resumeMs > 0) tr("Reprendre %s", Ui.clock(resumeMs)) else tr("Lancer"), Ui.Style.PRIMARY, Icon.Kind.PLAY, height = 66, textSize = 21f) { launch() }
             panel.addView(startBtn, Ui.lp(t = 10))
         }
         if (m.program == StepProgram.MANUAL) {

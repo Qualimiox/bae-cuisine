@@ -102,13 +102,13 @@ class MainActivity : Activity() {
             main.post {
                 cue(Sounds.Cue.TIMER)
                 app.led.notice()
-                if (overlay.visibility != View.VISIBLE) confirm(title, text, "OK", "Fermer", icon = Icon.Kind.CLOCK) {} else toast(title, Ui.WARN)
+                if (overlay.visibility != View.VISIBLE) confirm(title, text, tr("OK"), tr("Fermer"), icon = Icon.Kind.CLOCK) {} else toast(title, Ui.WARN)
             }
         }
         KitchenTimer.onEnd = { msg ->
             cue(Sounds.Cue.TIMER)
             app.led.notice()
-            confirm(msg, "Le temps est écoulé.", "OK", "Fermer", icon = Icon.Kind.TIMER) {}
+            confirm(msg, tr("Le temps est écoulé."), tr("OK"), tr("Fermer"), icon = Icon.Kind.TIMER) {}
         }
         overlay = FrameLayout(this)
         overlay.visibility = View.GONE
@@ -233,7 +233,7 @@ class MainActivity : Activity() {
             val plan = r?.let { StepAnalysis.plan(it) }
             main.post {
                 openingAt = 0L
-                if (r == null) toast("Recette introuvable", Ui.WARN)
+                if (r == null) toast(tr("Recette introuvable"), Ui.WARN)
                 else if (current === from) push(RecipeScreen(this, r, plan))
                 android.util.Log.i("bae", "fiche ouverte en ${android.os.SystemClock.elapsedRealtime() - now} ms")
             }
@@ -249,14 +249,14 @@ class MainActivity : Activity() {
         if (s.auto) {
             if (running == s.recipeId) { if (current !is RunScreen) push(RunScreen(this)); return }
             // une autre recette attendait : elle se met de côté toute seule
-            if (running != null) { if (WebControl.phase() == "cooking") { toast("Une autre recette cuit : mets-la de côté d'abord", Ui.WARN); return }; WebControl.park(app) }
+            if (running != null) { if (WebControl.phase() == "cooking") { toast(tr("Une autre recette cuit : mets-la de côté d'abord"), Ui.WARN); return }; WebControl.park(app) }
             if (WebControl.phase().isNotEmpty()) WebControl.control("clear")
             val at = if (fromStart) 0 else s.step
             val left = if (fromStart) 0L else s.remainingMs
             val err = WebControl.cook(s.recipeId, false, at, left, s.scale)
             when {
                 err == null -> push(RunScreen(this))
-                "mixage chaud" in err -> confirm("Mixage chaud", "Cette recette mixe un contenu chaud : gobelet en place, garde tes distances.", "D'accord", icon = Icon.Kind.THERMO) {
+                err == tr("Autorise le mixage chaud pour lancer cette recette.") || "mixage chaud" in err -> confirm(tr("Mixage chaud"), tr("Cette recette mixe un contenu chaud : gobelet en place, garde tes distances."), tr("D'accord"), icon = Icon.Kind.THERMO) {
                     val e2 = WebControl.cook(s.recipeId, true, at, left, s.scale)
                     if (e2 == null) push(RunScreen(this)) else toast(e2, Ui.WARN)
                 }
@@ -267,7 +267,7 @@ class MainActivity : Activity() {
         val live = liveCook
         if (!fromStart && live != null && live.recipeId == s.recipeId && live.working) { if (current !== live) push(live); return }
         val r = app.recipes.get(s.recipeId)
-        if (r == null) { app.sessions.remove(s.recipeId); toast("Recette introuvable", Ui.WARN) }
+        if (r == null) { app.sessions.remove(s.recipeId); toast(tr("Recette introuvable"), Ui.WARN) }
         else push(CookScreen(this, r, if (fromStart) 0 else s.step, if (fromStart) 0L else s.remainingMs))
     }
 
@@ -275,19 +275,19 @@ class MainActivity : Activity() {
     private fun freeRobot(then: () -> Unit) {
         val phase = WebControl.phase()
         if (WebControl.activeId() != null && phase != "cooking") {
-            WebControl.park(app)?.let { toast("« $it » mise de côté", Ui.OK) }
+            WebControl.park(app)?.let { toast(tr("« %s » mise de côté", it), Ui.OK) }
             then()
             return
         }
         val live = liveCook?.takeIf { it.working && current !== it }
         if (!snapshot.busy || (live == null && phase != "cooking")) { then(); return }
-        val name = live?.title ?: WebControl.run()?.get("title")?.toString() ?: "la recette"
-        confirm("Mettre « $name » de côté ?", "Le robot s'arrête, puis lance ton réglage. Tu reprendras la recette où elle en est.", "Mettre de côté et lancer", icon = Icon.Kind.CLOCK) {
+        val name = live?.title ?: WebControl.run()?.get("title")?.toString() ?: tr("la recette")
+        confirm(tr("Mettre « %s » de côté ?", name), tr("Le robot s'arrête, puis lance ton réglage. Tu reprendras la recette où elle en est."), tr("Mettre de côté et lancer"), icon = Icon.Kind.CLOCK) {
             if (live != null) live.setAside() else WebControl.park(app)
             var tries = 0
             val wait = object : Runnable {
                 override fun run() {
-                    if (!snapshot.busy) { machine.clearFinished(); main.postDelayed({ then() }, 300) } else if (++tries < 40) main.postDelayed(this, 200) else toast("Le robot ne s'est pas arrêté : réessaie", Ui.WARN)
+                    if (!snapshot.busy) { machine.clearFinished(); main.postDelayed({ then() }, 300) } else if (++tries < 40) main.postDelayed(this, 200) else toast(tr("Le robot ne s'est pas arrêté : réessaie"), Ui.WARN)
                 }
             }
             main.postDelayed(wait, 600)
@@ -673,12 +673,7 @@ class MainActivity : Activity() {
 
         /** MotionEvent.AXIS_SCROLL (API 26), valeur fixe pour Android 6. */
         private const val AXIS_SCROLL = 26
-        private val clockFormat = SimpleDateFormat("HH:mm", Locale.FRANCE)
-
         /** Heure affichée ; le fuseau peut changer en cours de route (réglage automatique). */
-        fun now(): String {
-            clockFormat.timeZone = java.util.TimeZone.getDefault()
-            return clockFormat.format(Date())
-        }
+        fun now(): String = SimpleDateFormat("HH:mm", I18n.locale).apply { timeZone = java.util.TimeZone.getDefault() }.format(Date())
     }
 }
