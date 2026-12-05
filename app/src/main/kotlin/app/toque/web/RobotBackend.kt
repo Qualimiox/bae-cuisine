@@ -2,6 +2,7 @@ package app.toque.web
 
 import app.toque.Logbook
 import app.toque.ToqueApp
+import app.toque.core.i18n.I18n
 import app.toque.recipes.RecipeRepo
 import app.toque.core.machine.Snapshot
 import app.toque.core.json.Json
@@ -19,7 +20,7 @@ class RobotBackend(private val app: ToqueApp, private val cook: WebCook) : WebBa
     override val journal: Journal = LogbookJournal(app.log)
 
     override fun info(): Map<String, Any?> = linkedMapOf(
-        "name" to "Toque", "robot" to "Monsieur Cuisine Connect", "version" to version, "recipes" to app.recipes.count,
+        "name" to "Toque", "robot" to "Monsieur Cuisine Connect", "version" to version, "recipes" to app.recipes.count, "lang" to I18n.code,
     )
 
     /** ~2000 résumés sérialisés et compressés une fois ; refaits quand le catalogue ou un favori change (nouvel index). */
