@@ -174,13 +174,13 @@ object Scenes {
         val t = Norm.of(text)
         fun has(vararg w: String) = w.any { it in t }
         return when {
-            has("four", "enfourn") -> Scene("geste_oven", tr("À toi"), tr("Au four"), tr("suis le texte de l'étape"))
-            has("poele", "griller", "frire", "friteuse", "plancha", "barbecue") -> Scene("geste_pan", tr("À toi"), tr("À la poêle"), tr("suis le texte de l'étape"))
-            has("refriger", "frigo", "congel", "au frais") -> Scene("geste_fridge", tr("À toi"), tr("Au frais"), tr("suis le texte de l'étape"))
-            has("lever", "reposer", "attendre", "mariner") -> Scene("geste_wait", tr("Patiente"), tr("Repos"), tr("un minuteur est dans l'onglet Robot"))
-            has("servir", "servez", "deguster", "dresser", "dressez", "parsemer", "garnir") -> Scene("geste_serve", tr("À toi"), tr("Servir"), "")
-            has("couper", "coupez", "eplucher", "epluchez", "emincer", "trancher", "laver", "lavez", "peler", "pelez", "tailler") -> Scene("geste_knife", tr("À toi"), tr("Préparer"), tr("planche et couteau, doigts repliés"))
-            has("former", "formez", "faconner", "etaler", "etalez", "rouler", "abaisser", "boule") -> Scene("geste_shape", tr("À toi"), tr("Façonner"), tr("étaler, rouler, former"))
+            has("four", "enfourn", "oven", "bake", "backofen", "backen") -> Scene("geste_oven", tr("À toi"), tr("Au four"), tr("suis le texte de l'étape"))
+            has("poele", "griller", "frire", "friteuse", "plancha", "barbecue", "skillet", "pan-fry", "pan fry", "pfanne", "braten") -> Scene("geste_pan", tr("À toi"), tr("À la poêle"), tr("suis le texte de l'étape"))
+            has("refriger", "frigo", "congel", "au frais", "chill", "fridge", "freeze", "kuhl", "gefrier") -> Scene("geste_fridge", tr("À toi"), tr("Au frais"), tr("suis le texte de l'étape"))
+            has("lever", "reposer", "attendre", "mariner", "proof", "rest", "marinate", "gehen lassen", "ruhen", "marinier") -> Scene("geste_wait", tr("Patiente"), tr("Repos"), tr("un minuteur est dans l'onglet Robot"))
+            has("servir", "servez", "deguster", "dresser", "dressez", "parsemer", "garnir", "serve", "garnish", "servieren", "anrichten", "bestreuen") -> Scene("geste_serve", tr("À toi"), tr("Servir"), "")
+            has("couper", "coupez", "eplucher", "epluchez", "emincer", "trancher", "laver", "lavez", "peler", "pelez", "tailler", "chop", "peel", "slice", "dice", "cut", "wash", "schneiden", "schalen", "waschen") -> Scene("geste_knife", tr("À toi"), tr("Préparer"), tr("planche et couteau, doigts repliés"))
+            has("former", "formez", "faconner", "etaler", "etalez", "rouler", "abaisser", "boule", "shape", "roll out", "knead", "formen", "ausrollen") -> Scene("geste_shape", tr("À toi"), tr("Façonner"), tr("étaler, rouler, former"))
             else -> Scene("geste_hand", tr("À toi"), tr("À la main"), tr("suis le texte de l'étape"))
         }
     }

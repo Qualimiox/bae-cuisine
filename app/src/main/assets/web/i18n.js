@@ -1091,7 +1091,13 @@
   "cuisson": "cook",
   "cuissons": "cooks",
   "hacher": "chop",
-  "minutes": "minutes"
+  "minutes": "minutes",
+  "Traduire les recettes (ingrédients et étapes). ": "Translate recipes (ingredients & steps). ",
+  "Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie.": "Translates French recipe titles, ingredients, and steps into the chosen language.",
+  "Appaire ce téléphone pour enregistrer ce réglage sur le robot.": "Pair this phone to save this setting on the device.",
+  "Voir en français": "View in French",
+  "Traduire la recette": "Translate recipe",
+  "Traduction en cours…": "Translating…"
 },
     de: {
   "Bae best bae cuisine": "Bae best bae cuisine",
@@ -2158,7 +2164,13 @@
   "cuisson": "Kochvorgang",
   "cuissons": "Kochvorgänge",
   "hacher": "zerkleinern",
-  "minutes": "Minuten"
+  "minutes": "Minuten",
+  "Traduire les recettes (ingrédients et étapes). ": "Rezepte übersetzen (Zutaten & Schritte). ",
+  "Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie.": "Übersetzt Titel, Zutaten und Schritte französischer Rezepte in die gewählte Sprache.",
+  "Appaire ce téléphone pour enregistrer ce réglage sur le robot.": "Handy koppeln, um diese Einstellung auf dem Gerät zu speichern.",
+  "Voir en français": "Auf Französisch ansehen",
+  "Traduire la recette": "Rezept übersetzen",
+  "Traduction en cours…": "Übersetze…"
 },
   };
 

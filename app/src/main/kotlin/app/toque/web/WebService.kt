@@ -16,6 +16,7 @@ import app.toque.core.recipes.IngredientGroup
 import app.toque.core.recipes.Recipe
 import app.toque.core.recipes.RecipeCleaner
 import app.toque.core.recipes.RecipeSource
+import app.toque.core.recipes.RecipeTranslator
 import app.toque.core.recipes.Step
 import app.toque.core.recipes.StepMachine
 import app.toque.core.recipes.StepProgram
@@ -27,6 +28,7 @@ import app.toque.web.UserStore.Companion.truthy
 /** Recettes vues par les commandes du téléphone (RecipeRepo sur le robot, faux dans les tests). */
 interface RecipeStore {
     fun get(id: String): Recipe?
+    fun getCanonical(id: String): Recipe? = get(id)
     fun setFavorite(id: String, on: Boolean)
     /** Recette créée sur le téléphone (déjà validée). */
     fun saveUser(r: Recipe)
@@ -110,12 +112,15 @@ class WebService(
 
     private fun cook(b: Map<String, Any?>): WebBackend.Outcome {
         val r0 = (b["id"] as? String)?.let { recipes.get(it) } ?: return err(404, tr("Recette introuvable"))
+        val canon0 = recipes.getCanonical(r0.id) ?: r0
         val k = BowlLoad.factor(b["scale"])
-        BowlLoad.check(r0, k)?.let { return err(409, it) }
+        BowlLoad.check(canon0, k)?.let { return err(409, it) }
         val r = BowlLoad.scaled(r0, k)
+        val rc = if (canon0 === r0) r else BowlLoad.scaled(canon0, k)
+        val plan = if (rc === r) StepAnalysis.plan(r) else RecipeTranslator.translatePlan(StepAnalysis.plan(rc), r)
         val at = num(b["at"]).let { if (it.isNaN()) 0 else it.toInt().coerceIn(0, 500) }
         val left = num(b["remainingMs"]).let { if (it.isNaN()) 0L else it.toLong().coerceIn(0, 6 * 3_600_000L) }
-        return engine.start(StepAnalysis.plan(r), truthy(b["hotBlendOk"]), if (b["screen"] == true) "robot" else "téléphone", k, at, left).toOutcome()
+        return engine.start(plan, truthy(b["hotBlendOk"]), if (b["screen"] == true) "robot" else "téléphone", k, at, left).toOutcome()
     }
 
     /**

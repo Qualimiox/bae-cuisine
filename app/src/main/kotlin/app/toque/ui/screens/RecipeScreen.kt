@@ -14,6 +14,8 @@ import app.toque.core.i18n.I18n
 import app.toque.core.i18n.tr
 import app.toque.core.recipes.McOnline
 import app.toque.core.recipes.Recipe
+import app.toque.core.recipes.RecipeTranslator
+import app.toque.recipes.OnlineTranslator
 import app.toque.recipes.Reviews
 import app.toque.ui.Icon
 import app.toque.ui.ImageLoader
@@ -24,8 +26,13 @@ import app.toque.ui.Ui
 /** Fiche recette : ingrédients à gauche, étapes à droite, « Cuisiner » pour le pas-à-pas. */
 class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.core.cook.CookPlan? = null) : Screen(a) {
     override val tab = "recettes"
-    override val title = recipe.title
-    private val plan = plan ?: StepAnalysis.plan(recipe)
+    override val title get() = shown.title
+    private val canonical: Recipe? = a.app.recipes.getCanonical(recipe.id)
+    private var shown: Recipe = recipe
+    private var plan = plan ?: a.app.recipes.plan(recipe)
+    private var showingOriginal = canonical != null && !a.app.recipes.translateEnabled()
+    private var currentTab = 0
+    private var translateLabel: TextView? = null
     private lateinit var favIcon: Icon
     private lateinit var favLabel: TextView
 
@@ -65,8 +72,30 @@ class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.
         more.addView(Ui.button(c, tr("Prêt pour"), Ui.Style.SECONDARY, Icon.Kind.CLOCK, height = 54, textSize = 17f) { RecipeSheets.ready(a, recipe) }, LinearLayout.LayoutParams(0, Ui.WRAP, 1f).apply { rightMargin = Ui.u(8) })
         more.addView(fav, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         left.addView(more, Ui.lp(Ui.MATCH, Ui.WRAP, t = 10))
-        if (recipe.id.startsWith("user-")) left.addView(Ui.button(c, tr("Modifier ma recette"), Ui.Style.GHOST, Icon.Kind.SETTINGS, height = 50, textSize = 17f) { a.push(CreateScreen(a, recipe)) }, Ui.lp(Ui.MATCH, Ui.WRAP, t = 8))
-        else left.addView(Ui.button(c, tr("Il me manque un ingrédient"), Ui.Style.GHOST, Icon.Kind.SWAP, height = 50, textSize = 17f) { RecipeSheets.missing(a, recipe) }, Ui.lp(Ui.MATCH, Ui.WRAP, t = 8))
+        if (recipe.id.startsWith("user-")) left.addView(Ui.button(c, tr("Modifier ma recette"), Ui.Style.GHOST, Icon.Kind.SETTINGS, height = 50, textSize = 17f) { a.push(CreateScreen(a, canonical ?: shown)) }, Ui.lp(Ui.MATCH, Ui.WRAP, t = 8))
+        else left.addView(Ui.button(c, tr("Il me manque un ingrédient"), Ui.Style.GHOST, Icon.Kind.SWAP, height = 50, textSize = 17f) { RecipeSheets.missing(a, shown, canonical) }, Ui.lp(Ui.MATCH, Ui.WRAP, t = 8))
+        if (I18n.code != "fr" && canonical != null && RecipeTranslator.looksFrench(canonical)) {
+            val trBtn = Ui.button(c, "", Ui.Style.GHOST, Icon.Kind.GLOBE, height = 46, textSize = 16f) { toggleRecipeTranslation() }
+            translateLabel = trBtn.getChildAt(1) as? TextView
+            updateTranslateButton()
+            left.addView(trBtn, Ui.lp(Ui.MATCH, Ui.WRAP, t = 4))
+            if (!showingOriginal && a.app.recipes.needsOnlineTranslation(recipe.id)) {
+                translateLabel?.text = tr("Traduction en cours…")
+                OnlineTranslator.upgradeAsync(a.app.recipes, a.app.log, recipe.id) {
+                    view.post {
+                        if (view.parent == null) return@post
+                        if (!showingOriginal) {
+                            a.app.recipes.get(recipe.id)?.let { updated ->
+                                shown = updated
+                                plan = a.app.recipes.plan(updated)
+                                showTab(currentTab)
+                            }
+                        }
+                        updateTranslateButton()
+                    }
+                }
+            }
+        }
         root.addView(left, LinearLayout.LayoutParams(Ui.u(320), Ui.MATCH).apply { rightMargin = Ui.u(18) })
 
         // ---- colonne droite : onglets
@@ -98,11 +127,50 @@ class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.
     private lateinit var panel: FrameLayout
     private val checked = HashSet<String>()
 
+    private fun updateTranslateButton() {
+        translateLabel?.text = if (showingOriginal) tr("Traduire la recette") else tr("Voir en français")
+    }
+
+    private fun toggleRecipeTranslation() {
+        val canon = canonical ?: return
+        if (!showingOriginal) {
+            showingOriginal = true
+            shown = canon
+            plan = StepAnalysis.plan(canon)
+            updateTranslateButton()
+            showTab(currentTab)
+            return
+        }
+        showingOriginal = false
+        val phrases = a.app.recipes.phrasesFor(I18n.code)
+        val cached = a.app.recipes.cachedTranslation(recipe.id, I18n.code, RecipeTranslator.hash(canon))
+        shown = RecipeTranslator.translate(canon, I18n.code, phrases, cached)
+        plan = a.app.recipes.plan(shown)
+        updateTranslateButton()
+        showTab(currentTab)
+        if (cached == null && !recipe.id.startsWith("perso-") && !recipe.id.startsWith("monde-")) {
+            translateLabel?.text = tr("Traduction en cours…")
+            OnlineTranslator.upgradeAsync(a.app.recipes, a.app.log, recipe.id) {
+                view.post {
+                    if (view.parent == null) return@post
+                    if (!showingOriginal) {
+                        val c2 = a.app.recipes.cachedTranslation(recipe.id, I18n.code, RecipeTranslator.hash(canon))
+                        shown = RecipeTranslator.translate(canon, I18n.code, a.app.recipes.phrasesFor(I18n.code), c2)
+                        plan = a.app.recipes.plan(shown)
+                        showTab(currentTab)
+                    }
+                    updateTranslateButton()
+                }
+            }
+        }
+    }
+
     private fun showTab(which: Int) {
+        currentTab = which
         tabsRow.removeAllViews()
         val api = McOnline.apiIdOf(recipe.id)
         val names = ArrayList<String>()
-        names += tr("Ingrédients · %d", recipe.allIngredients.size)
+        names += tr("Ingrédients · %d", shown.allIngredients.size)
         names += tr("En images")
         if (api != null) names += tr("Avis")
         for ((k, n) in names.withIndex()) {
@@ -119,27 +187,32 @@ class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.
     /** Deux colonnes à cocher, comme sur la maquette. */
     private fun ingredientsTab(): View {
         val col = Ui.vertical(c)
-        for (g in recipe.ingredients) {
+        val canonAll = canonical?.allIngredients ?: emptyList()
+        var idx = 0
+        for (g in shown.ingredients) {
             if (g.title.isNotBlank()) col.addView(Ui.text(c, g.title, 17f, Ui.ACCENT, Ui.MEDIUM), Ui.lp(t = 8, b = 2))
-            for (pair in g.items.chunked(2)) {
+            val rows = g.items.map { it to canonAll.getOrNull(idx++) }
+            for (pair in rows.chunked(2)) {
                 val line = Ui.horizontal(c, Gravity.TOP)
-                for ((k, it) in pair.withIndex()) line.addView(ingredient(it), LinearLayout.LayoutParams(0, Ui.WRAP, 1f).apply { if (k == 0) rightMargin = Ui.u(14) })
+                for ((k, p) in pair.withIndex()) line.addView(ingredient(p.first, p.second), LinearLayout.LayoutParams(0, Ui.WRAP, 1f).apply { if (k == 0) rightMargin = Ui.u(14) })
                 if (pair.size == 1) line.addView(View(c), LinearLayout.LayoutParams(0, 1, 1f))
                 col.addView(line)
             }
         }
-        if (recipe.ingredients.isEmpty()) col.addView(Ui.text(c, tr("Pas de liste d'ingrédients."), 17f, Ui.TEXT3), Ui.lp(t = 8))
+        if (shown.ingredients.isEmpty()) col.addView(Ui.text(c, tr("Pas de liste d'ingrédients."), 17f, Ui.TEXT3), Ui.lp(t = 8))
         return Ui.scroll(c, col)
     }
 
     private val owned by lazy { app.toque.web.WebControl.store?.fridge() ?: emptyList() }
 
-    private fun ingredient(ing: app.toque.core.recipes.Ingredient): View {
+    private fun ingredient(ing: app.toque.core.recipes.Ingredient, canonIng: app.toque.core.recipes.Ingredient? = null): View {
         val text = ing.display
         val name = ing.name
+        val matchIng = canonIng ?: ing
         val pots = app.toque.recipes.Pots.get(c)
-        val mine = pots.alternatives(ing, owned).firstOrNull()
-        val alts = pots.alternatives(ing).map { it.text.removePrefix("≈ ") + if (it.pot.tip.isEmpty()) "" else " (" + tr(it.pot.tip) + ")" } + Scenes.substitutes(c, name)
+        val mine = pots.alternatives(matchIng, owned).firstOrNull()
+        val alts = pots.alternatives(matchIng).map { it.text.removePrefix("≈ ") + if (it.pot.tip.isEmpty()) "" else " (" + tr(it.pot.tip) + ")" } +
+            Scenes.substitutes(c, matchIng.name).map { tr(it) }
         val row = Ui.horizontal(c, Gravity.CENTER_VERTICAL)
         row.setPadding(0, Ui.u(9), 0, Ui.u(9))
         val box = FrameLayout(c)
@@ -195,7 +268,9 @@ class RecipeScreen(a: MainActivity, private val recipe: Recipe, plan: app.toque.
             txt.addView(Ui.text(c, sc.verb, 16f, Ui.ACCENT, Ui.MEDIUM))
             txt.addView(Parts.title(c, sc.key, 30f), Ui.lp(t = 2))
             if (sc.note.isNotEmpty()) txt.addView(Ui.text(c, sc.note, 15f, Ui.TEXT2), Ui.lp(t = 2))
-            val need = app.toque.core.cook.StepDoses.of(recipe, i).joinToString("  ·  ") { it.text }
+            val baseDoses = if (canonical != null) app.toque.core.cook.StepDoses.of(canonical, i) else app.toque.core.cook.StepDoses.of(shown, i)
+            val doses = if (canonical != null && !showingOriginal) RecipeTranslator.translateDoses(canonical, shown, baseDoses) else baseDoses
+            val need = doses.joinToString("  ·  ") { it.text }
             if (need.isNotEmpty()) txt.addView(Ui.text(c, need, 18f, Ui.ACCENT, Ui.MEDIUM).apply { setLineSpacing(0f, 1.12f) }, Ui.lp(t = 8))
             if (st.text.isNotBlank()) txt.addView(Ui.text(c, st.text, 18f, Ui.TEXT).apply { setLineSpacing(0f, 1.12f) }, Ui.lp(t = 8))
             card.addView(txt, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))

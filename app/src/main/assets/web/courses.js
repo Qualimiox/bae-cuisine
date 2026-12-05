@@ -219,7 +219,7 @@
     return b.n / 1000 * e[4];
   }
   function shopOf(it) {
-    const sp = split(it), e = entryOf(sp.name);
+    const sp = split({ qty: it.qty, unit: it.unit, name: it.orig || it.name }), e = entryOf(sp.name);
     if (!e) return null;
     const b = toBase(qtyOf({ qty: it.qty, unit: sp.unit }), e);
     return { label: e[1], store: e[2], aisle: e[3], euros: costOf(b, e), pantry: !!e[7] };
@@ -280,7 +280,7 @@
     const out = [];
     if (!ids || !ids.length) return out;
     for (const g of r.ingredients || []) for (const it of g.items) {
-      const k = clean(" " + norm(it.name) + " ");
+      const k = clean(" " + norm(it.orig || it.name) + " ");
       const bad = ids.map((id) => DIETS.find((x) => x.id === id)).filter((d) => d && !d.test(k, {}));
       if (bad.length) out.push({ item: it, diets: bad.map((d) => (window.I18n ? window.I18n.t(d.label) : d.label)) });
     }
@@ -421,9 +421,10 @@
     for (const r of fulls) {
       const f = people && r.servings ? people / r.servings : 1;
       for (const g of r.ingredients || []) for (const it of g.items) {
+        const rawName = it.orig || it.name;
         // ustensiles et accessoires : pas dans la liste de courses
-        if (/plat a gratin|steamtop|soudeuse|sachet pour cuisson|bocaux|^moule|papier|film|glacons|^en plus|pour le moule|^eau$|^eau froide|^eau chaude|^eau tiede/.test(norm(it.name))) continue;
-        const sp = split(it), e = entryOf(sp.name);
+        if (/plat a gratin|steamtop|soudeuse|sachet pour cuisson|bocaux|^moule|papier|film|glacons|^en plus|pour le moule|^eau$|^eau froide|^eau chaude|^eau tiede/.test(norm(rawName))) continue;
+        const sp = split({ qty: it.qty, unit: it.unit, name: rawName }), e = entryOf(sp.name);
         const key = e ? e[1] : sp.name.replace(/\s*\(.*\)|,.*$/, "").trim().replace(/(\w{3,})[sx]$/, "$1");
         const b = toBase(qtyOf({ qty: it.qty, unit: sp.unit }), e);
         const L = lines.get(key) || { label: e ? e[1] : it.name, store: e ? e[2] : "Supermarché", aisle: e ? e[3] : "Autres", pantry: e ? !!e[7] : false, g: 0, ml: 0, u: 0, euros: 0, recipes: new Set(), entry: e };

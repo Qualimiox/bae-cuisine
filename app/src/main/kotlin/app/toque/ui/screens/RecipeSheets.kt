@@ -153,19 +153,27 @@ object RecipeSheets {
         a.showOverlay(card, 640)
     }
 
-    fun missing(a: MainActivity, r: Recipe) {
-        val names = r.allIngredients.map { it.name }.distinct().filter { !Norm.of(it).startsWith("eau") }
+    fun missing(a: MainActivity, r: Recipe, canonical: Recipe? = null) {
+        val canonAll = canonical?.allIngredients ?: r.allIngredients
+        val dispAll = r.allIngredients
+        val seen = HashSet<String>()
+        val items = dispAll.mapIndexedNotNull { idx, disp ->
+            val key = disp.name.trim()
+            val canon = canonAll.getOrNull(idx) ?: disp
+            if (key.isEmpty() || Norm.of(canon.name).startsWith("eau") || Norm.of(key).startsWith("eau") || !seen.add(key)) null
+            else disp to canon
+        }
         val card = Ui.card(a, 26f, Ui.SURFACE2)
         card.setPadding(Ui.u(28), Ui.u(22), Ui.u(28), Ui.u(18))
         card.addView(Parts.title(a, tr("Il me manque…"), 30f))
         card.addView(Ui.text(a, tr("Verse le remplaçant au même moment, même quantité sauf indication."), 16f, Ui.TEXT2), Ui.lp(t = 4))
         val col = Ui.vertical(a)
         val pots = app.toque.recipes.Pots.get(a)
-        for (n in names) {
-            val alts = r.allIngredients.first { it.name == n }.let { i -> pots.alternatives(i).map { it.text } } + Scenes.substitutes(a, n)
+        for ((disp, canon) in items) {
+            val alts = pots.alternatives(canon).map { it.text } + Scenes.substitutes(a, canon.name).map { tr(it) }
             val line = Ui.vertical(a)
             line.setPadding(0, Ui.u(10), 0, Ui.u(10))
-            line.addView(Ui.text(a, n, 18f, Ui.TEXT, Ui.MEDIUM))
+            line.addView(Ui.text(a, disp.name, 18f, Ui.TEXT, Ui.MEDIUM))
             line.addView(Ui.text(a, if (alts.isEmpty()) tr("Pas de remplaçant sûr") else alts.joinToString("  ·  "), 16f, if (alts.isEmpty()) Ui.TEXT3 else Ui.ACCENT)
                 .apply { setLineSpacing(0f, 1.1f) }, Ui.lp(t = 3))
             col.addView(line)
