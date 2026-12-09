@@ -5,6 +5,8 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import app.toque.core.cook.StepDoses
+import app.toque.core.i18n.I18n
 import app.toque.core.i18n.tr
 import app.toque.core.machine.Accessory
 import app.toque.core.machine.EventType
@@ -16,7 +18,9 @@ import app.toque.core.machine.SafetyPolicy
 import app.toque.core.machine.Snapshot
 import app.toque.core.protocol.Mcc
 import app.toque.core.recipes.Recipe
+import app.toque.core.recipes.RecipeTranslator
 import app.toque.core.recipes.StepProgram
+import app.toque.recipes.OnlineTranslator
 import app.toque.ui.HoldButton
 import app.toque.ui.Icon
 import app.toque.ui.MainActivity
@@ -36,9 +40,13 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
     val working: Boolean get() = launchedStep >= 0 && a.snapshot.jobActive
     private val resumeStep = startStep
     private lateinit var needs: LinearLayout
-    override val title = recipe.title
+    override val title: String get() = shown.title
     private val canonical = a.app.recipes.getCanonical(recipe.id) ?: recipe
     private val plan = a.app.recipes.plan(recipe)
+    private var shown: Recipe = recipe
+    private val canToggle = I18n.code != "fr" && RecipeTranslator.looksFrench(canonical)
+    private var showingOriginal = canToggle && recipe.title == canonical.title && recipe.steps == canonical.steps
+    private var translateLabel: TextView? = null
     private lateinit var sceneBox: FrameLayout
     private var index = startStep.coerceIn(0, maxOf(0, recipe.steps.size - 1))
     private val owned by lazy { app.toque.web.WebControl.store?.fridge() ?: emptyList() }
@@ -78,8 +86,16 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
         app.toque.ui.Parts.clipRound(sceneBox, 22f)
         body.addView(sceneBox, LinearLayout.LayoutParams(Ui.u(290), Ui.MATCH).apply { rightMargin = Ui.u(22) })
         val left = Ui.vertical(c)
+        val headRow = Ui.horizontal(c, Gravity.CENTER_VERTICAL)
         counter = Ui.text(c, "", 17f, Ui.TEXT2, Ui.MEDIUM).apply { letterSpacing = 0.06f }
-        left.addView(counter)
+        headRow.addView(counter, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
+        if (canToggle) {
+            val trBtn = Ui.button(c, "", Ui.Style.GHOST, Icon.Kind.GLOBE, height = 42, textSize = 15f) { toggleTranslation() }
+            translateLabel = trBtn.getChildAt(1) as? TextView
+            updateTranslateButton()
+            headRow.addView(trBtn, Ui.lp(Ui.WRAP, Ui.WRAP, l = 8))
+        }
+        left.addView(headRow, Ui.lp(Ui.MATCH, Ui.WRAP))
         text = Ui.text(c, "", 26f, Ui.TEXT).apply { setLineSpacing(0f, 1.18f) }
         needs = Ui.vertical(c)
         val words = Ui.vertical(c)
@@ -184,6 +200,41 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
         go(minOf(finished + 1, recipe.steps.size - 1))
     }
 
+    private fun updateTranslateButton() {
+        translateLabel?.text = if (showingOriginal) tr("Traduire la recette") else tr("Voir en français")
+    }
+
+    private fun toggleTranslation() {
+        if (!showingOriginal) {
+            showingOriginal = true
+            shown = canonical
+            updateTranslateButton()
+            a.refreshTitle()
+            render()
+            return
+        }
+        showingOriginal = false
+        val phrases = a.app.recipes.phrasesFor(I18n.code)
+        val cached = a.app.recipes.cachedTranslation(recipe.id, I18n.code, RecipeTranslator.hash(canonical))
+        shown = RecipeTranslator.translate(canonical, I18n.code, phrases, cached)
+        updateTranslateButton()
+        a.refreshTitle()
+        render()
+        if (a.app.recipes.needsOnlineTranslation(recipe.id)) {
+            translateLabel?.text = tr("Traduction en cours…")
+            OnlineTranslator.upgradeAsync(a.app.recipes, a.app.log, recipe.id) {
+                view.post {
+                    if (view.parent == null || showingOriginal) return@post
+                    val c2 = a.app.recipes.cachedTranslation(recipe.id, I18n.code, RecipeTranslator.hash(canonical))
+                    shown = RecipeTranslator.translate(canonical, I18n.code, a.app.recipes.phrasesFor(I18n.code), c2)
+                    updateTranslateButton()
+                    a.refreshTitle()
+                    render()
+                }
+            }
+        }
+    }
+
     private fun render() {
         val n = recipe.steps.size
         segments.removeAllViews()
@@ -200,7 +251,7 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
             return
         }
         drawScene()
-        val step = recipe.steps[index]
+        val step = shown.steps.getOrNull(index) ?: recipe.steps[index]
         counter.text = tr("ÉTAPE %d SUR %d", index + 1, n)
         text.text = step.text.ifBlank { step.machine?.summary ?: "" }
         drawNeeds(step.text)
@@ -217,8 +268,9 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int, pr
     private fun drawNeeds(stepText: String) {
         needs.removeAllViews()
         val pots = app.toque.recipes.Pots.get(c)
-        val doses = a.app.recipes.doses(recipe.id, index)
-        val dispAll = recipe.allIngredients
+        val baseDoses = StepDoses.of(canonical, index)
+        val doses = if (showingOriginal || shown === canonical) baseDoses else RecipeTranslator.translateDoses(canonical, shown, baseDoses)
+        val dispAll = shown.allIngredients
         val canonAll = canonical.allIngredients
         for (d in doses) {
             val idx = dispAll.indexOfFirst { it === d.ingredient || it == d.ingredient }

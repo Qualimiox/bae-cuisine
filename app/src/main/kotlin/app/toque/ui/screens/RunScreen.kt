@@ -10,6 +10,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.toque.core.cook.CookEngine
+import app.toque.core.cook.StepDoses
 import app.toque.core.cook.Stop
 import app.toque.core.i18n.tr
 import app.toque.core.machine.Accessory
@@ -46,6 +47,9 @@ class RunScreen(a: MainActivity) : Screen(a) {
     private lateinit var next: TextView
     private lateinit var needs: TextView
     private lateinit var buttons: LinearLayout
+    private lateinit var trBtn: LinearLayout
+    private lateinit var trLabel: TextView
+    private var showingOriginal = false
     private var key = ""
     private var weightOk = false
     private var count = -1L
@@ -78,8 +82,17 @@ class RunScreen(a: MainActivity) : Screen(a) {
         sceneBox.background = Ui.round(Ui.SURFACE, 18f)
         top.addView(sceneBox, LinearLayout.LayoutParams(Ui.u(150), Ui.u(176)).apply { rightMargin = Ui.u(18) })
         val txt = Ui.vertical(c)
+        val titleRow = Ui.horizontal(c, Gravity.CENTER_VERTICAL)
         recipe = Ui.ellipsize(Ui.text(c, "", 17f, Ui.TEXT2))
-        txt.addView(recipe)
+        titleRow.addView(recipe, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
+        trBtn = Ui.button(c, tr("Voir en français"), Ui.Style.GHOST, Icon.Kind.GLOBE, height = 40, textSize = 15f) {
+            showingOriginal = !showingOriginal
+            refresh()
+        }
+        trLabel = trBtn.getChildAt(1) as TextView
+        trBtn.visibility = View.GONE
+        titleRow.addView(trBtn, Ui.lp(Ui.WRAP, Ui.WRAP, l = 8))
+        txt.addView(titleRow, Ui.lp(Ui.MATCH, Ui.WRAP))
         head = Parts.title(c, "", 28f)
         head.maxLines = 2
         txt.addView(head, Ui.lp(t = 4))
@@ -135,10 +148,15 @@ class RunScreen(a: MainActivity) : Screen(a) {
         val grams = num(add?.get("grams")).toInt()
         val scene = if (phase == CookEngine.HAND || phase == CookEngine.TIMER) Scenes.hand(v["text"] as? String ?: "") else Scenes.of(if (phase == CookEngine.ADD) null else m, if (phase == CookEngine.ADD) Stop.ADD else "", grams)
 
-        recipe.text = "${v["title"]}"
+        val hasOrig = v["origTitle"] != null || v["origText"] != null
+        if (!hasOrig) showingOriginal = false
+        val orig = showingOriginal && hasOrig
+        trBtn.visibility = if (hasOrig) View.VISIBLE else View.GONE
+        if (hasOrig) trLabel.text = if (orig) tr("Traduire la recette") else tr("Voir en français")
+        recipe.text = "${if (orig) (v["origTitle"] ?: v["title"]) else v["title"]}"
         measures.text = listOf(if (s.actualTempC > 0) "${s.actualTempC} °C" else tr("moins de 37 °C"), if (s.speedLevel > 0) tr("vitesse %d", s.speedLevel) else tr("lame arrêtée"),
             if (s.running) "" else "${app.toque.ui.BowlScale.grams} g").filter { it.isNotEmpty() }.joinToString("   ·   ")
-        val k = "$phase/$step/${v["message"]}"
+        val k = "$phase/$step/${v["message"]}/$orig"
         if (k != key) {
             key = k
             segments.removeAllViews()
@@ -160,9 +178,11 @@ class RunScreen(a: MainActivity) : Screen(a) {
                 CookEngine.TIMER -> tr("Minuteur")
                 else -> scene.verb + " · " + scene.key
             }
-            body.text = if (phase == CookEngine.DONE) ((v["finish"] as? List<*>)?.joinToString("\n") ?: "") else (v["text"] as? String ?: "") +
+            val finishList = ((if (orig) v["origFinish"] else null) ?: v["finish"]) as? List<*>
+            val stepText = (if (orig) v["origText"] else null) as? String ?: (v["text"] as? String ?: "")
+            body.text = if (phase == CookEngine.DONE) (finishList?.joinToString("\n") ?: "") else stepText +
                 ((v["message"] as? String)?.takeIf { it.isNotEmpty() }?.let { "\n" + it } ?: "") + swaps(v)
-            needs.text = if (phase == CookEngine.DONE || phase == CookEngine.STOPPED) "" else doses(v)
+            needs.text = if (phase == CookEngine.DONE || phase == CookEngine.STOPPED) "" else doses(v, orig)
             needs.visibility = if (needs.text.isEmpty()) View.GONE else View.VISIBLE
             buildButtons(phase, v)
         }
@@ -199,7 +219,8 @@ class RunScreen(a: MainActivity) : Screen(a) {
         }
         if (phase == CookEngine.COUNTDOWN) num(v["countdown"]).let { if (it != count) { count = it; a.cue(app.toque.ui.Sounds.Cue.COUNT) } } else count = -1L
         val stop = v["nextStop"] as? Map<*, *>
-        next.text = if (phase == CookEngine.COOKING && stop != null) tr("Prochain arrêt dans %s : %s", Ui.clock(num(stop["inMs"])), stop["text"].toString()) else if (phase == CookEngine.COOKING) tr("Rien à faire") else ""
+        val stopText = ((if (orig) stop?.get("origText") else null) ?: stop?.get("text"))?.toString() ?: ""
+        next.text = if (phase == CookEngine.COOKING && stop != null) tr("Prochain arrêt dans %s : %s", Ui.clock(num(stop["inMs"])), stopText) else if (phase == CookEngine.COOKING) tr("Rien à faire") else ""
     }
 
     private var full: app.toque.core.recipes.Recipe? = null
@@ -215,9 +236,12 @@ class RunScreen(a: MainActivity) : Screen(a) {
     }
 
     /** Doses de l'étape, aux portions demandées. */
-    private fun doses(v: Map<String, Any?>): String {
+    private fun doses(v: Map<String, Any?>, orig: Boolean): String {
         val id = v["recipeId"] as? String ?: return ""
-        return a.app.recipes.doses(id, num(v["step"]).toInt(), (v["scale"] as? Number)?.toDouble() ?: 1.0).joinToString("\n") { it.text }
+        val stepIdx = num(v["step"]).toInt()
+        val scale = (v["scale"] as? Number)?.toDouble() ?: 1.0
+        val list = if (orig) a.app.recipes.getCanonical(id)?.let { StepDoses.of(it, stepIdx, scale) } ?: emptyList() else a.app.recipes.doses(id, stepIdx, scale)
+        return list.joinToString("\n") { it.text }
     }
 
     private fun buildButtons(phase: String, v: Map<String, Any?>) {
