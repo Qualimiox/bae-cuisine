@@ -353,6 +353,9 @@ class RecipeRepo(private val context: Context, private val prefs: Prefs = Prefs(
         return out
     }
 
+    fun cachedIngredientNames(lang: String = I18n.code): Map<String, List<String>> =
+        loadCachedSummaries(helper.readableDatabase, lang).mapValues { it.value.second }
+
     private fun enrichTerms(baseTerms: String, origTitle: String, dispTitle: String, translatedIngs: List<String>): String {
         val titleExtra = if (dispTitle != origTitle) TextNorm.tokens(dispTitle).joinToString(" ") else ""
         val ingExtra = if (translatedIngs.isNotEmpty()) translatedIngs.flatMap { TextNorm.tokens(it) }.distinct().joinToString(" ") else ""
@@ -450,8 +453,10 @@ class RecipeRepo(private val context: Context, private val prefs: Prefs = Prefs(
             val dispIngs = ingList.take(30).mapIndexed { idx, s ->
                 cachedIngs?.getOrNull(idx)?.takeIf { it.isNotBlank() } ?: RecipeTranslator.translateIngredient(s, lang, phrases)
             }
+            val origShort = ingList.take(30)
             m["title"] = dispTitle
             m["ing"] = dispIngs
+            if (dispIngs != origShort) m["ingOrig"] = origShort
             if (kw.isNotBlank()) m["keywords"] = kw
             if (id in fav) m["favorite"] = true
             if (!first) sb.append(',')
@@ -471,7 +476,11 @@ class RecipeRepo(private val context: Context, private val prefs: Prefs = Prefs(
             } else {
                 val disp = translateDisplay(r, lang)
                 val sum = RecipeJson.summary(disp, r.id in fav)
-                if (disp !== r) sum["keywords"] = regimes.keywords(r.allIngredients.map { it.name }, r.title)
+                if (disp !== r) {
+                    sum["keywords"] = regimes.keywords(r.allIngredients.map { it.name }, r.title)
+                    val origShort = r.allIngredients.map { it.name }.take(30)
+                    if (sum["ing"] != origShort) sum["ingOrig"] = origShort
+                }
                 if (!first) sb.append(',')
                 first = false
                 sb.append(Json.write(sum))

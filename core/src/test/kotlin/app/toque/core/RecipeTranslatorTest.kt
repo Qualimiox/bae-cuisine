@@ -95,6 +95,9 @@ class RecipeTranslatorTest {
         assertEquals(canonPlan.stops, dispPlan.stops)
         assertEquals(canonPlan.steps.map { it.stop }, dispPlan.steps.map { it.stop })
         assertEquals(en.steps[0].text, dispPlan.steps[0].text)
+        assertEquals(fr.title, dispPlan.origTitle)
+        assertEquals(fr.steps[0].text, dispPlan.steps[0].origText)
+        assertEquals("Pommes de terre", dispPlan.steps[1].origWeighLabel)
 
         val canonDoses = StepDoses.of(fr, 0)
         val dispDoses = RecipeTranslator.translateDoses(fr, en, canonDoses)

@@ -524,20 +524,23 @@ class CookEngine(
         val all = r.r.steps
         val i = if (r.phase == COUNTDOWN) r.pending else r.step
         val s = all.getOrNull(i)
+        val hasOrig = r.r.origTitle.isNotBlank() || all.any { it.origText.isNotBlank() }
         var nextStop: Map<String, Any?>? = null
         if (r.phase == COOKING) {
             var inMs = maxOf(0L, r.remaining)
             for (k in r.step + 1 until all.size) {
                 val x = all[k]
                 if (x.stop == Stop.AUTO) { inMs += (x.machine?.seconds ?: 0) * 1000L; continue }
-                nextStop = linkedMapOf("text" to if (x.stop == Stop.END) tr("Fin de la recette") else x.text, "inMs" to inMs)
+                val ns = linkedMapOf<String, Any?>("text" to if (x.stop == Stop.END) tr("Fin de la recette") else x.text, "inMs" to inMs)
+                if (hasOrig) ns["origText"] = if (x.stop == Stop.END) tr("Fin de la recette") else x.origText.ifBlank { x.text }
+                nextStop = ns
                 break
             }
         }
         var chained = 1
         while (all.getOrNull(r.step + chained)?.stop == Stop.AUTO) chained++
         val a = r.add
-        linkedMapOf(
+        val out = linkedMapOf<String, Any?>(
             "recipeId" to r.r.id, "startedAt" to r.startedAt, "title" to r.r.title, "step" to i, "steps" to all.size, "phase" to r.phase,
             "text" to (s?.text ?: ""), "setting" to s?.machine?.let { settingMap(it) },
             "remainingMs" to maxOf(0L, r.remaining), "stepMs" to r.stepMs,
@@ -546,6 +549,14 @@ class CookEngine(
             "lidCycled" to r.lidCycled, "next" to (all.getOrNull(i + 1)?.text ?: ""), "nextStop" to nextStop, "chained" to chained,
             "finish" to r.finish, "timerMinutes" to (s?.timerMinutes ?: 0), "message" to r.message, "from" to r.from, "scale" to r.scale,
         )
+        if (hasOrig) {
+            out["origTitle"] = r.r.origTitle.ifBlank { r.r.title }
+            out["origText"] = s?.origText?.ifBlank { s.text } ?: ""
+            if (a != null) out["origAddLabel"] = s?.origWeighLabel?.ifBlank { a.label } ?: a.label
+            out["origNext"] = all.getOrNull(i + 1)?.let { it.origText.ifBlank { it.text } } ?: ""
+            out["origFinish"] = if (r.phase == DONE) all.drop(i).filter { it.stop == Stop.END }.map { it.origText.ifBlank { it.text } } else emptyList<String>()
+        }
+        out
     }
 
     companion object {

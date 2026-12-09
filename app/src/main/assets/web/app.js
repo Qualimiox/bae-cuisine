@@ -608,8 +608,8 @@
   }
 
   // ------------------------------------------------------------------ FICHE RECETTE
-  function recipeView(r0) {
-    if (!S.showOrig || !r0 || !r0.translated) return r0;
+  function recipeView(r0, showOrig = S.showOrig) {
+    if (!showOrig || !r0 || !r0.translated) return r0;
     return Object.assign({}, r0, {
       title: r0.origTitle || r0.title,
       notes: r0.origNotes !== undefined ? r0.origNotes : r0.notes,
@@ -756,8 +756,9 @@
 
   // ------------------------------------------------------------------ PAS À PAS : un écran par étape
   async function pageGuide(id, n) {
-    let r = S.full[id];
-    if (!r) r = (await prefetch(id)) || (S.full[id] = await api.get("/api/recipes/" + encodeURIComponent(id)));
+    let rRaw = S.full[id];
+    if (!rRaw) rRaw = (await prefetch(id)) || (S.full[id] = await api.get("/api/recipes/" + encodeURIComponent(id)));
+    const r = recipeView(rRaw);
     const N = r.steps.length, i = Math.max(0, Math.min(N - 1, n | 0)), s = r.steps[i];
     const sc = Guide.scene(s, r);
     const go = (k) => { location.replace("#guide/" + encodeURIComponent(id) + "/" + k); };
@@ -781,6 +782,7 @@
         h("button", { class: "round flat", "aria-label": T("Fermer"), onclick: () => (location.hash = "#recette/" + encodeURIComponent(id)) }, svg(ICON.x)), voice,
         h("div", { class: "gt" }, h("span", { class: "eyebrow" }, T("Étape {0} sur {1}", i + 1, N)), h("b", null, r.title))),
       h("div", { class: "timeline" }, r.steps.map((_, k) => h("i", { class: k < i ? "d" : k === i ? "c" : "" }))),
+      rRaw.translated ? h("button", { class: "btn ghost", style: "margin-bottom:10px", onclick: () => { S.showOrig = !S.showOrig; render(); } }, svg(ICON.globe), S.showOrig ? T("Traduire la recette") : T("Voir en français")) : null,
       card,
       h("div", { class: "cta-bar" }, h("div", { class: "inner two" },
         h("button", { class: "btn ghost big", disabled: i === 0, onclick: () => go(i - 1) }, svg(ICON.prev), T("Précédent")),
@@ -996,10 +998,18 @@
   const PANTRY = /\b(sel|poivre|huile|eau|sucre|farine|epices?|bouillon|vinaigre|levure|cumin|paprika|curry|curcuma|cannelle|muscade|origan|thym|laurier|romarin|moutarde|sauce soja|concentre|maizena|fecule|bicarbonate|vanille|piment|herbes de provence|ail en poudre|gingembre moulu|coriandre moulue|glacons|matiere grasse|persil|ciboulette|coriandre|basilic|aneth|menthe|cerfeuil|estragon|herbes)\b/;
   const stemF = (w) => Guide.norm(w).replace(/[^a-z ]/g, " ").trim().replace(/(s|x)$/, "");
   function fridgeMatch(have, r) {
-    const ings = (r.ing || []).map((x) => Guide.norm(x)).filter((x) => !PANTRY.test(x));
-    if (!ings.length) return null;
+    const origs = r.ingOrig || r.ing || [], disps = r.ing || origs;
+    const pairs = [];
+    for (let i = 0; i < origs.length; i++) {
+      const n = Guide.norm(origs[i]);
+      if (n && !PANTRY.test(n)) {
+        const rawLabel = String(disps[i] != null ? disps[i] : origs[i]).split(/[,(]/)[0].trim();
+        pairs.push([n, rawLabel || Guide.norm(origs[i]).split(/[,(]/)[0].trim()]);
+      }
+    }
+    if (!pairs.length) return null;
     const got = [], miss = [];
-    for (const x of ings) (have.some((hv) => x.includes(hv)) || Guide.potsFor({ name: x }, S.fridge || []).length ? got : miss).push(x.split(/[,(]/)[0].trim());
+    for (const [n, label] of pairs) (have.some((hv) => n.includes(hv)) || Guide.potsFor({ name: n }, S.fridge || []).length ? got : miss).push(label);
     return got.length ? { got, miss } : null;
   }
   // Mon frigo : un frigo et un placard dessinés (les portes s'ouvrent au toucher), et dessous leur contenu rangé par
@@ -1024,7 +1034,7 @@
   function fridgeVocab() {
     if (S.frVocab) return S.frVocab;
     const cnt = new Map();
-    for (const r of S.recipes) for (const x of r.ing || []) {
+    for (const r of S.recipes) for (const x of (r.ingOrig || r.ing || [])) {
       let w = String(x).replace(/[’`]/g, "'").split(/[,(]/)[0].replace(/^(brins?|gousses?|feuilles?|pincées?|tranches?|morceaux?|bâtons?|cuillères?|sachets?|zestes?) (de |d')/i, "").trim();
       if (w.length < 2 || w.length > 34 || /^(eau|glaçons?)$/i.test(w)) continue;
       w = w[0].toUpperCase() + w.slice(1);
@@ -2313,7 +2323,17 @@
 
   function pageCook() {
     const st = S.robot;
-    const head = h("header", { class: "top" }, h("div", { class: "left" }, h("span", { class: "eyebrow" }, st && st.run ? T("Cuisson") : "Bae Cuisine"), h("h1", null, st && st.run ? (/^Mode manuel/.test(st.run.title) ? T("Mode manuel") : st.run.title) : T("Le robot"))), robotChip());
+    const rawRun = st && st.run;
+    const hasOrig = !!(rawRun && (rawRun.origTitle || rawRun.origText));
+    if (!hasOrig) {
+      S.showOrigCook = false;
+    } else if (S.origCookRun !== rawRun.startedAt) {
+      S.showOrigCook = false;
+      S.origCookRun = rawRun.startedAt;
+    }
+    const orig = hasOrig && !!S.showOrigCook;
+    const headTitle = rawRun ? (orig && rawRun.origTitle ? rawRun.origTitle : (/^Mode manuel/.test(rawRun.title) ? T("Mode manuel") : rawRun.title)) : T("Le robot");
+    const head = h("header", { class: "top" }, h("div", { class: "left" }, h("span", { class: "eyebrow" }, rawRun ? T("Cuisson") : "Bae Cuisine"), h("h1", null, headTitle)), robotChip());
     if (!S.online || !st) return [head, h("div", { class: "empty" }, h("b", null, T("Robot injoignable")), h("span", null, T("Le téléphone doit être sur le Wi-Fi de la maison.")))];
     const m = st.machine, run = st.run;
     const lv = liveValues(m);
@@ -2326,6 +2346,11 @@
       h("p", { class: "muted" }, m.ready ? T("Choisis une recette et appuie sur « Lancer sur le robot ».") : m.message || ""), live,
       h("a", { class: "btn primary", href: "#recettes" }, T("Choisir une recette"))), devBox()];
 
+    const runText = orig && run.origText ? run.origText : run.text;
+    const runNext = orig && run.origNext != null ? run.origNext : run.next;
+    const runFinish = orig && run.origFinish ? run.origFinish : run.finish;
+    const runAddLabel = orig && run.origAddLabel != null ? run.origAddLabel : (run.add && run.add.label);
+    const runNextStopText = run.nextStop ? (orig && run.nextStop.origText ? run.nextStop.origText : run.nextStop.text) : "";
     const timeline = h("div", { class: "timeline", "aria-label": T("Étape {0} sur {1}", run.step + 1, run.steps) },
       Array.from({ length: run.steps }, (_, i) => h("i", { class: i < run.step ? "d" : i === run.step ? "c" : "" })));
     const box = h("div", { class: "phase " + run.phase });
@@ -2335,7 +2360,7 @@
       const p = run.stepMs ? Math.round(100 * (1 - run.remainingMs / run.stepMs)) : 0;
       addTo(box, run.steps > 1 ? h("span", { class: "eyebrow" }, T("Étape {0} sur {1}", run.step + 1, run.steps) + (run.chained > 1 ? " · " + T("{0} réglages enchaînés", run.chained) : "")) : null,
         run.setting ? h("div", { class: "ill mid", html: Guide.sceneSvg(Guide.action(run.setting).kind, { temp: run.setting.tempC || (run.setting.program === "vapeur" ? 100 : run.setting.program === "rissoler" ? 130 : 0), time: run.setting.seconds, speed: run.setting.program === "turbo" ? "T" : run.setting.speed, rev: run.setting.reverse }) }) : null,
-        h("div", { class: "what" }, Guide.plain(run.text)),
+        h("div", { class: "what" }, Guide.plain(runText)),
         // le réglage est déjà écrit à côté du schéma : pas de phrase ni de puces en plus
         h("div", { class: "bigring", "data-v": "ring", style: { "--p": p } }, h("div", null, h("b", { class: "num", "data-v": "remain" }, clock(run.remainingMs)), h("span", { class: "muted small" }, T("restant · rien à faire")))),
         live);
@@ -2343,17 +2368,17 @@
       bar = h("div", { class: "cta-bar" }, h("div", { class: "inner btn-row" }, h("button", { class: "btn ghost big", onclick: control("pause") }, svg(ICON.pause), T("Pause")), h("button", { class: "btn danger big", onclick: confirmStop }, svg(ICON.stop), T("Stop"))));
     } else if (ph === "add" || ph === "hand") {
       const a = run.add;
-      const fr = S.full[run.recipeId], st = fr && fr.steps[run.step];
-      if (!fr) prefetch(run.recipeId).then(() => { S.cookKey = null; if (route().name === "cuisson") render(); });
+      const frRaw = S.full[run.recipeId], fr = recipeView(frRaw, orig), st = fr && fr.steps[run.step];
+      if (!frRaw) prefetch(run.recipeId).then(() => { S.cookKey = null; if (route().name === "cuisson") render(); });
       // le titre du schéma dit déjà « Ajouter » / « À toi » : pas d'étiquette en plus
       addTo(box, st ? null : h("span", { class: "eyebrow accent" }, ph === "add" ? T("À toi · ajout") : T("À toi")),
         st ? (() => { const sc = Guide.scene(st, fr); return h("div", { class: "ill mid", html: Guide.sceneSvg(sc.kind, sc.info) }); })() : null,
-        h("div", { class: "what" }, Guide.plain(run.text)),
+        h("div", { class: "what" }, Guide.plain(runText)),
         st ? ingChips(fr, st) : null,
         h("p", { class: "plain-big" }, ph === "add" ? T("Ouvre le couvercle, ajoute, referme : le robot repart tout seul. Ou touche « C'est ajouté ».") : T("Fais-le, puis touche « C'est fait ».")));
       if (a && a.grams) {
         const got = Math.max(0, m.weightG - a.startWeight), ok = got >= a.grams * 0.95;
-        addTo(box, h("div", { class: "weigh" }, h("div", { class: "val num" }, h("span", { "data-v": "got" }, got), " ", h("small", null, "/ " + a.grams + " g" + (a.label ? " " + a.label.toLowerCase() : ""))),
+        addTo(box, h("div", { class: "weigh" }, h("div", { class: "val num" }, h("span", { "data-v": "got" }, got), " ", h("small", null, "/ " + a.grams + " g" + (runAddLabel ? " " + runAddLabel.toLowerCase() : ""))),
           h("div", { class: "bar" + (ok ? " ok" : ""), "data-v": "bar" }, h("i", { style: { width: Math.min(100, Math.round(100 * got / a.grams)) + "%" } })),
           h("p", { class: "muted small", "data-v": "weighmsg", "aria-live": "polite" }, ok ? T("C'est le bon poids : referme le couvercle") : got > 0 ? T("Encore {0} g", Math.max(0, Math.round(a.grams - got))) : T("Verse directement dans le bol posé sur le robot"))));
       }
@@ -2362,7 +2387,7 @@
         a && a.grams ? (() => { const g = Math.max(0, m.weightG - a.startWeight), okW = g >= a.grams * 0.95;
           return h("div", { class: okW ? "ok" : "" }, h("i"), okW ? T("Poids atteint") : T("Poids : encore {0} g", Math.round(a.grams - g))); })() : null));
       if (run.timerMinutes && ph === "hand") addTo(box, h("button", { class: "btn ghost", onclick: control("timer", { minutes: run.timerMinutes }) }, svg(ICON.clock), T("Minuteur {0}", minutes(run.timerMinutes))));
-      if (run.next) addTo(box, h("p", { class: "muted small" }, T("Ensuite : {0}", run.next)));
+      if (runNext) addTo(box, h("p", { class: "muted small" }, T("Ensuite : {0}", runNext)));
       // étape facultative (« si nécessaire », « sinon »…) : on peut la sauter sans lancer son réglage
       const optional = /si n[ée]cessaire|si besoin|sinon|le cas échéant|if needed|if necessary|otherwise|optionally|falls nötig|bei Bedarf|sonst|gegebenenfalls/i.test(run.text || "");
       if (optional) addTo(box, h("button", { class: "btn ghost", onclick: control("skip") }, svg(ICON.next), T("Passer cette étape")));
@@ -2372,23 +2397,23 @@
     } else if (ph === "countdown") {
       addTo(box, h("span", { class: "eyebrow" }, T("Reprise automatique")), h("div", { class: "what" }, T("Le robot repart")),
         h("div", { class: "bigring count", "data-v": "ring", style: { "--p": 100 - (run.countdown / 5) * 100 } }, h("div", null, h("b", { class: "num", "data-v": "count" }, run.countdown), h("span", { class: "muted small" }, T("secondes")))),
-        run.next ? h("p", { class: "muted" }, run.next) : null,
+        runNext ? h("p", { class: "muted" }, runNext) : null,
         h("button", { class: "btn ghost", onclick: control("wait") }, T("Attendre")));
       bar = h("div", { class: "cta-bar" }, h("div", { class: "inner" }, h("button", { class: "btn danger big", onclick: confirmStop }, svg(ICON.stop), T("Stop"))));
     } else if (ph === "timer") {
       const p = run.stepMs ? Math.round(100 * (1 - run.remainingMs / run.stepMs)) : 0;
-      addTo(box, h("span", { class: "eyebrow" }, T("Minuteur")), h("div", { class: "what" }, run.text),
+      addTo(box, h("span", { class: "eyebrow" }, T("Minuteur")), h("div", { class: "what" }, runText),
         h("div", { class: "bigring", "data-v": "ring", style: { "--p": p } }, h("div", null, h("b", { class: "num", "data-v": "remain" }, clock(run.remainingMs)), h("span", { class: "muted small" }, T("restant")))),
         h("button", { class: "btn ghost", onclick: control("added") }, T("Passer")));
     } else if (ph === "paused") {
-      addTo(box, h("span", { class: "eyebrow" }, T("En pause")), h("div", { class: "what" }, run.text), live);
+      addTo(box, h("span", { class: "eyebrow" }, T("En pause")), h("div", { class: "what" }, runText), live);
       bar = h("div", { class: "cta-bar" }, h("div", { class: "inner two" }, h("button", { class: "btn danger big", onclick: confirmStop }, svg(ICON.stop), T("Stop")), h("button", { class: "btn primary big", onclick: control("resume") }, svg(ICON.play), T("Reprendre"))));
     } else if (ph === "done") {
       // recette d'un batch : on enchaîne sur la suivante (consigne de bol comprise)
       const inBatch = batchCurrent() === run.recipeId;
       const B = inBatch ? batchState() : null, nextId = inBatch ? B.ids[B.idx + 1] : null, nextR = nextId && S.byId.get(nextId);
       addTo(box, h("span", { class: "eyebrow ok" }, T("Terminé")), h("div", { class: "what" }, T("C'est prêt")),
-        (run.finish || []).length ? h("div", { class: "upnext" }, h("b", null, T("Pour finir")), ...(run.finish.map((t) => h("p", { class: "muted" }, t)))) : null,
+        (runFinish || []).length ? h("div", { class: "upnext" }, h("b", null, T("Pour finir")), ...(runFinish.map((t) => h("p", { class: "muted" }, t)))) : null,
         (() => { const R = readyState(); const early = R && R.id === run.recipeId && R.serve - Date.now() > 10 * 60e3;
           const fr = S.full[run.recipeId], hotDish = fr && fr.theme !== "Sucré" && (fr.steps || []).some((s) => s.machine && s.machine.tempC >= 80);
           return hotDish ? h("button", { class: "btn ghost", onclick: () => warmSheet(true) }, svg(ICON.clock), early ? T("Garder au chaud jusqu'à {0}", hm(new Date(R.serve))) : T("Garder au chaud (60 °C)")) : null; })(),
@@ -2403,9 +2428,11 @@
     } else {
       addTo(box, h("div", { class: "what" }, run.message || T("Cuisson arrêtée")), h("button", { class: "btn ghost", onclick: control("clear") }, T("Fermer")));
     }
-    return [head, timeline, box,
+    return [head, timeline,
+      hasOrig ? h("button", { class: "btn ghost", style: "margin-bottom:10px", onclick: () => { S.showOrigCook = !S.showOrigCook; S.cookKey = null; render(); } }, svg(ICON.globe), orig ? T("Traduire la recette") : T("Voir en français")) : null,
+      box,
       h("button", { class: "btn ghost", onclick: helpSheet }, T("Un problème ? (trop liquide, ça accroche…)")),
-      run.nextStop && ph === "cooking" ? h("div", { class: "upnext" }, h("span", { class: "eyebrow" }, T("Prochain arrêt")), h("p", null, run.nextStop.text), h("span", { class: "muted small num", "data-v": "next" }, T("dans {0}", clock(run.nextStop.inMs)))) : null,
+      run.nextStop && ph === "cooking" ? h("div", { class: "upnext" }, h("span", { class: "eyebrow" }, T("Prochain arrêt")), h("p", null, runNextStopText), h("span", { class: "muted small num", "data-v": "next" }, T("dans {0}", clock(run.nextStop.inMs)))) : null,
       devBox(), bar, bar ? h("div", { class: "cta-space" }) : null];
   }
 
@@ -2483,7 +2510,17 @@
     else window.scrollTo(0, 0);
     render.sameRoute = hash;
   }
-  window.addEventListener("hashchange", () => { S.navCount = (S.navCount || 0) + 1; render.sameRoute = null; S.cookKey = null; S.showOrig = false; closeSheet(); render(); });
+  window.addEventListener("hashchange", () => {
+    S.navCount = (S.navCount || 0) + 1;
+    render.sameRoute = null;
+    S.cookKey = null;
+    const rt = route();
+    const rid = (rt.name === "recette" || rt.name === "guide") ? rt.id : null;
+    if (!rid || rid !== S.origId) S.showOrig = false;
+    S.origId = rid;
+    closeSheet();
+    render();
+  });
 
   // ------------------------------------------------------------------ suivi du robot en direct
   function liveValues(m) {
@@ -2496,7 +2533,7 @@
     const st = S.robot; if (!S.online || !st) return "off";
     const m = st.machine, r = st.run;
     const okW = r && r.add && r.add.grams ? Math.max(0, m.weightG - r.add.startWeight) >= r.add.grams * 0.95 : null;
-    return [m.ready, m.bowl, m.lidOpen, m.message, r && r.phase, r && r.step, r && r.lidCycled, r && r.text, r && !!r.nextStop, okW, r && r.message].join("|");
+    return [m.ready, m.bowl, m.lidOpen, m.message, r && r.phase, r && r.step, r && r.lidCycled, r && r.text, r && r.origText, !!S.showOrigCook, r && !!r.nextStop, okW, r && r.message].join("|");
   }
   function updateCookLive() {
     const st = S.robot; if (!st) return;

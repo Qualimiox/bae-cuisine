@@ -193,9 +193,11 @@ object RecipeTranslator {
                 stop = cs.stop,
                 hot = cs.hot,
                 timerMinutes = cs.timerMinutes,
+                origText = cs.text,
+                origWeighLabel = cs.weigh?.label ?: "",
             )
         }
-        return CookPlan(canonicalPlan.id, translated.title, steps, canonicalPlan.hotBlend, canonicalPlan.stops)
+        return CookPlan(canonicalPlan.id, translated.title, steps, canonicalPlan.hotBlend, canonicalPlan.stops, origTitle = canonicalPlan.title)
     }
 
     /** Doses d'étape : appariement fait sur la recette canonique, noms et unités remplacés par la recette traduite. */
