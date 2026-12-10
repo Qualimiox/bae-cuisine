@@ -53,6 +53,7 @@ class MainActivity : Activity() {
     private lateinit var topBar: TopBar
     private lateinit var machineBar: MachineBar
     private lateinit var rail: Rail
+    private lateinit var rest: ScreenRest
     private val stack = ArrayList<Screen>()
     private val main = Handler(Looper.getMainLooper())
     private var unsubscribe: (() -> Unit)? = null
@@ -100,12 +101,14 @@ class MainActivity : Activity() {
         BowlScale.init(prefs)
         WebControl.onReminder = { title, text ->
             main.post {
+                rest.wake()
                 cue(Sounds.Cue.TIMER)
                 app.led.notice()
                 if (overlay.visibility != View.VISIBLE) confirm(title, text, tr("OK"), tr("Fermer"), icon = Icon.Kind.CLOCK) {} else toast(title, Ui.WARN)
             }
         }
         KitchenTimer.onEnd = { msg ->
+            rest.wake()
             cue(Sounds.Cue.TIMER)
             app.led.notice()
             confirm(msg, tr("Le temps est écoulé."), tr("OK"), tr("Fermer"), icon = Icon.Kind.TIMER) {}
@@ -113,6 +116,7 @@ class MainActivity : Activity() {
         overlay = FrameLayout(this)
         overlay.visibility = View.GONE
         root.addView(overlay, Ui.flp())
+        rest = ScreenRest(this, root)
         setContentView(root)
 
         app.machine.connect()
@@ -177,6 +181,7 @@ class MainActivity : Activity() {
             }
             lastPhase = phase
             if (current is RunScreen && !s.hasFault) machineBar.visibility = View.GONE
+            rest.onState(s, phase)
             stack.lastOrNull()?.onSnapshot(s)
         }
         unsubscribeEvents = app.machine.onEvent { e -> onMachineEvent(e) }
@@ -186,6 +191,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         immersive()
+        rest.setResumed(true)
         prefs.returnBubble = false
         ReturnBubble.stop(this)
         if (prefs.vendorSession) endVendorSession()
@@ -199,6 +205,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        rest.shutdown()
         super.onDestroy()
     }
 
@@ -366,6 +373,8 @@ class MainActivity : Activity() {
         current?.let { topBar.setTitle(it.title, stack.size > 1) }
     }
 
+    fun refreshScreenRest() = rest.refresh()
+
     override fun onBackPressed() {
         if (overlay.visibility == View.VISIBLE) {
             closeOverlay()
@@ -390,6 +399,7 @@ class MainActivity : Activity() {
         val press = prefs.knobPress.let {
             if (it >= 0) it == k else k == KeyEvent.KEYCODE_F5 || k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER
         }
+        if ((left || right || press) && rest.onKey(event)) return true
         if ((left || right || press) && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) app.led.touch()
         if (left || right) {
             if (event.action == KeyEvent.ACTION_DOWN) knobTurn(if (right) 1 else -1)
@@ -439,6 +449,7 @@ class MainActivity : Activity() {
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (rest.onTouch(ev)) return true
         if (ev.action == MotionEvent.ACTION_DOWN) {
             knob.clear()
             cue(Sounds.Cue.TAP)
@@ -449,6 +460,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         knobDown = false
         main.removeCallbacks(knobHold)
+        rest.setResumed(false)
         super.onPause()
     }
 
@@ -457,10 +469,16 @@ class MainActivity : Activity() {
             // Encodeur rotatif (AXIS_SCROLL) ou molette (AXIS_VSCROLL)
             val v = event.getAxisValue(AXIS_SCROLL).let { if (it == 0f) -event.getAxisValue(MotionEvent.AXIS_VSCROLL) else it }
             val now = System.currentTimeMillis()
-            if (v != 0f && now - lastKnobMs > 40) {
-                lastKnobMs = now
-                knobTurn(if (v > 0) 1 else -1)
-                return true
+            if (v != 0f) {
+                if (rest.onScroll()) {
+                    lastKnobMs = now
+                    return true
+                }
+                if (now - lastKnobMs > 40) {
+                    lastKnobMs = now
+                    knobTurn(if (v > 0) 1 else -1)
+                    return true
+                }
             }
         }
         return super.dispatchGenericMotionEvent(event)
@@ -469,6 +487,7 @@ class MainActivity : Activity() {
     // ------------------------------------------------------------------ évènements machine
 
     private fun onMachineEvent(e: MachineEvent) {
+        if (e.type != EventType.LINK_CHANGED) rest.wake()
         current?.onEvent(e)
         when (e.type) {
             EventType.JOB_STARTED -> cue(Sounds.Cue.START)
@@ -517,6 +536,7 @@ class MainActivity : Activity() {
 
     /** Affiche une carte modale au centre de l'écran. */
     fun showOverlay(card: View, width: Int = 640, dismissOnScrim: Boolean = true) {
+        rest.wake()
         hideKeyboard()
         knob.clear()
         shownAt = System.currentTimeMillis()

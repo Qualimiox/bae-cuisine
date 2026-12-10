@@ -1414,5 +1414,13 @@
   "Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie.": "Translates French recipe titles, ingredients, and steps into the chosen language.",
   "Voir en français": "View in French",
   "Traduire la recette": "Translate recipe",
-  "Traduction en cours…": "Translating…"
+  "Traduction en cours…": "Translating…",
+  "Mise en veille de l'écran": "Screen sleep",
+  "Désactivée (toujours allumé)": "Disabled (always on)",
+  "30 secondes": "30 seconds",
+  "1 minute": "1 minute",
+  "2 minutes": "2 minutes",
+  "5 minutes": "5 minutes",
+  "10 minutes": "10 minutes",
+  "Éteint l'écran après un moment d'inactivité hors cuisson. Touchez l'écran ou tournez/appuyez sur le bouton pour le rallumer.": "Turns off the display after inactivity when not cooking. Touch the screen or turn/press the knob to wake it."
 }

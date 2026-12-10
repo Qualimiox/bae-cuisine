@@ -1414,5 +1414,13 @@
   "Traduit les titres, ingrédients et étapes des recettes en français vers la langue choisie.": "Übersetzt Titel, Zutaten und Schritte französischer Rezepte in die gewählte Sprache.",
   "Voir en français": "Auf Französisch ansehen",
   "Traduire la recette": "Rezept übersetzen",
-  "Traduction en cours…": "Übersetze…"
+  "Traduction en cours…": "Übersetze…",
+  "Mise en veille de l'écran": "Bildschirm-Ruhemodus",
+  "Désactivée (toujours allumé)": "Deaktiviert (immer an)",
+  "30 secondes": "30 Sekunden",
+  "1 minute": "1 Minute",
+  "2 minutes": "2 Minuten",
+  "5 minutes": "5 Minuten",
+  "10 minutes": "10 Minuten",
+  "Éteint l'écran après un moment d'inactivité hors cuisson. Touchez l'écran ou tournez/appuyez sur le bouton pour le rallumer.": "Schaltet das Display nach Inaktivität außerhalb des Kochens aus. Zum Aufwecken auf den Bildschirm tippen oder den Drehknopf drehen/drücken."
 }

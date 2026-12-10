@@ -339,6 +339,20 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
         b.addView(row)
         b.addView(toggle(tr("Anneau lumineux"), a.prefs.ledRing) { a.prefs.ledRing = it }, Ui.lp(t = 22))
         note(b, tr("Bleu : tourne. Orange à rouge : chauffe. Jaune : à toi. Vert : c'est prêt. Pesée : du bleu au vert, rouge si trop. Éclats blancs : 10 dernières secondes. Bleu clair : commande du téléphone. Rouge fixe : bol chaud. Rouge clignotant : alerte."))
+        b.addView(Ui.text(c, tr("Mise en veille de l'écran"), 19f, Ui.TEXT), Ui.lp(t = 24, b = 8))
+        val sleepOptions = listOf(
+            "0" to tr("Désactivée (toujours allumé)"),
+            "30" to tr("30 secondes"),
+            "60" to tr("1 minute"),
+            "120" to tr("2 minutes"),
+            "300" to tr("5 minutes"),
+            "600" to tr("10 minutes"),
+        )
+        b.addView(dropdown(sleepOptions, a.prefs.screenTimeoutSec.toString()) { k ->
+            a.prefs.screenTimeoutSec = k.toIntOrNull() ?: 60
+            a.refreshScreenRest()
+        }, Ui.lp(Ui.MATCH, Ui.u(58)))
+        note(b, tr("Éteint l'écran après un moment d'inactivité hors cuisson. Touchez l'écran ou tournez/appuyez sur le bouton pour le rallumer."))
     }
 
     private fun foodSection() {
@@ -471,11 +485,13 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
 
     /** Menu déroulant : la valeur choisie, et la liste qui s'ouvre en dessous. */
     private fun dropdown(options: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit): View {
+        var current = selected
         val box = Ui.horizontal(c)
         box.setPadding(Ui.u(16), 0, Ui.u(14), 0)
         box.background = Ui.pressable(Ui.round(Ui.SURFACE2, 16f, Ui.STROKE, 1f), 16f)
-        val label = options.firstOrNull { it.first == selected }?.second ?: options.first().second
-        box.addView(Ui.text(c, label, 19f, Ui.TEXT), LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
+        val label = options.firstOrNull { it.first == current }?.second ?: options.first().second
+        val chosen = Ui.text(c, label, 19f, Ui.TEXT)
+        box.addView(chosen, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         box.addView(Icon(c, Icon.Kind.CHEVRON, Ui.TEXT2).apply { rotation = 90f }, LinearLayout.LayoutParams(Ui.u(22), Ui.u(22)))
         box.isClickable = true
         box.setOnClickListener {
@@ -488,13 +504,17 @@ class SettingsScreen(a: MainActivity) : Screen(a) {
             val height = if (options.size > 7) Ui.u(400) else ViewGroup.LayoutParams.WRAP_CONTENT
             val popup = PopupWindow(scroll, box.width, height, false)
             for ((code, name) in options) {
-                val row = Ui.text(c, name, 19f, if (code == selected) Ui.ACCENT else Ui.TEXT)
+                val row = Ui.text(c, name, 19f, if (code == current) Ui.ACCENT else Ui.TEXT)
                 row.setPadding(Ui.u(16), Ui.u(14), Ui.u(16), Ui.u(14))
                 row.background = Ui.pressable(Ui.round(0, 0f), 0f)
                 row.isClickable = true
                 row.setOnClickListener {
                     popup.dismiss()
-                    if (code != selected) onPick(code)
+                    if (code != current) {
+                        current = code
+                        chosen.text = name
+                        onPick(code)
+                    }
                 }
                 list.addView(row, Ui.lp(Ui.MATCH, Ui.WRAP))
             }

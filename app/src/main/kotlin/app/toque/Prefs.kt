@@ -201,6 +201,13 @@ class Prefs(context: Context) {
             p.edit().putBoolean("ledRing", v).commit()
         }
 
+    /** Délai d'extinction de l'écran au repos (secondes ; 0 = désactivé, 60 s par défaut). */
+    var screenTimeoutSec: Int
+        get() = p.getInt("screenTimeoutSec", 60)
+        set(v) {
+            p.edit().putInt("screenTimeoutSec", v.coerceAtLeast(0)).commit()
+        }
+
     /** Poids du couvercle, appris en l'ouvrant (0 : pas encore). */
     var lidWeight: Int
         get() = p.getInt("lidWeight", 0)
